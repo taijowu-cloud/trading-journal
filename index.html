@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="交易日志"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d0e11"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no">
-<meta name="tj-ver" content="2026122703">
+<meta name="tj-ver" content="2026122704">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>交易日志</title>
 <style>
-:root{--bg:#0d0e11;--card:#16181d;--card2:#1d2027;--card3:#252932;--ink:#f2f3f5;--mute:#8a909c;--line:#262a33;--win:#2fd27a;--loss:#ff5a4f;--acc:#7aa7ff;--warn:#ffd60a;--r:18px}
-body.redup{--win:#ff5a4f;--loss:#2fd27a}
+:root{--bg:#0d0e11;--card:#16181d;--card2:#1d2027;--card3:#252932;--ink:#f2f3f5;--mute:#8a909c;--line:#262a33;--win:#2ebd85;--loss:#f6525f;--acc:#6695f5;--warn:#ffd60a;--r:18px}
+body.redup{--win:#f6525f;--loss:#2ebd85}
 .cal .d[data-d]{cursor:pointer}.cal .d[data-d]:active{outline:1px solid var(--acc)}
 .setl .vv input.fi,.setl .vv select.fi{width:160px;text-align:right}
 .dayx{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);margin-bottom:8px;cursor:pointer}
@@ -26,7 +26,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tip{background:rgba(255,214,10,.13);color:#ffe58a;font-size:13px;padding:7px 16px;text-align:center}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 aside{border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-.logo{font-weight:800;font-size:18px;padding:0 10px 18px}
+.logo{font-weight:600;font-size:18px;padding:0 10px 18px}
 .logo small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 aside a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:600}
 aside a.on{background:var(--card2);color:var(--ink)}
@@ -34,24 +34,24 @@ aside a i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity
 aside .sp{flex:1}
 main{padding:24px clamp(16px,3vw,40px) 60px;width:100%;max-width:1560px;margin:0 auto;min-width:0}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.top h1{font-size:26px;margin:0;font-weight:800}
+.top h1{font-size:26px;margin:0;font-weight:600}
 .sp{flex:1}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
 .pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn{background:var(--win);color:#06210f;border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn{background:var(--win);color:#06210f;border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .btn.ghost{background:var(--card2);color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column}
 .s2{grid-column:span 2}.s3{grid-column:1/-1}
 .ch{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.ch h2{font-size:15px;margin:0;font-weight:700}
+.ch h2{font-size:15px;margin:0;font-weight:600}
 .lbl{font-size:13px;color:var(--mute)}
-.big{font-size:clamp(34px,4.4vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.big{font-size:clamp(34px,4.4vw,52px);font-weight:600;line-height:1.05;letter-spacing:-.5px}
 .hero{background:linear-gradient(160deg,#16261d 0%,var(--card) 55%)}
 .hero .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}
-.chg{font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(47,210,122,.14)}
-.chg.loss{background:rgba(255,90,79,.14)}
+.chg{font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(46,189,133,.14)}
+.chg.loss{background:rgba(246,82,95,.14)}
 .chart{flex:1;min-height:170px;position:relative}
 .chart svg,.mbars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .goal{margin-top:14px;display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mute)}
@@ -73,8 +73,8 @@ a.costTg{color:var(--acc);cursor:pointer}
 .ctip{position:absolute;pointer-events:none;background:#22252c;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.55;white-space:nowrap;z-index:3;transform:translate(-50%,calc(-100% - 10px))}
 .ctip b{display:block;font-size:13px}
 .cvl{position:absolute;top:0;bottom:24px;width:1px;background:#3a3f4b;pointer-events:none}
-tr.flash td{background:rgba(122,167,255,.2)!important;transition:background .4s}
-.fsl{grid-column:1/-1;font-size:12px;color:var(--acc);font-weight:700;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+tr.flash td{background:rgba(102,149,245,.2)!important;transition:background .4s}
+.fsl{grid-column:1/-1;font-size:12px;color:var(--acc);font-weight:600;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
 /* 交易总结 */
 .snav{display:flex;gap:8px;align-items:center;margin:12px 0 4px}.snav .pill:disabled{opacity:.35;cursor:default}
 .shero{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 16px}
@@ -85,12 +85,12 @@ tr.flash td{background:rgba(122,167,255,.2)!important;transition:background .4s}
 .srr{display:flex;align-items:center;gap:8px}.srr div{flex:1;background:var(--card);border-radius:10px;padding:8px 10px}.srr small{display:block;font-size:11px;color:var(--mute)}.srr i{color:var(--mute);font-style:normal}
 .stxt{margin-bottom:10px;white-space:pre-wrap;font-size:14px;line-height:1.6}.stxt:last-child{margin-bottom:0}.stxt small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
 .stxt.sgood small{color:var(--win)}.stxt.sbad small{color:var(--loss)}
-.stxt.sfix{background:rgba(122,167,255,.1);border-left:3px solid var(--acc);border-radius:8px;padding:8px 10px}.stxt.sfix small{color:var(--acc)}
+.stxt.sfix{background:rgba(102,149,245,.1);border-left:3px solid var(--acc);border-radius:8px;padding:8px 10px}.stxt.sfix small{color:var(--acc)}
 .snone{margin:0;color:var(--mute);font-size:13px}
 .shist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shist>div{background:var(--card);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mute)}.shist b{display:block;color:var(--ink);font-size:14px;margin:2px 0}
 .smiss{display:flex;flex-wrap:wrap;gap:6px}.sfill{border:1px dashed var(--line);background:none;color:var(--mute);border-radius:10px;padding:5px 10px;font-size:12px;cursor:pointer}.sfill b{color:var(--acc);margin-left:6px;font-weight:600}
 .calhd{position:relative;min-height:48px;margin-bottom:14px}
-#calW{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1}#calL{font-size:12px;color:var(--mute)}#calS{font-size:22px;font-weight:800;letter-spacing:-.01em}
+#calW{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1}#calL{font-size:12px;color:var(--mute)}#calS{font-size:22px;font-weight:600;letter-spacing:-.01em}
 @media(min-width:641px){#calW{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}}
 @media(max-width:640px){#calW{margin-left:auto;align-items:flex-end}#calW+.sp{flex:0 0 100%;height:0}}
 #tClr:disabled{opacity:.4;cursor:default}
@@ -112,30 +112,30 @@ tr.flash td{background:rgba(122,167,255,.2)!important;transition:background .4s}
 .ntb tr.nr.l td:first-child{box-shadow:inset 3px 0 var(--loss)}.ntb tr.nr.w td:first-child{box-shadow:inset 3px 0 var(--win)}
 .ntb tr.mon td{background:#17191e;font-size:12px;color:var(--mute)}.ntb tr.mon b{color:var(--ink);margin-right:12px}
 .ntb td.fx{color:#b9cdff}
-.yn{font-size:11px;padding:2px 9px;border-radius:99px}.yn.y{color:var(--win);background:rgba(47,210,122,.12)}.yn.n{color:var(--loss);background:rgba(255,90,79,.12)}
+.yn{font-size:11px;padding:2px 9px;border-radius:99px}.yn.y{color:var(--win);background:rgba(46,189,133,.12)}.yn.n{color:var(--loss);background:rgba(246,82,95,.12)}
 .lchart{position:relative;height:240px}.lchart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
-.kpi .v{font-size:26px;font-weight:800;margin-top:4px;white-space:nowrap}
+.kpi .v{font-size:26px;font-weight:600;margin-top:4px;white-space:nowrap}
 .k6 .kpi .v{font-size:21px}
 .kpi .sub{font-size:12px;color:var(--mute)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 86px;gap:6px}
 .cal .h{font-size:12px;color:var(--mute);text-align:center;padding-bottom:2px}
 .d{border-radius:12px;background:var(--card2);min-height:62px;padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
 .d .n{color:var(--mute)}
-.d .p{font-weight:700;font-size:13px;text-align:right;white-space:nowrap}
+.d .p{font-weight:600;font-size:13px;text-align:right;white-space:nowrap}
 .d.x{background:none}
 .d.today{outline:2px solid var(--acc);outline-offset:-2px}
-.wk{border-radius:12px;border:1px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 10px;font-size:13px;font-weight:700}
+.wk{border-radius:12px;border:1px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 10px;font-size:13px;font-weight:600}
 .wk small{font-weight:400;color:var(--mute);font-size:11px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st{background:var(--card2);border-radius:12px;padding:10px 12px}
-.st .v{font-weight:700;font-size:17px}
+.st .v{font-weight:600;font-size:17px}
 .ring{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .mbars{flex:1;min-height:230px;position:relative}
 .mwrap{position:relative}
-.mbtn{background:none;border:0;color:var(--ink);font:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:4px 8px;margin-left:-8px;border-radius:10px}.mbtn:active{background:var(--card2)}
+.mbtn{background:none;border:0;color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:4px 8px;margin-left:-8px;border-radius:10px}.mbtn:active{background:var(--card2)}
 .mpick{position:absolute;top:calc(100% + 6px);left:0;z-index:15;width:min(360px,86vw);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.mp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.mp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600}
 .mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .mp-m{border:0;background:var(--card2);color:var(--ink);border-radius:12px;padding:9px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:13px}
 .mp-m:active{filter:brightness(1.25)}.mp-m.sel{background:var(--ink);color:var(--bg)}.mp-m.sel small{color:var(--bg)!important}.mp-m.now{outline:2px solid var(--mute);outline-offset:-2px}.mp-m small{font-size:11px;color:var(--mute)}.mp-m small.win{color:var(--win)}.mp-m small.loss{color:var(--loss)}.mp-m:disabled{opacity:.35;cursor:default;filter:none}
@@ -143,7 +143,7 @@ tr.flash td{background:rgba(122,167,255,.2)!important;transition:background .4s}
 .mp-year{display:flex;flex-direction:column;align-items:center;line-height:1.3}.mp-year b{font-size:15px}
 .ddwrap{position:relative}
 .ddmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:15;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.ddmenu>div[data-r]{padding:8px 12px;border-radius:10px;cursor:pointer;font-size:13px}.ddmenu>div[data-r]:active{background:var(--card2)}.ddmenu>div.on{color:var(--acc);font-weight:700}
+.ddmenu>div[data-r]{padding:8px 12px;border-radius:10px;cursor:pointer;font-size:13px}.ddmenu>div[data-r]:active{background:var(--card2)}.ddmenu>div.on{color:var(--acc);font-weight:600}
 .ddsep{height:1px;background:var(--line);margin:4px 6px}
 .ddcus{display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px;color:var(--mute);white-space:nowrap}.ddcus input{width:64px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit}
 .bigw{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}.bigw[hidden]{display:none}
@@ -152,13 +152,13 @@ tr.flash td{background:rgba(122,167,255,.2)!important;transition:background .4s}
 
 
 .tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--mute);white-space:nowrap;display:inline-block}
-.tag.l{color:var(--win);background:rgba(47,210,122,.12)}.tag.s{color:var(--loss);background:rgba(255,90,79,.12)}
-.tag.a{color:var(--acc);background:rgba(122,167,255,.12)}
+.tag.l{color:var(--win);background:rgba(46,189,133,.12)}.tag.s{color:var(--loss);background:rgba(246,82,95,.12)}
+.tag.a{color:var(--acc);background:rgba(102,149,245,.12)}
 /* 交易列表 */
 .tr{display:grid;grid-template-columns:56px 1fr 90px 90px 110px;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
 .tr:active{background:var(--card2)}
 .tr:last-child{border:0}
-.tr .p{text-align:right;font-weight:700}
+.tr .p{text-align:right;font-weight:600}
 .fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .inp{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;outline:none}
 .inp:focus{border-color:var(--acc)}
@@ -167,24 +167,24 @@ select.inp{padding-right:28px}
 .th{font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
 .trow{border-bottom:1px solid var(--line);cursor:pointer;border-radius:10px}
 .trow:active{background:var(--card2)}
-.trow .p{text-align:right;font-weight:700}.th .p{text-align:right}
+.trow .p{text-align:right;font-weight:600}.th .p{text-align:right}
 .trow .tg{display:flex;gap:4px;flex-wrap:wrap}
 .more{margin-top:12px;align-self:center}
 .hbars{display:grid;gap:10px}
 .hb{display:grid;grid-template-columns:92px 1fr 84px;gap:10px;align-items:center;font-size:13px}
 .hb .t{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;position:relative}
 .hb .t b{position:absolute;top:0;bottom:0;border-radius:99px}
-.hb .v{text-align:right;font-weight:700}
+.hb .v{text-align:right;font-weight:600}
 .dir2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dbox{background:var(--card2);border-radius:14px;padding:14px}
-.dbox .v{font-size:22px;font-weight:800}
+.dbox .v{font-size:22px;font-weight:600}
 .dbox .r{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
-.tbl tr.cur td{background:rgba(122,167,255,.07)}
-.tbl tr.sum td{font-weight:700;border-top:1px solid var(--mute)}
+.tbl tr.cur td{background:rgba(102,149,245,.07)}
+.tbl tr.sum td{font-weight:600;border-top:1px solid var(--mute)}
 .tbl tr.avg td{color:var(--mute)}
 .tscroll{overflow-x:auto}
 /* 抽屉 */
@@ -201,7 +201,7 @@ select.inp{padding-right:28px}
 .sec{margin-bottom:14px}
 .sec h5{margin:0 0 4px;font-size:12px;color:var(--mute);font-weight:600}
 .sec p{margin:0;white-space:pre-wrap;font-size:14px}
-.fixbox{background:rgba(122,167,255,.1);border-left:3px solid var(--acc);border-radius:10px;padding:10px 12px}
+.fixbox{background:rgba(102,149,245,.1);border-left:3px solid var(--acc);border-radius:10px;padding:10px 12px}
 .fixbox h5{color:var(--acc)}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .form label{font-size:12px;color:var(--mute);display:grid;gap:4px}
@@ -209,7 +209,7 @@ select.inp{padding-right:28px}
 .drf{position:relative;font-size:12px;color:var(--mute);display:grid;gap:4px}.drf #drB{text-align:left;cursor:pointer;color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
 .drp{position:absolute;top:100%;left:0;margin-top:6px;z-index:5;width:min(320px,100%);background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .drh{display:flex;align-items:center;gap:4px;margin-bottom:8px}.drh b{flex:1;text-align:center;color:var(--ink);font-size:14px}.drp button{background:none;border:0;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;border-radius:10px;height:34px}.drh button{width:32px}.drp button:active{background:var(--card3)}
-.drg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;text-align:center}.drg .now{box-shadow:inset 0 0 0 1px var(--acc)}.drg button.mid{background:rgba(47,210,122,.16);border-radius:0}.drg button.end{background:var(--win);color:#06210f;font-weight:700}
+.drg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;text-align:center}.drg .now{box-shadow:inset 0 0 0 1px var(--acc)}.drg button.mid{background:rgba(46,189,133,.16);border-radius:0}.drg button.end{background:var(--win);color:#06210f;font-weight:600}
 .adds{display:grid;gap:8px;font-size:12px;color:var(--mute)}.adds>.pill{justify-self:start}.adds [hidden]{display:none!important}#adRows{display:grid;gap:8px}#adRows:empty{display:none}
 .adr{display:grid;grid-template-columns:1.2fr 1fr 84px 40px 26px;gap:8px;align-items:center}.adr label{position:relative}.adr label:nth-child(3) .fi{padding-right:28px}.adr i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;pointer-events:none}.adk .tag{padding:2px 6px}.adx{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;padding:0}
 .adsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--card2);border-radius:12px;padding:10px 12px}.adsum>div{display:flex;flex-direction:column;gap:2px}.adsum b{font-size:16px;color:var(--ink)}.adsum b.win{color:var(--win)}.adsum b.loss{color:var(--loss)}.adsum b.mute{font-size:12px;color:var(--mute)}.adsum small{font-size:11px}
@@ -222,32 +222,32 @@ select.inp{padding-right:28px}
 /* 复盘笔记 */
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mute);cursor:pointer}
-.chip.on{border-color:var(--acc);color:var(--acc);background:rgba(122,167,255,.1)}
+.chip.on{border-color:var(--acc);color:var(--acc);background:rgba(102,149,245,.1)}
 .notes{columns:2 380px;column-gap:20px}
 .note{break-inside:avoid;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;border-top:3px solid var(--line)}
 .note.w{border-top-color:var(--win)}.note.l{border-top-color:var(--loss)}
 .nh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .nh b{font-size:16px}
-.nh .p{margin-left:auto;font-weight:800}
+.nh .p{margin-left:auto;font-weight:600}
 .fxl{display:grid;gap:10px}
 .fxi{display:grid;grid-template-columns:110px 1fr 90px;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14px;cursor:pointer}
-.fxi .p{text-align:right;font-weight:700}
+.fxi .p{text-align:right;font-weight:600}
 /* 净值 */
 .rec .seg{margin-left:auto}
 .rgrp{margin-top:14px}
-.rgrp .gh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:6px}
-.rgrp .gh .s{margin-left:auto;font-weight:700}
+.rgrp .gh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:6px}
+.rgrp .gh .s{margin-left:auto;font-weight:600}
 .ri{display:grid;grid-template-columns:1fr 110px 28px;gap:6px;margin-bottom:6px}
 .ri .fi{padding:6px 10px}
 .ri .del{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px}
 .ri .fn{position:relative}
-.ri .fn .ftag{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--acc);background:rgba(122,167,255,.14);padding:1px 6px;border-radius:99px;pointer-events:none}
+.ri .fn .ftag{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--acc);background:rgba(102,149,245,.14);padding:1px 6px;border-radius:99px;pointer-events:none}
 .add{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .lnk{background:none;border:0;color:var(--acc);cursor:pointer;font-size:13px;padding:4px 0}
 .fxp{background:var(--card2);border-radius:12px;padding:10px 12px;margin:6px 0 8px;font-size:13px}
 .acc{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .acc:last-child{border:0}
-.acc b{font-size:15px}.acc .v{text-align:right;font-weight:700}
+.acc b{font-size:15px}.acc .v{text-align:right;font-weight:600}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 /* 设置 */
@@ -262,12 +262,12 @@ select.inp{padding-right:28px}
 .lgw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
 .col{display:grid;gap:20px;align-content:start}
 .amt{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding:4px 0 10px;margin-bottom:14px}
-.amt input{flex:1;width:100%;background:none;border:0;outline:none;font-size:42px;font-weight:800;padding:0}
+.amt input{flex:1;width:100%;background:none;border:0;outline:none;font-size:42px;font-weight:600;padding:0}
 .amt .cur{color:var(--mute);font-size:14px}
 .amt.exp input{color:var(--loss)}.amt.inc input,.amt.pkw input{color:var(--win)}.amt.pkl input{color:var(--loss)}.amt.xfer input{color:var(--acc)}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .cat{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;cursor:pointer;color:var(--mute)}
-.ci{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#0d0e11;flex:none}
+.ci{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:#0d0e11;flex:none}
 .cat.on{border-color:var(--ink);color:var(--ink);background:var(--card2)}
 [hidden]{display:none!important}
 .lrow{display:grid;grid-template-columns:150px 150px minmax(0,1fr);gap:10px;align-items:start}
@@ -280,8 +280,8 @@ select.inp{padding-right:28px}
 .dgh b{color:var(--ink)}
 .le{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 4px;border-radius:10px;cursor:pointer}
 .le:active{background:var(--card2)}.le .ci{width:32px;height:32px;font-size:13px}
-.le.sel{background:rgba(122,167,255,.1)}
-.le .a{font-weight:700;text-align:right;white-space:nowrap}
+.le.sel{background:rgba(102,149,245,.1)}
+.le .a{font-weight:600;text-align:right;white-space:nowrap}
 .le .nt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rc{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .rc:last-child{border:0}
@@ -294,19 +294,19 @@ select.inp{padding-right:28px}
 a.pill{color:var(--ink);text-decoration:none}
 .mini{display:grid;grid-template-columns:1fr 90px 64px 90px;gap:6px;margin-top:8px}
 .mini .fi{padding:6px 8px;font-size:13px}
-.ci{display:grid;place-items:center;font-style:normal;font-weight:800}
+.ci{display:grid;place-items:center;font-style:normal;font-weight:600}
 .lsum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:4px}
 @media(min-width:1001px) and (max-width:1300px){.lsum>div b{font-size:22px}}
 .lsum .bud{grid-column:1/-1}
 @media(max-width:1000px){.lsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.lsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lsum b{display:block;font-size:24px;font-weight:800;white-space:nowrap}
+.lsum b{display:block;font-size:24px;font-weight:600;white-space:nowrap}
 .empty{padding:36px 10px;text-align:center;color:var(--mute)}
 .rank{display:grid;gap:4px}
 .rki{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:8px 6px;border-radius:12px;cursor:pointer}
 .rki:active{background:var(--card2)}.rki .ci{width:36px;height:36px;font-size:17px}
 .le .ci{font-size:16px}
-.fab{position:fixed;right:32px;bottom:32px;width:62px;height:62px;border-radius:50%;background:var(--win);color:#06210f;border:0;font-size:34px;line-height:1;box-shadow:0 10px 28px rgba(47,210,122,.35);cursor:pointer;z-index:15}
+.fab{position:fixed;right:32px;bottom:32px;width:62px;height:62px;border-radius:50%;background:var(--win);color:#06210f;border:0;font-size:34px;line-height:1;box-shadow:0 10px 28px rgba(46,189,133,.35);cursor:pointer;z-index:15}
 .shw{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none;align-items:center;justify-content:center}
 .shw.on{display:flex}
 .sh{background:var(--card);border:1px solid var(--line);border-radius:22px;width:min(480px,100%);height:min(780px,94vh);display:flex;flex-direction:column;overflow:hidden}
@@ -315,17 +315,17 @@ a.pill{color:var(--ink);text-decoration:none}
 .cg.one{display:flex;flex-direction:column;justify-content:center;gap:12px}
 .cgi{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-size:12px;color:var(--mute);padding:0}
 .cgi .ci{width:50px;height:50px;font-size:23px;transition:transform .1s}
-.cgi.on{color:var(--ink);font-weight:700}.cgi.on .ci{box-shadow:0 0 0 2px var(--card),0 0 0 4px currentColor;transform:scale(1.06)}
+.cgi.on{color:var(--ink);font-weight:600}.cgi.on .ci{box-shadow:0 0 0 2px var(--card),0 0 0 4px currentColor;transform:scale(1.06)}
 .custrow{grid-column:1/-1;display:flex;gap:8px}
 .pkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pkr{padding:9px 0;border-top:1px solid var(--line)}.pkr:first-of-type{border-top:0;padding-top:0}.pkr .t{display:flex;justify-content:space-between;font-size:14px}.pkr .b{position:relative;height:8px;margin:6px 0 5px;background:linear-gradient(90deg,transparent calc(50% - .5px),#4a505c calc(50% - .5px),#4a505c calc(50% + .5px),transparent calc(50% + .5px)),var(--card2);border-radius:4px}.pkr i{position:absolute;top:0;height:100%}.pkr i.w{left:50%;background:var(--win);border-radius:0 4px 4px 0}.pkr i.l{right:50%;background:var(--loss);border-radius:4px 0 0 4px}
 .pkg.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}#pkM{height:240px}#pkM svg{display:block;width:100%;height:100%}
 .pkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}@media(max-width:640px){.pkt{grid-template-columns:1fr 1fr}}
-.pkt .v{font-size:20px;font-weight:800}#pkC{position:relative;height:240px}#pkC svg{display:block;width:100%;height:100%}
+.pkt .v{font-size:20px;font-weight:600}#pkC{position:relative;height:240px}#pkC svg{display:block;width:100%;height:100%}
 .tbl.pkl th,.tbl.pkl td{text-align:center}.tbl.pkl th:last-child,.tbl.pkl td:last-child{text-align:left;white-space:normal;min-width:240px;line-height:1.45}.tbl.pkl tbody tr{cursor:pointer}.tbl.pkl tbody tr:active{background:var(--card2)}
-.tbl.pkl td.pw,.tbl.pkl td.pl{font-weight:700;color:var(--ink)}.tbl.pkl td.pw{background:color-mix(in srgb,var(--win) 34%,transparent)}.tbl.pkl td.pl{background:color-mix(in srgb,var(--loss) 48%,transparent)}
+.tbl.pkl td.pw,.tbl.pkl td.pl{font-weight:600;color:var(--ink)}.tbl.pkl td.pw{background:color-mix(in srgb,var(--win) 34%,transparent)}.tbl.pkl td.pl{background:color-mix(in srgb,var(--loss) 48%,transparent)}
 .pkf{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:18px 16px;align-content:start}
 .pkf label{display:grid;gap:5px;font-size:12px;color:var(--mute);align-content:start;min-width:0}.pkf .f2{grid-column:1/-1}.pkf .fi{font-size:16px;padding:10px 12px}.pkf input[type=date]{color-scheme:dark}.pkf textarea{resize:vertical;min-height:84px}
-.pkf #pkN{font-size:22px;font-weight:800}.pkf #pkN.win{color:var(--win)}.pkf #pkN.loss{color:var(--loss)}
+.pkf #pkN{font-size:22px;font-weight:600}.pkf #pkN.win{color:var(--win)}.pkf #pkN.loss{color:var(--loss)}
 .pkb{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
 .bigpick{display:flex;flex-direction:column;align-items:center;gap:14px}
 .bigpick .ci{width:64px;height:64px;font-size:30px}
@@ -335,13 +335,13 @@ a.pill{color:var(--ink);text-decoration:none}
 .kr1{display:flex;align-items:center;gap:10px;padding:10px 14px}
 .kr1 .ci{width:34px;height:34px;font-size:17px}
 .kr1 input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:14px}
-.amtd{font-size:28px;font-weight:800;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.amtd{font-size:28px;font-weight:600;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
 .kopt{display:flex;gap:10px;padding:0 14px 10px;align-items:center}
 .chipsel{background:var(--card3);border:0;border-radius:999px;padding:4px 10px;font-size:12px;outline:none}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
 .keys button{background:var(--card2);border:0;height:58px;font-size:22px;cursor:pointer;position:relative;user-select:none}
 .keys button:active{background:var(--card3)}
-.keys .done{background:var(--win);color:#06210f;font-weight:800;font-size:17px}
+.keys .done{background:var(--win);color:#06210f;font-weight:600;font-size:17px}
 .keys .dt{font-size:14px;color:var(--acc)}
 .keys .dt input{position:absolute;inset:0;opacity:0;pointer-events:none;width:100%}
 /* 交易表（完整栏位） */
@@ -374,7 +374,7 @@ a.pill{color:var(--ink);text-decoration:none}
 .xc h5{margin:0 0 4px;font-size:12px;color:var(--mute)}
 .xc p{margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap}
 .xc.bad h5{color:var(--loss)}.xc.good h5{color:var(--win)}
-.xc.fx{background:rgba(122,167,255,.1);border:1px solid rgba(122,167,255,.3)}.xc.fx h5{color:var(--acc)}
+.xc.fx{background:rgba(102,149,245,.1);border:1px solid rgba(102,149,245,.3)}.xc.fx h5{color:var(--acc)}
 .xe{color:var(--mute);opacity:.6}
 #trList{display:none}
 @media(min-width:1001px){#trMore{display:none!important}}
@@ -400,8 +400,8 @@ a.pill{color:var(--ink);text-decoration:none}
 .rdfacts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute)}
 .rdfacts b{color:var(--ink);font-weight:600;margin-left:3px}
 .rdtags{display:flex;gap:6px;align-items:center;margin-top:12px}
-.rdfix{margin:20px 0 6px;background:rgba(122,167,255,.1);border:1px solid rgba(122,167,255,.3);border-radius:14px;padding:14px 18px}
-.rdfix .lbl{color:var(--acc);font-weight:700;font-size:12px}
+.rdfix{margin:20px 0 6px;background:rgba(102,149,245,.1);border:1px solid rgba(102,149,245,.3);border-radius:14px;padding:14px 18px}
+.rdfix .lbl{color:var(--acc);font-weight:600;font-size:12px}
 .rdfix p{margin:6px 0 0;font-size:17px;line-height:1.7;font-weight:600}
 .rdfix.none{background:none;border-style:dashed;border-color:var(--line)}.rdfix.none .lbl{color:var(--mute);font-weight:400}
 .rdbody{margin-top:8px}
@@ -413,7 +413,7 @@ a.pill{color:var(--ink);text-decoration:none}
 .rdft{margin-top:18px}
 .rdot{width:10px;height:10px;border-radius:50%}
 .rul{margin:0;padding-left:22px;display:grid;gap:14px}
-.rul li::marker{color:var(--mute);font-weight:700}
+.rul li::marker{color:var(--mute);font-weight:600}
 .rul p{margin:0 0 2px;font-size:15px;line-height:1.7}
 .rref{display:flex;flex-wrap:wrap;gap:2px 12px}.rref .lnk{font-size:12px;color:var(--mute);padding:0}
 .bnav{display:none}
@@ -473,7 +473,7 @@ window.phDraft={d:{},get:function(){return this.d},set:function(a){this.d=a;if(w
 </script>
 </head>
 <body class="phEmpty">
-<div id="phLock" hidden><div class="lk"><svg class="phLogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2027"/><g stroke-linecap="round" stroke-width="16"><path stroke="#ff5a4f" d="M136 214v164"/><path stroke="#2fd27a" d="M256 160v172M376 104v176"/></g><rect x="106" y="250" width="60" height="92" rx="12" fill="#ff5a4f"/><rect x="226" y="196" width="60" height="100" rx="12" fill="#2fd27a"/><rect x="346" y="138" width="60" height="104" rx="12" fill="#2fd27a"/><rect x="96" y="414" width="320" height="16" rx="8" fill="#4a505c"/></svg><div class="lt">交易日志</div><div class="ls" id="lkMsg" role="status"></div><div id="lkDots"></div><div id="lkPad"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button><button type="button" data-n="9">9</button><button type="button" class="ok" id="lkOk" data-n="ok" aria-label="确定">✓</button><button type="button" data-n="0">0</button><button type="button" class="f" data-n="bk" aria-label="删除">⌫</button></div><div id="lkTxt" hidden><input id="lkPin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="密码" enterkeyhint="go"><input id="lkPin2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="再输入一次" enterkeyhint="go" hidden><button id="lkGo">解锁</button></div><div class="la"><button id="lkAlt"></button><button id="lkKb"></button></div></div></div>
+<div id="phLock" hidden><div class="lk"><svg class="phLogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2027"/><g stroke-linecap="round" stroke-width="16"><path stroke="#f6525f" d="M136 214v164"/><path stroke="#2ebd85" d="M256 160v172M376 104v176"/></g><rect x="106" y="250" width="60" height="92" rx="12" fill="#f6525f"/><rect x="226" y="196" width="60" height="100" rx="12" fill="#2ebd85"/><rect x="346" y="138" width="60" height="104" rx="12" fill="#2ebd85"/><rect x="96" y="414" width="320" height="16" rx="8" fill="#4a505c"/></svg><div class="lt">交易日志</div><div class="ls" id="lkMsg" role="status"></div><div id="lkDots"></div><div id="lkPad"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button><button type="button" data-n="9">9</button><button type="button" class="ok" id="lkOk" data-n="ok" aria-label="确定">✓</button><button type="button" data-n="0">0</button><button type="button" class="f" data-n="bk" aria-label="删除">⌫</button></div><div id="lkTxt" hidden><input id="lkPin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="密码" enterkeyhint="go"><input id="lkPin2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="再输入一次" enterkeyhint="go" hidden><button id="lkGo">解锁</button></div><div class="la"><button id="lkAlt"></button><button id="lkKb"></button></div></div></div>
 <div class="tip" id="tip" hidden></div>
 <div class="app">
 <aside>
@@ -498,7 +498,7 @@ window.phDraft={d:{},get:function(){return this.d},set:function(a){this.d=a;if(w
   </section>
   <section class="card">
    <div class="ch"><h2>本月统计（按日）</h2></div>
-   <div class="ring"><svg width="74" height="74" viewBox="0 0 74 74" id="ring"></svg><div><div class="lbl">胜率（按笔）</div><div class="num" style="font-size:24px;font-weight:800" id="wr"></div><div class="lbl num" id="wrn"></div></div><div style="margin-left:auto;text-align:right"><div class="lbl">月度盈亏</div><div class="num" style="font-size:22px;font-weight:800" id="wrs"></div></div></div>
+   <div class="ring"><svg width="74" height="74" viewBox="0 0 74 74" id="ring"></svg><div><div class="lbl">胜率（按笔）</div><div class="num" style="font-size:24px;font-weight:600" id="wr"></div><div class="lbl num" id="wrn"></div></div><div style="margin-left:auto;text-align:right"><div class="lbl">月度盈亏</div><div class="num" style="font-size:22px;font-weight:600" id="wrs"></div></div></div>
    <div class="stats" id="stats"></div>
   </section>
   </div>
@@ -580,7 +580,7 @@ window.phDraft={d:{},get:function(){return this.d},set:function(a){this.d=a;if(w
     <div id="accs"></div>
    </section>
    <section class="card s2">
-    <div class="ch"><h2>收入与支出</h2><div class="sp"></div><span class="lbl"><span class="win">●</span> 总收入　<span class="loss">●</span> 支出</span></div>
+    <div class="ch"><h2>收入与支出</h2><div class="sp"></div><span class="lbl"><span class="k1">●</span> 总收入　<span class="k2">●</span> 支出</span></div>
     <div class="lchart" id="ieChart"></div>
    </section>
    <section class="card s3">
@@ -798,17 +798,15 @@ const sum=a=>(a||[]).reduce((s,i)=>s+(+i.amount||0),0);
 const bal=m=>{const r=N.months[m]||{};return (+r.income||0)-(+r.expense||0)+mTrade(m)+(+r.poker||0)};
 function series(){const mk=Object.keys(N.months).filter(k=>k<=cm).sort(),first=mk[0],ser=[];let end=total(),[y,mo]=cm.split('-').map(Number);
  for(;;){const k=`${y}-${pad(mo)}`;ser.unshift({k,v:end});if(!first||k<first)break;end-=bal(k);mo--;if(!mo){mo=12;y--}if(ser.length>60)break}return ser}
-function area(el,s,color='#2fd27a',fmtL=p=>`${+p.k.slice(5)}月`,tip){const W=el.clientWidth,Hh=el.clientHeight;el.onpointermove=el.onpointerdown=el.onpointerleave=null;if(!W||s.length<2){el.innerHTML='';return}
- if(tip)setTimeout(()=>{const X=i=>i/(s.length-1)*W,vs=s.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),pd=(mx-mn)*.12||1,Y=v=>Hh-24-(v-(mn-pd))/((mx+pd)-(mn-pd))*(Hh-34);
-  const vl=document.createElement('div'),tp=document.createElement('div');vl.className='cvl';tp.className='ctip';vl.hidden=tp.hidden=true;el.append(vl,tp);
-  el.onpointerdown=el.onpointermove=e=>{phUI.live(el);const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(s.length-1,Math.round((e.clientX-r.left)/W*(s.length-1))));vl.hidden=tp.hidden=false;vl.style.left=X(i)+'px';tp.style.left=Math.max(80,Math.min(W-80,X(i)))+'px';tp.style.top=Y(s[i].v)+'px';tp.innerHTML=tip(s[i],i)};
-  el.onpointerleave=()=>phUI.stay(el,()=>{vl.hidden=tp.hidden=true})});
- const vs=s.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),pd=(mx-mn)*.12||1,lo=mn-pd,hi=mx+pd,X=i=>i/(s.length-1)*W,Y=v=>Hh-24-(v-lo)/(hi-lo)*(Hh-34);
- const pts=s.map((p,i)=>`${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
- const step=s.length<=13&&W>520?1:Math.ceil(s.length/(W>520?12:6));
- const lab=s.map((p,i)=>((i%step===0&&i<s.length-step)||i===s.length-1)?`<text x="${X(i)}" y="${Hh-4}" fill="#8a909c" font-size="11" text-anchor="${i===0?'start':i===s.length-1?'end':'middle'}">${fmtL(p)}</text>`:'').join('');
- const gid='g'+Math.random().toString(36).slice(2,7),last=s[s.length-1];
- el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${Hh-24} ${pts} ${W},${Hh-24}" fill="url(#${gid})"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(s.length-1)}" cy="${Y(last.v)}" r="5" fill="${color}" stroke="#0d0e11" stroke-width="2"/>${lab}</svg>`}
+const kf=v=>{if(hide)return '••';const a=Math.abs(v),t=a>=1000?(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,'')+'k':String(Math.round(a*100)/100);return (v<0?'−':'')+t};
+function endTag(x,y,v,W,c){return `<circle cx="${x}" cy="${y}" r="7" style="fill:${c};opacity:.22"/><circle cx="${x}" cy="${y}" r="3.5" style="fill:${c}"/>`}
+function area(el,s,color,fmtL=p=>`${+p.k.slice(5)}月`,tip){const W=el.clientWidth,Hh=el.clientHeight;el.onpointermove=el.onpointerdown=el.onpointerleave=null;if(!W||s.length<2){el.innerHTML='';return}
+ const L=16,R=52,T0=14,B=24,c='var(--c1)',vs=s.map(p=>p.v),mn0=Math.min(...vs),mx0=Math.max(...vs),pd=(mx0-mn0)*.1||1,mn=mn0-pd,mx=mx0+pd,n=s.length-1,X=i=>L+i/n*(W-L-R),Y=v=>Hh-B-(v-mn)/(mx-mn)*(Hh-B-T0),f=v=>v.toFixed(1);
+ const pts=s.map((p,i)=>f(X(i))+','+f(Y(p.v))).join(' '),step=Math.max(1,Math.ceil(s.length/(W>520?12:5))),gid='g'+Math.random().toString(36).slice(2,7);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:.22"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></linearGradient></defs>${niceTicks(mn,mx,4).map(v=>`<line class="gx" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="ax" x="${W-R+12}" y="${f(Y(v)+4)}">${kf(v)}</text>`).join('')}<polygon points="${f(X(0))},${Hh-B} ${pts} ${f(X(n))},${Hh-B}" fill="url(#${gid})"/><polyline points="${pts}" fill="none" style="stroke:${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${endTag(f(X(n)),f(Y(s[n].v)),s[n].v,W,c)}${s.map((p,i)=>(n-i)%step===0?`<text class="ax" x="${f(X(i))}" y="${Hh-5}" text-anchor="${i===0?'start':'middle'}">${fmtL(p)}</text>`:'').join('')}</svg>`;
+ if(!tip)return;const vl=document.createElement('div'),tp=document.createElement('div');vl.className='cvl';tp.className='ctip';vl.hidden=tp.hidden=true;el.append(vl,tp);
+ el.onpointerdown=el.onpointermove=e=>{phUI.live(el);const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(n,Math.round((e.clientX-r.left-L)/(W-L-R)*n)));vl.hidden=tp.hidden=false;vl.style.left=X(i)+'px';tp.innerHTML=tip(s[i],i);tp.style.transform='none';const tw=tp.offsetWidth;tp.style.left=Math.max(8,X(i)+14+tw>W-8?X(i)-14-tw:X(i)+14)+'px';tp.style.top='4px'};
+ el.onpointerleave=()=>phUI.stay(el,()=>{vl.hidden=tp.hidden=true})}
 let nwR=12,nwR2=12;
 // 目标进度：和旧版一样（目标 · % · 还差 · 按最近 3 个月的增长预计达成月份）
 function nwGoal(){const tt=total(),gt=+N.goal||0,ser=series();
@@ -823,13 +821,12 @@ const mTradeD=mk=>{let w=0,l=0;T.forEach(t=>{if(ck(t).slice(0,7)===mk){if(pn(t)>
 // 折线图（收入与支出）
 function lineChart(el,labels,series,tip){const W=el.clientWidth,Hh=el.clientHeight;el.onpointermove=el.onpointerdown=el.onpointerleave=null;if(!W)return;const all=series.flatMap(s=>s.vals.filter(v=>v!=null));
  if(!all.length){el.innerHTML='<div class="lbl" style="padding:80px 0;text-align:center">还没有数据</div>';return}
- let hi=Math.max(1,...all),lo=Math.min(0,...all);const raw=(hi-lo)/3,mag=Math.pow(10,Math.floor(Math.log10(raw))),rr=raw/mag,step=(rr<1.5?1:rr<3?2:rr<7?5:10)*mag;hi=Math.max(hi*1.12,lo<0?step:step*3);lo=lo<0?Math.floor(lo/step)*step:0;
- const L=48,R=12,T0=10,B=26,n=labels.length,X=i=>L+(W-L-R)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),ev=W<520?2:1;let g='';
- for(let v=lo;v<=hi;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262a33"/><text x="${L-8}" y="${Y(v)+4}" fill="#8a909c" font-size="11" text-anchor="end">${n0(v)}</text>`;
- labels.forEach((l,i)=>{if(i%ev===0&&i<=n-1-ev||i===n-1)g+=`<text x="${X(i)}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${l}</text>`});
- series.forEach(s=>{const P=s.vals.map((v,i)=>v==null?null:[X(i).toFixed(1),Y(v).toFixed(1)]).filter(Boolean);if(P.length>1)g+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round"/>`;P.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${s.color}"/>`)});
+ let hi=Math.max(1,...all)*1.06,lo=Math.min(0,...all);const L=4,R=38,T0=12,B=24,n=labels.length,yt=niceTicks(lo,hi,4),X=i=>L+6+(W-L-R-12)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),f=v=>v.toFixed(1),ev=W<520?2:1,cs=['var(--c1)','var(--c2)'];
+ let g=yt.map(v=>`<line class="${Math.abs(v)<1e-9?'g0':'gx'}" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="ax" x="${W-R+10}" y="${f(Y(v)+4)}">${kf(v)}</text>`).join('');
+ labels.forEach((l,i)=>{if((n-1-i)%ev===0)g+=`<text class="ax" x="${f(X(i))}" y="${Hh-5}" text-anchor="middle">${l}</text>`});
+ series.forEach((s,k)=>{const c=cs[k]||s.color,P=s.vals.map((v,i)=>v==null?null:[f(X(i)),f(Y(v))]).filter(Boolean);if(P.length>1)g+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" style="stroke:${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;if(P.length)g+=endTag(...P[P.length-1],0,W,c)});
  el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}">${g}</svg><div class="cvl" hidden></div><div class="ctip" hidden></div>`;const vl=el.querySelector('.cvl'),tp=el.querySelector('.ctip');
- el.onpointerdown=el.onpointermove=e=>{phUI.live(el);const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(n-1))));vl.hidden=tp.hidden=false;vl.style.left=X(i)+'px';tp.innerHTML=tip(i);tp.style.transform='none';const tw=tp.offsetWidth;tp.style.left=Math.max(0,X(i)+14+tw>W?X(i)-14-tw:X(i)+14)+'px';tp.style.top='6px'};
+ el.onpointerdown=el.onpointermove=e=>{phUI.live(el);const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left-X(0))/(X(n-1)-X(0)||1)*(n-1))));vl.hidden=tp.hidden=false;vl.style.left=X(i)+'px';tp.innerHTML=tip(i);tp.style.transform='none';const tw=tp.offsetWidth;tp.style.left=Math.max(0,X(i)+14+tw>W?X(i)-14-tw:X(i)+14)+'px';tp.style.top='6px'};
  el.onpointerleave=()=>phUI.stay(el,()=>{vl.hidden=tp.hidden=true})}
 // ===== 交易统计 =====
 let TT=[],cost=0,A={};
@@ -838,12 +835,12 @@ function calcA(){const d={},g=k=>d[k]=d[k]||{pnl:0,n:0,tp:0,tr:false};T.forEach(
 const TAGS=['进场','持仓','离场','止损'];
 const isSL=t=>pn(t)<0&&(/止损|stop|\bsl\b/i.test(String(t.exitReason||''))||parseFloat(t.rr)===-1);
 const willingOf=v=>{const s=String(v??'').trim();if(!s)return null;if(/^(yes|y|是|甘愿)/i.test(s))return 'y';if(/^(no|n|否|不)/i.test(s))return 'n';return 'o'};
-let CUR='USDT',WIN='#2fd27a',LOSS='#ff5a4f';
+let CUR='USDT',WIN='#2ebd85',LOSS='#f6525f';
 const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 // 时间段：过去 N 天（0 = 全部）。起点补一个点 = 那天的值
 function cut(pts,days){if(!pts.length)return pts;if(!days)return pts;const ds=dstr(new Date(now-days*864e5)),b=pts.filter(p=>p.k<ds).pop();return [{k:ds,v:b?b.v:pts[0].v,p:0,f:0,start:1},...pts.filter(p=>p.k>=ds)]}
 const dLab=s=>{const long=s.length>1&&(Date.parse(s[s.length-1].k)-Date.parse(s[0].k))>200*864e5;return p=>long?p.k.slice(2,7).replace('-','/'):p.k.slice(5).replace('-','/')};
-const rgbW=()=>S.redUp?'255,90,79':'47,210,122',rgbL=()=>S.redUp?'47,210,122':'255,90,79';
+const rgbW=()=>S.redUp?'246,82,95':'46,189,133',rgbL=()=>S.redUp?'46,189,133':'246,82,95';
 // ===== 日历 / 月度汇总（交易记录页）=====
 let cy=now.getFullYear(),cmo=now.getMonth();
 function drawCal(){const m=`${cy}-${pad(cmo+1)}`,ws=+(S.weekStart??1);$('calT').textContent=`${cy} 年 ${cmo+1} 月 ▾`;
@@ -859,7 +856,7 @@ function drawCal(){const m=`${cy}-${pad(cmo+1)}`,ws=+(S.weekStart??1);$('calT').
  // 本月统计（按日）：和旧版同样 10 项
  const dv=Object.values(byD).map(v=>v.p),w=dv.filter(v=>v>0),l=dv.filter(v=>v<0),sum=dv.reduce((a,b)=>a+b,0),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,mt=TT.filter(t=>!unf(t)&&ck(t).slice(0,7)===m),mw=mt.filter(t=>pn(t)>0).length,r=mt.length?mw/mt.length:0;
  $('wr').textContent=mt.length?(r*100).toFixed(1)+'%':'-';$('wrn').textContent=mt.length?`${mw} 胜 / ${mt.length} 笔`:'';$('wrs').textContent=H(sg(sum,n2));$('wrs').className='num '+cls(sum);$('calL').textContent=`${cmo+1} 月盈亏`;$('calS').textContent=dv.length?H(sg(sum,n2)):'-';$('calS').className='num '+(dv.length?cls(sum):'mute');
- const C=2*Math.PI*30;$('ring').innerHTML=`<circle cx="37" cy="37" r="30" fill="none" stroke="#262a33" stroke-width="8"/><circle cx="37" cy="37" r="30" fill="none" stroke="${WIN}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*r} ${C}" transform="rotate(-90 37 37)"/>`;
+ const C=2*Math.PI*30;$('ring').innerHTML=`<circle cx="37" cy="37" r="30" fill="none" stroke="#262a33" stroke-width="8"/><circle cx="37" cy="37" r="30" fill="none" stroke="${WIN}" stroke-width="8" stroke-linecap="${r?'round':'butt'}" stroke-dasharray="${C*r} ${C}" transform="rotate(-90 37 37)"/>`;
  const mo=(v,ok,c)=>ok?`<span class="${c||cls(v)}">${H(sg(v,n2))}</span>`:'-';
  const st=[['盈利天数',w.length],['亏损天数',l.length],['最佳单日',mo(dv.length?Math.max(...dv):0,dv.length)],['最差单日',mo(dv.length?Math.min(...dv):0,dv.length)],
   ['平均盈利日',mo(avg(w),w.length)],['平均亏损日',mo(avg(l),l.length)],['盈亏比',l.length&&w.length?(avg(w)/Math.abs(avg(l))).toFixed(2):'-'],['日均盈亏',mo(dv.length?sum/dv.length:0,dv.length)]];
@@ -873,7 +870,7 @@ function drawMon(){const g={};Object.entries(A).forEach(([k,d])=>{if(!d.tr)retur
  const wr=$('trMonW'),cr=wr.querySelector('tr.cur');requestAnimationFrame(()=>{wr.scrollTop=wr.scrollHeight;if(cr&&(cr.offsetTop<wr.scrollTop||cr.offsetTop>wr.scrollTop+wr.clientHeight-30))wr.scrollTop=cr.offsetTop-wr.clientHeight/2})}
 const resOf=t=>!isT(t)?['其他','mute']:unf(t)?['未成交','mute']:pn(t)>0?['盈利','win']:pn(t)<0?(isSL(t)?['止损','loss']:['亏损','loss']):['持平','mute'];
 const sorted=()=>[...T].sort((a,b)=>ck(b).localeCompare(ck(a))||(b.no||0)-(a.no||0));
-const dirTag=t=>!isT(t)?'<span class="tag">其他</span>':t.dir==='LONG'?'<span class="tag l">LONG</span>':t.dir==='SHORT'?'<span class="tag s">SHORT</span>':'';
+const dirTag=t=>!isT(t)?'<span class="tag">其他</span>':t.dir==='LONG'?'<span class="tag dirl">LONG</span>':t.dir==='SHORT'?'<span class="tag dirs">SHORT</span>':'';
 // ===== 交易记录 =====
 const F={q:'',pair:'',dir:'',res:'',mon:''};let trN=25;
 function fillTrOpts(){const pairs=[...new Set(TT.map(t=>t.pair).filter(Boolean))].sort(),months=[...new Set(T.map(t=>ck(t).slice(0,7)).filter(Boolean))].sort().reverse();
@@ -972,23 +969,24 @@ function fillTr(){drawCal();const L=filt(),real=L.filter(isT),w=real.filter(t=>p
  if(rets.length>=2){const m=rets.reduce((a,b)=>a+b,0)/rets.length,sd=Math.sqrt(rets.reduce((a,b)=>a+(b-m)**2,0)/(rets.length-1));if(sd>0)shp=m/sd}
  let st=0,ms=0;[...real].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id).forEach(t=>{if(pn(t)<0){st++;ms=Math.max(ms,st)}else st=0});
  $('trK').innerHTML=kp('交易笔数',real.length,`盈 ${w.length} · 亏 ${l.length} · 平 ${real.length-w.length-l.length}`)+
-  kp('胜率',real.length?(w.length/real.length*100).toFixed(1)+'%':'-','&nbsp;')+
+  kp('胜率',real.length?(w.length/real.length*100).toFixed(1)+'%':'-',real.length?`<i class="wl"><b style="flex:${w.length}"></b><b style="flex:${real.length-w.length-l.length}"></b><b style="flex:${l.length}"></b></i>`:'&nbsp;')+
   kp('交易盈亏',H(sg(tp,n2)),`${esc(CUR)}${costs.length?` · <a class="costTg" title="${costOpen?'收起':'展开'}交易成本">成本 ${costOpen?'▾':'▸'}</a>`:''}`+(costs.length&&costOpen?`<div class="costDt">成本 <span class="${cls(cs)}">${H(sg(cs,n2))}</span> · ${costs.length} 笔<br>合计 <span class="${cls(tp+cs)}">${H(sg(tp+cs,n2))}</span></div>`:''),cls(tp))+
   kp('盈亏比（均盈/均亏）',w.length&&l.length?(aw/Math.abs(al)).toFixed(2):'-',`均盈 ${H(sg(aw,n2))} · 均亏 ${H(sg(al,n2))}`)+
-  kp('夏普比率',shp==null?'-':shp.toFixed(2),'按每笔收益率 · 未年化',shp==null?'':cls(shp))+
+  kp('夏普比率',shp==null?'-':shp.toFixed(2),'按每笔收益率 · 未年化','')+
   kp('最大连亏',ms+' 笔','按开仓日顺序')+
   kp('最佳单',real.length?H(sg(Math.max(...real.map(pn)),n2)):'-',real.length?`最差 <span class="loss">${H(sg(Math.min(...real.map(pn)),n2))}</span>`:'',real.length?'win':'');
  $('trK').onclick=e=>{if(e.target.closest('.costTg')){costOpen=!costOpen;S.ui.costOpen=costOpen;save();fillTr()}};
  $('fCnt').textContent=`${L.length} 笔`;renderTable(L);
- $('trList').innerHTML=L.slice(0,trN).map(t=>{const o=!isT(t),r=rOf(t);
-  return `<div class="trow" data-id="${t.id}"><span class="mute num c1">#${t.no??''}</span><span class="num c2">${ck(t)}${!o&&(t.exitReason||t.reason)?' · '+esc(t.exitReason||t.reason):''}</span><span class="c3"><b class="mute" style="font-weight:600">#${t.no??''}</b> ${o?'':`<b>${esc(t.pair)}</b> `}${dirTag(t)}${o?` <span class="mute" style="font-size:12px">${esc(t.exitReason||t.reason||'')}</span>`:''}</span><span class="num mute c4" style="font-size:13px">${o?'':`${t.entry??''} → ${t.exit||'<i>未成交</i>'}`}</span><span class="num c5 ${r==null||o?'mute':cls(r)}">${o||r==null?'–':(r>0?'+':'')+r.toFixed(1)+'R'}</span><span class="p num ${cls(pn(t))}">${H(sg(pn(t),n2))}</span><span class="tg c6">${(t.tags||[]).map(g=>`<span class="tag a">${esc(g)}</span>`).join('')}${t.fix?'<span class="tag">有方案</span>':''}</span></div>`}).join('')||'<div class="lbl" style="padding:20px">没有符合条件的交易</div>';
+ const mg={};real.forEach(t=>{const k=ck(t).slice(0,7),o=mg[k]=mg[k]||{n:0,p:0};if(!unf(t))o.n++;o.p+=pn(t)});let mk='';
+ $('trList').innerHTML=L.slice(0,trN).map(t=>{const o=!isT(t),r=rOf(t),k=ck(t).slice(0,7),g=mg[k],hd=k===mk?'':`<div class="mgh"><b>${k?mlab(k):'没有日期'}</b>${g?`<span>${g.n} 笔</span><span class="sp"></span><b class="num ${cls(g.p)}">${H(sg(g.p,n2))}</b>`:''}</div>`;mk=k;
+  return hd+`<div class="trow" data-id="${t.id}"><span class="mute num c1">#${t.no??''}</span><span class="num c2">${ck(t)}${!o&&(t.exitReason||t.reason)?' · '+esc(t.exitReason||t.reason):''}</span><span class="c3"><b class="mute" style="font-weight:600">#${t.no??''}</b> ${o?'':`<b>${esc(t.pair)}</b> `}${dirTag(t)}${o?` <span class="mute" style="font-size:12px">${esc(t.exitReason||t.reason||'')}</span>`:''}</span><span class="num mute c4" style="font-size:13px">${o?'':`${t.entry??''} → ${t.exit||'<i>未成交</i>'}`}</span><span class="num c5 ${r==null||o?'mute':cls(r)}">${o||r==null?'–':(r>0?'+':'')+r.toFixed(1).replace('-','−')+'R'}</span><span class="p num ${cls(pn(t))}">${H(sg(pn(t),n2))}</span><span class="tg c6">${(t.tags||[]).map(g=>`<span class="tag a">${esc(g)}</span>`).join('')}${t.fix?'<span class="tag">有方案</span>':''}</span></div>`}).join('')||'<div class="lbl" style="padding:20px">没有符合条件的交易</div>';
  $('trMore').hidden=L.length<=trN;$('trMore').textContent=`显示更多（还有 ${L.length-trN} 笔）`;
  // 按币种
  const bp={};real.forEach(t=>{const k=t.pair||'?';(bp[k]=bp[k]||{p:0,n:0,w:0});bp[k].p+=pn(t);bp[k].n++;if(pn(t)>0)bp[k].w++});
  const pk=Object.entries(bp).sort((a,b)=>b[1].n-a[1].n),pm=Math.max(1,...pk.map(e=>Math.abs(e[1].p)));
  $('byPair').innerHTML=pk.map(([k,v])=>`<div class="hb"><span><b>${esc(k)}</b><br><span class="mute" style="font-size:11px">${v.n} 笔 · 胜 ${(v.w/v.n*100).toFixed(0)}%</span></span><span class="t"><b style="${v.p>=0?'left:50%':'right:50%'};width:${Math.abs(v.p)/pm*50}%;background:${v.p>=0?'var(--win)':'var(--loss)'}"></b></span><span class="v num ${cls(v.p)}">${H(sg(v.p,n2))}</span></div>`).join('')||'<span class="lbl">–</span>';
  // 多空
- $('byDir').innerHTML=[['LONG','l'],['SHORT','s']].map(([d,c])=>{const a=real.filter(t=>t.dir===d),p=a.reduce((s,t)=>s+pn(t),0),ww=a.filter(t=>pn(t)>0).length;
+ $('byDir').innerHTML=[['LONG','dirl'],['SHORT','dirs']].map(([d,c])=>{const a=real.filter(t=>t.dir===d),p=a.reduce((s,t)=>s+pn(t),0),ww=a.filter(t=>pn(t)>0).length;
   return `<div class="dbox"><span class="tag ${c}">${d}</span><div class="r" style="margin-top:10px"><span>笔数</span><b class="num">${a.length}</b></div><div class="r"><span>胜率</span><b class="num">${a.length?(ww/a.length*100).toFixed(0)+'%':'-'}</b></div><div class="r"><span>盈亏</span><b class="num ${cls(p)}">${a.length?H(sg(p,n2)):'-'}</b></div></div>`}).join('');
  // 加仓表现：有结构化加仓记录后才显示（旧的文字加仓不算）
  {const g={'没加仓':[],'顺势加仓':[],'逆势加仓':[]};real.forEach(t=>{const f=addInfo(t);if(f)g[f.rows.some(r=>r.k==='逆势')?'逆势加仓':'顺势加仓'].push(t);else if(!String(t.addOn??'').trim())g['没加仓'].push(t)});
@@ -1037,21 +1035,21 @@ function drawBig(){
  cuChart($('bigChart'),bigRg,r=>{bigRg=r;bigPre=r?null:'all';drawBig()})}
 function cuChart(host,rg,onZoom){const all=cuData();
  if(!all.length){host.innerHTML='<div class="lbl">暂无数据</div>';return}
- const W=Math.max(320,host.clientWidth),Hh=Math.max(200,host.clientHeight),L=onZoom?64:56,R=14,T0=12,B=26,DAY=864e5,dayOf=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+ const W=Math.max(320,host.clientWidth),Hh=Math.max(200,host.clientHeight),L=4,R=onZoom?52:56,T0=12,B=26,DAY=864e5,dayOf=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
  let t0=all[0].t,t1=Math.max(all[all.length-1].t,t0+DAY);if(rg){t0=rg[0];t1=rg[1]}t0=dayOf(t0);t1=dayOf(t1);if(t1<=t0)t1=t0+DAY;if(!rg)t0-=DAY;
  const ev={};all.forEach(p=>{if(!p.start)ev[p.d]=p});const dp=[];let j=0,cv=all[0].v;
  for(const d=new Date(t0);d.getTime()<=t1;d.setDate(d.getDate()+1)){const t=d.getTime();while(j<all.length&&all[j].t<=t){cv=all[j].v;j++}const k=dstr(d);dp.push({t,d:k,v:cv,e:ev[k]||null})}
  let b0=0;for(const p of all){if(p.t<t0)b0=p.v;else break}if(b0)dp.forEach(p=>p.v-=b0); // 时间段开始前的累计归零
  let mn=Math.min(...dp.map(p=>p.v)),mx=Math.max(...dp.map(p=>p.v));if(mn===mx){mn-=1;mx+=1}const pd=(mx-mn)*.1;mn-=pd;mx+=pd;
  const X=t=>L+(W-L-R)*(t-t0)/(t1-t0),Y=v=>Hh-B-(Hh-B-T0)*(v-mn)/(mx-mn),yt=niceTicks(mn,mx,5),dec=yt.length>1&&yt[1]-yt[0]<1?2:0;let g='';
- yt.forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#262a33"/><text x="${L-8}" y="${(Y(v)+4).toFixed(1)}" fill="#8a909c" font-size="11" text-anchor="end">${hide?'••••':v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})}</text>`});
- const nl=W<420?2:W<620?3:5;for(let i=0;i<=nl;i++){const t=t0+(t1-t0)*i/nl;g+=`<text x="${X(t).toFixed(1)}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="${i===0?'start':i===nl?'end':'middle'}">${dstr(new Date(t))}</text>`}
+ yt.forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="${Math.abs(v)<1e-9?'g0':'gx'}"/><text class="ax" x="${W-R+10}" y="${(Y(v)+4).toFixed(1)}">${kf(v)}</text>`});
+ const nl=W<420?2:W<620?3:5;for(let i=0;i<=nl;i++){const t=t0+(t1-t0)*i/nl;g+=`<text x="${X(t).toFixed(1)}" y="${Hh-6}" class="ax" text-anchor="${i===0?'start':i===nl?'end':'middle'}">${t1-t0>200*DAY?dstr(new Date(t)).slice(0,7).replace('-','/'):dstr(new Date(t)).slice(5).replace('-','/')}</text>`}
  const line=dp.map(p=>`${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' '),evs=dp.filter(p=>p.e),gid='bg'+Math.random().toString(36).slice(2,7);
- host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa7ff" stop-opacity=".3"/><stop offset="1" stop-color="#7aa7ff" stop-opacity="0"/></linearGradient></defs>${g}
-  <polygon points="${X(dp[0].t).toFixed(1)},${Hh-B} ${line} ${X(dp[dp.length-1].t).toFixed(1)},${Hh-B}" fill="url(#${gid})"/><polyline points="${line}" fill="none" stroke="#7aa7ff" stroke-width="2.2" stroke-linejoin="round"/>
-  ${evs.length<=80?evs.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.8" fill="#7aa7ff"/>`).join(''):''}
-  <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#8a909c" stroke-dasharray="3 3" opacity="0" style="pointer-events:none"/><circle class="cc" r="5" fill="#7aa7ff" stroke="#16181d" stroke-width="2" opacity="0" style="pointer-events:none"/>
-  <rect class="sel" y="${T0}" height="${Hh-B-T0}" fill="#7aa7ff" opacity="0" style="pointer-events:none"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent" style="cursor:crosshair"/></svg><div class="ctip" hidden></div>`;
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6695f5" stop-opacity=".3"/><stop offset="1" stop-color="#6695f5" stop-opacity="0"/></linearGradient></defs>${g}
+  <polygon points="${X(dp[0].t).toFixed(1)},${Hh-B} ${line} ${X(dp[dp.length-1].t).toFixed(1)},${Hh-B}" fill="url(#${gid})"/><polyline points="${line}" fill="none" stroke="#6695f5" stroke-width="2.2" stroke-linejoin="round"/>
+  ${endTag(X(dp[dp.length-1].t).toFixed(1),Y(dp[dp.length-1].v).toFixed(1),0,W,'var(--c1)')}${onZoom&&evs.length<=80?evs.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.8" fill="#6695f5"/>`).join(''):''}
+  <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#8a909c" stroke-dasharray="3 3" opacity="0" style="pointer-events:none"/><circle class="cc" r="5" fill="#6695f5" stroke="#16181d" stroke-width="2" opacity="0" style="pointer-events:none"/>
+  <rect class="sel" y="${T0}" height="${Hh-B-T0}" fill="#6695f5" opacity="0" style="pointer-events:none"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent" style="cursor:crosshair"/></svg><div class="ctip" hidden></div>`;
  const svg=host.querySelector('svg'),ov=svg.querySelector('.ovr'),cg=svg.querySelector('.cg'),cc=svg.querySelector('.cc'),sel=svg.querySelector('.sel'),tip=host.querySelector('.ctip');
  const toX=e=>{const r=svg.getBoundingClientRect();return Math.min(Math.max((e.clientX-r.left)*W/r.width,L),W-R)};
  const pick=x=>{const t=t0+(x-L)/(W-L-R)*(t1-t0);let i=Math.round((t-t0)/DAY);return dp[Math.max(0,Math.min(dp.length-1,i))]};
@@ -1094,7 +1092,7 @@ function showTrade(id,list){const t=T.find(x=>String(x.id)===String(id));if(!t)r
  const s2o=o?kv([['类别',has(t.cat)?esc(t.cat):null],['原始金额',has(t.feeAmt)?`${H(n2(+t.feeAmt))} ${esc(t.feeCur||CUR)}`+(t.feeFx?` <span class="mute">· 汇率 ${esc(t.feeFx)}</span>`:''):null],['资金',capTxt]]):'';
  let s3='';
  if(!o){const bx=(l,v,c2)=>`<div><small>${l}</small><b class="${c2||''}">${v==null||v===''?'<span class="mute">—</span>':v}</b></div>`;
-  s3=`<div class="srr">${bx('预期 RR',has(t.expRR)?esc(t.expRR):null)}<i>→</i>${bx('实际 RR',rn!=null?rn.toFixed(2):(has(rv)?esc(rv):null),rn!=null?cls(rn):'')}<i>→</i>${bx('最高 RR',has(t.highRR)?esc(t.highRR):null)}</div>`;
+  s3=`<div class="srr">${bx('预期 RR',has(t.expRR)?esc(t.expRR):null)}<i>→</i>${bx('实际 RR',rn!=null?rn.toFixed(2).replace('-','−'):(has(rv)?esc(rv):null),rn!=null?cls(rn):'')}<i>→</i>${bx('最高 RR',has(t.highRR)?esc(t.highRR):null)}</div>`;
   const mp=nm(t.maxProfit),rows=[];
   if(mp!=null&&mp>0){rows.push(['最大浮盈',H(n2(mp))+(+t.maxPct>0?` <span class="mute">（${+t.maxPct}%）</span>`:'')]);if(pn(t)<mp)rows.push(['回吐',`<span class="loss">${H(n2(mp-pn(t)))}</span> <span class="mute">（从最高点少拿了 ${Math.round((mp-pn(t))/mp*100)}%）</span>`])}
   if(!u){const e=nm(t.exit),s=nm(t.sl);let ex=null;
@@ -1127,7 +1125,7 @@ function showTrade(id,list){const t=T.find(x=>String(x.id)===String(id));if(!t)r
  openDr(`<div class="dh"><h3>#${t.no} ${o?esc(t.exitReason||t.reason||'其他'):esc(t.pair||'')}</h3>${o?'':dirTag(t)}<span class="tag ${res[1]==='win'?'l':res[1]==='loss'?'s':''}">${res[0]}</span><div class="sp"></div><button class="x" id="drx">×</button></div>
  <div class="lbl num">开仓 ${esc(t.date)}${t.closeDate?` → 平仓 ${esc(t.closeDate)}`:''} · ${hold}</div>
  <div class="snav"><button class="pill" data-nav="-1" ${i<=0?'disabled':''}>‹ 上一笔</button><button class="pill" data-nav="1" ${i>=SL.length-1?'disabled':''}>下一笔 ›</button><span class="sp"></span><button class="btn" data-edit="${t.id}">编辑</button></div>
- <div class="shero"><div><span class="k">盈亏</span><span class="num ${cls(pn(t))}" style="font-size:34px;font-weight:800">${H(sg(pn(t),n2))}</span> <span class="mute">${esc(CUR)}</span></div>${pct!=null?`<div><span class="k">占交易前资金</span><b class="num ${cls(pn(t))}" style="font-size:18px">${(pct>0?'+':'')+pct.toFixed(2)}%</b></div>`:''}${rn!=null&&!o?`<div><span class="k">R 倍数</span><b class="num ${cls(rn)}" style="font-size:18px">${(rn>0?'+':'')+rn.toFixed(2)}R</b></div>`:''}</div>
+ <div class="shero"><div><span class="k">盈亏</span><span class="num ${cls(pn(t))}" style="font-size:34px;font-weight:600">${H(sg(pn(t),n2))}</span> <span class="mute">${esc(CUR)}</span></div>${pct!=null?`<div><span class="k">占交易前资金</span><b class="num ${cls(pn(t))}" style="font-size:18px">${(pct>0?'+':'')+pct.toFixed(2).replace('-','−')}%</b></div>`:''}${rn!=null&&!o?`<div><span class="k">R 倍数</span><b class="num ${cls(rn)}" style="font-size:18px">${(rn>0?'+':'')+rn.toFixed(2).replace('-','−')}R</b></div>`:''}</div>
  ${o?box('费用信息',s2o?`<div class="skv">${s2o}</div>`:''):box('交易概况',s2?`<div class="skv">${s2}</div>`:'')}
  ${o?'':box('计划 vs 实际',s3)}
  ${o?box('说明',txt('名称',t.exitReason)+txt('备注',t.reason)):box('决策与原因',s4)}
@@ -1188,7 +1186,7 @@ function tradeForm(t,date,keep){if(!keep)DUNDO=null;t=t&&t.id!=null?t:null;TED=t
   ${inp('开单原因','reason','placeholder="例如：SMC、顺势、order block"','f2')}
   ${ta('进场决策（决策日记：当下是什么原因支持/不支持这个决定）','decision')}
   <label class="f2">找出问题 / 成功之处（可多选）<span class="chips" id="t_tags">${TAGS.map(g=>`<span class="chip ${(x.tags||[]).includes(g)?'on':''}" data-tg="${g}">${g}</span>`).join('')}</span></label>
-  ${ta('<span class="win">做对了什么</span>','good','',3)}${ta('<span class="loss">做错了什么</span>','detail','',3)}
+  ${ta('做对了什么','good','',3)}${ta('做错了什么','detail','',3)}
   ${ta('为什么会做出这样的决定','why')}${ta('解决方案 / 下次提醒','fix')}
   ${inp('止损甘愿吗','willing','placeholder="例如：yes，如果价格碰到就代表不是预想的情况"','f2')}
  </div>
@@ -1326,7 +1324,7 @@ const NF={q:'',tag:'',mon:'',res:'',sort:'d',view:'read',sel:null,mread:false};
 let allTags=[],NALL=[];const hasNote=hasNote2;
 function fillNtOpts(){allTags=[...new Set(TT.flatMap(t=>t.tags||[]))];NALL=T.filter(hasNote);const ms=[...new Set(NALL.map(t=>ck(t).slice(0,7)))].sort().reverse();if(NF.mon&&!ms.includes(NF.mon))NF.mon='';
  $('nMon').innerHTML='<option value="">全部月份</option>'+ms.map(m=>`<option ${m===NF.mon?'selected':''}>${m}</option>`).join('')}
-const TAGC={进场:'#7aa7ff',离场:'#ffd166',持仓:'#a29bfe',止损:'#ff5a4f'};
+const TAGC={进场:'#6695f5',离场:'#ffd166',持仓:'#a29bfe',止损:'#f6525f'};
 const clip=s=>String(s||'').replace(/\s+/g,' ').trim();
 const resTag=t=>pn(t)>0?'<span class="tag l">盈利</span>':pn(t)<0?'<span class="tag s">亏损</span>':'<span class="tag">持平</span>';
 let NL=[];
@@ -1359,14 +1357,14 @@ function niHtml(t){const prob=clip(t.detail||t.why||t.decision||t.good||t.exitRe
 function drawPane(){const i=NL.findIndex(t=>t.id===NF.sel),t=NL[i];if(!t)return;const r=rOf(t);
  const row=(lab,c,v,pre='')=>(v||pre)?`<div class="rdr"><div class="rdlab"><i style="background:${c}"></i>${lab}</div><div class="rdtx">${pre}${esc(v||'')}</div></div>`:'';
  const w=willingOf(t.willing),wPre=w==='y'?'<span class="tag l">是</span> ':w==='n'?'<span class="tag s">否</span> ':'',wTxt=String(t.willing||'');
- const facts=[['进场',t.entry],['止损',t.sl],['离场',t.exit],['仓位',t.size],['R 倍数',r==null?'':(r>0?'+':'')+r.toFixed(2)+'R'],['单笔风险',t.riskUsd?'$'+t.riskUsd:'']].filter(f=>f[1]!==''&&f[1]!=null);
+ const facts=[['进场',t.entry],['止损',t.sl],['离场',t.exit],['仓位',t.size],['R 倍数',r==null?'':(r>0?'+':'')+r.toFixed(2).replace('-','−')+'R'],['单笔风险',t.riskUsd?'$'+t.riskUsd:'']].filter(f=>f[1]!==''&&f[1]!=null);
  $('rdp').innerHTML=`<div class="rdnav"><button class="pill rdback" data-nb>‹ 列表</button><button class="pill" data-nmv="-1" ${i?'':'disabled'}>‹ 上一篇</button><span class="lbl num">${i+1} / ${NL.length}</span><button class="pill" data-nmv="1" ${i<NL.length-1?'':'disabled'}>下一篇 ›</button><span class="sp"></span><span class="lbl kh">键盘 ↑ ↓ 也能切换</span></div>
  <div class="rdhd"><div class="lbl num">#${t.no} · ${t.date&&t.closeDate&&t.date!==t.closeDate?t.date+' 开仓 → '+t.closeDate+' 平仓':ck(t)}</div>
-  <div class="rdtt"><h2>${esc(t.pair)}</h2>${dirTag(t)}${resTag(t)}<span class="sp"></span><span class="num ${cls(pn(t))}" style="font-size:30px;font-weight:800">${H(sg(pn(t),n2))}</span></div>
+  <div class="rdtt"><h2>${esc(t.pair)}</h2>${dirTag(t)}${resTag(t)}<span class="sp"></span><span class="num ${cls(pn(t))}" style="font-size:30px;font-weight:600">${H(sg(pn(t),n2))}</span></div>
   <div class="rdfacts num">${facts.map(([a,b])=>`<span>${a}<b>${esc(b)}</b></span>`).join('')}</div>
   ${(t.tags||[]).length?`<div class="rdtags"><span class="lbl">问题环节</span>${t.tags.map(g=>`<span class="tag a">${esc(g)}</span>`).join('')}</div>`:''}</div>
  ${t.fix?`<div class="rdfix"><div class="lbl">解决方案 / 下次提醒</div><p>${esc(t.fix)}</p></div>`:'<div class="rdfix none"><div class="lbl">还没写「解决方案 / 下次提醒」</div></div>'}
- <div class="rdbody">${row('开单原因','#7aa7ff',t.reason)}${row('进场决策','#7aa7ff',t.decision)}${row('离场 / 止损原因','#ffd166',t.exitReason)}${row('做对了什么','#2fd27a',t.good)}${row('做错了什么','#ff5a4f',t.detail)}${row('为什么这样决定','#fd9644',t.why)}${row('止损甘愿吗','#8a909c',wTxt,wPre)}</div>
+ <div class="rdbody">${row('开单原因','#6695f5',t.reason)}${row('进场决策','#6695f5',t.decision)}${row('离场 / 止损原因','#ffd166',t.exitReason)}${row('做对了什么','#2ebd85',t.good)}${row('做错了什么','#f6525f',t.detail)}${row('为什么这样决定','#fd9644',t.why)}${row('止损甘愿吗','#8a909c',wTxt,wPre)}</div>
  <div class="rdft"><button class="lnk" data-op="${t.id}">查看这笔交易的总结 ›</button>　<button class="lnk" data-gt="${t.id}">跳到「交易记录」里的这一笔 ›</button></div>`}
 function selNote(id,scroll){NF.sel=id;document.querySelectorAll('#rdl .ni').forEach(b=>b.classList.toggle('on',+b.dataset.ni===id));drawPane();
  const b=document.querySelector(`#rdl .ni[data-ni="${id}"]`);if(scroll&&b)b.scrollIntoView({block:'nearest'});const p=$('rdp');if(p&&p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'})}
@@ -1474,23 +1472,23 @@ function monTbl(yr,hl){const labels=[],iv=[],ev=[],avm=[];let ti=0,te=0,tt=0,tp=
   rows+=`<tr class="avg" title="已过完、有记录的月份共 ${n} 个月（本月还没过完不算）；每一列的合计 ÷ ${n}，没记的格子当 0"><td>月平均<small style="display:block;font-weight:400">÷ ${n} 个月</small></td><td class="num win">${H(n0(ai))}</td><td class="num ${cls(at)}">${sg0(at)}</td><td class="num ${cls(ap)}">${sg0(ap)}</td><td class="num ${cls(aT)}">${H(n0(aT))}</td><td class="num loss">${H(n0(ae))}</td><td class="num ${cls(aB)}">${sg0(aB)}</td><td class="num mute">${rt(aB,aT)}</td></tr>`}
  return {h:'<thead><tr><th>月份</th><th>主动收入</th><th>交易</th><th>扑克</th><th>总收入</th><th>支出</th><th>结余</th><th>储蓄率</th></tr></thead><tbody>'+rows+'</tbody>',labels,iv,ev}}
 function fillNwT(){$('yrLbl').textContent=yr;const {h,labels,iv,ev}=monTbl(yr,nwSel());$('nwTbl').innerHTML=h;
- lineChart($('ieChart'),labels,[{color:WIN,vals:iv},{color:LOSS,vals:ev}],i=>{const a=iv[i],b=ev[i];return `<b>${yr} 年 ${i+1} 月</b>总收入 <span class="${a!=null?cls(a):''}">${a!=null?H(n0(a)):'–'}</span><br>支出 <span class="loss">${b!=null?H(n0(b)):'–'}</span>`+(a!=null&&b!=null?`<br>结余 <span class="${cls(a-b)}">${H(sg(a-b,n0))}</span>`:'')})}
+ lineChart($('ieChart'),labels,[{color:WIN,vals:iv},{color:LOSS,vals:ev}],i=>{const a=iv[i],b=ev[i];return `<b>${yr} 年 ${i+1} 月</b>总收入 <span>${a!=null?H(n0(a)):'–'}</span><br>支出 <span>${b!=null?H(n0(b)):'–'}</span>`+(a!=null&&b!=null?`<br>结余 <span class="${cls(a-b)}">${H(sg(a-b,n0))}</span>`:'')})}
 // 六张卡片：主动收入 / 交易 / 扑克 / 总收入 / 支出 / 结余（和记账页表头同名、同顺序）
 let nwM='';const nwSel=()=>nwM||cm,nwPre=()=>nwSel()===cm?'本月':(nwSel().slice(0,4)===cm.slice(0,4)?'':nwSel().slice(0,4)+' 年 ')+(+nwSel().slice(5))+' 月';
 function fillNwK(){const M=nwSel(),r=N.months[M]||{},E=LG.filter(e=>e.date.startsWith(M)),inc=+r.income||0,ex=+r.expense||0,pk=+r.poker||0,tr=mTradeD(M);
  const hI=E.some(e=>e.type==='inc'),hE=E.some(e=>e.type==='exp'),hP=E.some(e=>e.type==='pk'),pkW=E.filter(e=>e.type==='pk'&&e.amount>0).reduce((s,e)=>s+e.amount,0),pkL=Math.abs(E.filter(e=>e.type==='pk'&&e.amount<0).reduce((s,e)=>s+e.amount,0));
  const list=ty=>{const L=E.filter(e=>e.type===ty),g={};L.forEach(e=>{const k=e.old?(e.lit.name||'未命名'):e.cat;g[k]=(g[k]||0)+e.amount});const a=Object.entries(g);return L.length>1?`${L.length} 笔：`+a.slice(0,6).map(([k,v])=>`${esc(k)} ${H(n0(v))}`).join(' · ')+(a.length>6?' …':''):''};
  const tot=inc+tr.net+pk,any=hI||hP||tr.has;
- $('nwK').innerHTML=kp('主动收入',hI?H(sg(inc,n2)):'–',list('inc'),hI?cls(inc):'mute')+
+ $('nwK').innerHTML=kp('主动收入',hI?H(sg(inc,n2)):'–',list('inc'),hI?'':'mute')+
   kp('交易',tr.has?H(sg(tr.net,n2)):'–',tr.has?`盈利 ${H(n0(tr.w))} · 亏损 ${H(n0(-tr.l))}`:'这个月没有交易',tr.has?cls(tr.net):'mute')+
   kp('扑克',hP?H(sg(pk,n2)):'–',hP?`赢 ${H(n0(pkW))} · 输 ${H(n0(pkL))}`:'这个月没有扑克记录',hP?cls(pk):'mute')+
-  kp('总收入',any?H(sg(tot,n2)):'–','主动收入 + 交易 + 扑克',any?cls(tot):'mute')+
-  kp('支出',hE?H(sg(-ex,n2)):'–',list('exp'),hE?'loss':'mute')+
+  kp('总收入',any?H(sg(tot,n2)):'–','主动收入 + 交易 + 扑克',any?'':'mute')+
+  kp('支出',hE?H(sg(-ex,n2)):'–',list('exp'),hE?'':'mute')+
   kp('结余',any||hE?H(sg(tot-ex,n2)):'–','总收入 − 支出'+(hE&&tot>0?` · 储蓄率 ${((tot-ex)/tot*100).toFixed(0)}%`:''),any||hE?cls(tot-ex):'mute');
  $('nwK').dataset.m=mlab(M);$('nwK').querySelectorAll('.kpi').forEach(k=>{const e=k.querySelector('.sub');k.title=e.textContent;e.remove()})}
 function fillNw(){const tt=total();$('nw2Usd').innerHTML=`${H(n0(tt))} <small style="font-size:16px;color:var(--mute);font-weight:600">MYR</small>`;$('nw2Myr').textContent=H(`交易账户 ${n0(tradeMyr())} + 其他 ${n0(other())}`)+` · 1 ${CUR} = ${fx} MYR`;
  nwGoal();const ser=series(),sv=nwR2?ser.slice(-nwR2):ser,last=ser[ser.length-1].k,first=ser[0].k;
- area($('nwChart2'),sv,'#2fd27a',undefined,p=>`<b>${p.k}</b>总净值 ${H(n0(p.v))} MYR${p.k!==first?`<br>当月结余 <span class="${cls(bal(p.k))}">${H(sg(bal(p.k),n0))}</span>`:''}<br><span class="mute">${p.k===last?'现在的实际总净值':'按本月倒推'}</span>`);
+ area($('nwChart2'),sv,'#2ebd85',undefined,p=>`<b>${p.k}</b>总净值 ${H(n0(p.v))} MYR${p.k!==first?`<br>当月结余 <span class="${cls(bal(p.k))}">${H(sg(bal(p.k),n0))}</span>`:''}<br><span class="mute">${p.k===last?'现在的实际总净值':'按本月倒推'}</span>`);
  fillRecL();fillAcc();fillNwK();fillNwT()}
 function setNwM(m){nwM=m===cm?'':m;fillRecL();fillNwK();fillNwT()}
 $('nwTbl').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr||tr.dataset.m>cm)return;if(e.target.closest('.go')){lgM=tr.dataset.m;lgTab='list';lgT='';lgQ='';phUI.nav('lg');return}phUI.mon(tr,()=>setNwM(tr.dataset.m))};
@@ -1502,7 +1500,7 @@ $('accs').onclick=e=>{const r=e.target.closest('[data-acc]');if(r)accForm(r.data
 const EXC0=['餐饮','零食','日用','购物','交通','汽车','居住','水电','通讯','娱乐','运动','旅行','医疗','学习','人情','其他'],INC0=['工资','奖金','红包','报销','副业','利息','投资','其他'];let EXC=EXC0.slice(),INC=INC0.slice();
 const EMO={餐饮:'🍜',零食:'🧋',日用:'🧴',购物:'🛍️',交通:'🚗',汽车:'⛽',居住:'🏠',水电:'💡',通讯:'📱',娱乐:'🎮',运动:'🏸',旅行:'✈️',医疗:'💊',学习:'📚',人情:'🎁',其他:'📦',工资:'💼',奖金:'🏆',红包:'🧧',报销:'🧾',副业:'🛠️',利息:'🏦',投资:'📈',扑克:'🃏',转账:'🔁',对账:'⚖️'};
 const PAL=['#ff9f43','#feca57','#48dbfb','#ff6b9d','#54a0ff','#a29bfe','#1dd1a1','#ffd166','#0fb9b1','#f368e0','#26de81','#45aaf2','#ff7675','#7bed9f','#fd79a8','#8a909c'];
-const CC={扑克:'#fd9644',转账:'#7aa7ff',对账:'#b2bec3'};EXC.forEach((c,i)=>CC[c]=PAL[i]);INC.forEach((c,i)=>CC[c]=CC[c]||PAL[(i*3+1)%15]);CC['其他']='#8a909c';
+const CC={扑克:'#fd9644',转账:'#6695f5',对账:'#b2bec3'};EXC.forEach((c,i)=>CC[c]=PAL[i]);INC.forEach((c,i)=>CC[c]=CC[c]||PAL[(i*3+1)%15]);CC['其他']='#8a909c';
 const col=c=>CC[c]||PAL[[...c].reduce((s,ch)=>s+ch.charCodeAt(0),0)%15];
 const ci=c=>`<i class="ci" style="background:${col(c)}2e;color:${col(c)}">${EMO[c]||esc((c||'?')[0])}</i>`;
 let LG=[],ACC=[];
@@ -1570,7 +1568,7 @@ function renderSheet(){const t=SH.type,cats=t==='exp'?EXC:t==='inc'?INC:null,sho
  :t==='pk'?pkForm()
  :`<div class="cg one"><div class="bigpick xf"><label>从<select class="fi" id="shFrom">${accOpts(SH.acc)}</select></label><span style="font-size:22px">→</span><label>转到<select class="fi" id="shTo">${accOpts(SH.to)}</select></label></div><div class="lbl" style="text-align:center">转账不算收入或支出，只是钱换了个账户</div></div>`}
  ${t==='pk'?'':showK?`<div class="kp">
-  <div class="kr1">${ci(t==='xfer'?'转账':SH.cat)}<input id="shN" placeholder="备注…" value="${esc(SH.note)}" autocomplete="off"><span class="amtd num ${t==='xfer'?'':neg?'loss':'win'}">${SH.expr?esc(SH.expr).replace(/-/g,'−'):'0.00'}</span></div>
+  <div class="kr1">${ci(t==='xfer'?'转账':SH.cat)}<input id="shN" placeholder="备注…" value="${esc(SH.note)}" autocomplete="off"><span class="amtd num ${t==='pk'?(neg?'loss':'win'):''}">${SH.expr?esc(SH.expr).replace(/-/g,'−'):'0.00'}</span></div>
   <div class="kopt">${t!=='xfer'?`<select class="chipsel" id="shAcc" title="账户">${accOpts(SH.acc,1)}</select>`:''}${op?`<span class="lbl num">= ${n2(evalE(SH.expr))}</span>`:''}${SH.date<cm+'-01'?'<span class="lbl">补记以前的月份：不改账户余额</span>':''}<span class="sp"></span>${SH.edit?'':`<label class="lbl" style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="shAg" ${SH.again?'checked':''}>记完继续记</label>`}</div>
   <div class="keys">${['7','8','9','date','4','5','6','+','1','2','3','-','.','0','bk','ok'].map(k=>`<button data-k="${k}" class="${k==='ok'?'done':k==='date'?'dt':''}">${k==='date'?`<input type="date" id="shD" value="${SH.date}">${SH.date===today?'今天':+SH.date.slice(5,7)+'/'+ +SH.date.slice(8)}`:k==='bk'?'⌫':k==='ok'?(op?'=':'完成'):k==='-'?'−':k}</button>`).join('')}</div>
  </div>`:`<div class="kp"><div class="lbl" style="padding:22px;text-align:center">点一个分类开始记</div></div>`}`;
@@ -1616,10 +1614,10 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 // ---- 记账页 ----
 // 表头：主动收入 / 交易 / 扑克 / 总收入 / 支出 / 结余（和「每月」表格同名、同顺序）
 function lgHead(S){const tr=mTradeD(lgM),h=t=>S.E.some(e=>e.type===t),hI=h('inc'),hE=h('exp'),hP=h('pk'),tot=S.inc+tr.net+S.pk,c=(l,ok,v,k)=>`<div><span class="lbl">${l}</span><b class="num ${ok?k:'mute'}">${ok?H(v):'–'}</b></div>`;
- return c('主动收入',hI,sg(S.inc,n2),cls(S.inc))+c('交易',tr.has,sg(tr.net,n2),cls(tr.net))+c('扑克',hP,sg(S.pk,n2),cls(S.pk))+c('总收入',hI||hP||tr.has,sg(tot,n2),cls(tot))+c('支出',hE,sg(-S.ex,n2),'loss')+c('结余',hI||hP||tr.has||hE,sg(tot-S.ex,n2),cls(tot-S.ex))}
+ return c('主动收入',hI,sg(S.inc,n2),'')+c('交易',tr.has,sg(tr.net,n2),cls(tr.net))+c('扑克',hP,sg(S.pk,n2),cls(S.pk))+c('总收入',hI||hP||tr.has,sg(tot,n2),'')+c('支出',hE,sg(-S.ex,n2),'')+c('结余',hI||hP||tr.has||hE,sg(tot-S.ex,n2),cls(tot-S.ex))}
 function fillLg(){const S0=lgSum(lgM),left=BUDT-S0.ex;
  $('lgH').innerHTML=`<div class="ch"><div class="seg" id="lgMs"><button data-d="-1">‹</button><span class="mwrap"><button class="on" data-a="lgp" title="点击选择月份">${mlab(lgM)} ▾</button><div class="mpick" id="lgPick" hidden></div></span><button data-d="1">›</button></div><div class="sp"></div><div class="seg" id="lgTab">${[['list','明细'],['chart','图表'],['mon','每月'],['acc','资产']].map(([k,n])=>`<button data-tab="${k}" class="${lgTab===k?'on':''}">${n}</button>`).join('')}</div></div>
- <div class="lsum">${lgHead(S0)}${BUDT?`<div class="bud"><span class="lbl">预算剩余</span><b class="num ${left<0?'loss':''}">${H(n0(left))}</b><div class="bar" style="margin-top:6px"><b style="width:${Math.max(0,Math.min(100,S0.ex/BUDT*100))}%;background:${left<0?'var(--loss)':'var(--win)'}"></b></div></div>`:''}</div>`;
+ <div class="lsum">${lgHead(S0)}${BUDT?`<div class="bud"><span class="lbl">预算剩余</span><b class="num ${left<0?'loss':''}">${H(n0(left))}</b><div class="bar" style="margin-top:6px"><b style="width:${Math.max(0,Math.min(100,S0.ex/BUDT*100))}%;background:${left<0?'var(--loss)':'var(--c1)'}"></b></div></div>`:''}</div>`;
  ({list:fillList,chart:fillChart,mon:fillLgMon,acc:fillAssets})[lgTab]()}
 let lgYr=0;
 function fillLgMon(){if(!lgYr)lgYr=+lgM.slice(0,4);const cy0=+cm.slice(0,4);
@@ -1631,7 +1629,7 @@ $('lgC').addEventListener('click',e=>{const y=e.target.closest('[data-yd]');if(y
 let lgPY=0;
 function renderLgP(){const y=lgPY;let h=`<div class="mp-head"><button class="pill" data-a="lpy">‹</button><span>${y} 年</span><button class="pill" data-a="lny" ${y>=+cm.slice(0,4)?'disabled':''}>›</button></div><div class="mp-grid">`,te=0,tb=0,any=false;
  for(let m=1;m<=12;m++){const k=`${y}-${pad(m)}`,fut=k>cm,s=fut?null:lgSum(k),has=!!s&&(s.E.length>0||s.tr!==0);if(has){te+=s.ex;tb+=s.b;any=true}
-  h+=`<button class="mp-m${k===lgM?' sel':''}${k===cm?' now':''}" data-lm="${k}" ${fut?'disabled':''}><span>${m} 月</span>${has?`<small class="num loss">支 ${H(n0(s.ex))}</small><small class="num ${cls(s.b)}">余 ${H(sg(s.b,n0))}</small>`:'<small>-</small>'}</button>`}
+  h+=`<button class="mp-m${k===lgM?' sel':''}${k===cm?' now':''}" data-lm="${k}" ${fut?'disabled':''}><span>${m} 月</span>${has?`<small class="num">支 ${H(n0(s.ex))}</small><small class="num ${cls(s.b)}">余 ${H(sg(s.b,n0))}</small>`:'<small>-</small>'}</button>`}
  h+=`</div><div class="mp-foot"><button class="pill" data-a="lnow">回到本月</button><div class="mp-year"><span class="lbl">${y} 年结余</span><b class="num ${any?cls(tb):''}">${any?H(sg(tb,n0)):'-'}</b><span class="lbl num">支出 ${any?H(n0(te)):'-'}</span></div><span class="lbl" style="text-align:right">支 = 支出<br>余 = 结余（含交易）</span></div>`;
  $('lgPick').innerHTML=h}
 $('lgH').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -1646,9 +1644,9 @@ function drawList(){const E=lgSum(lgM).E.filter(e=>(!lgT||e.type===lgT)&&(!lgQ||
  E.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);const g={};E.forEach(e=>(g[e.date]=g[e.date]||[]).push(e));
  $('lgL').innerHTML=Object.entries(g).map(([d,es])=>{const dt=new Date(d+'T00:00'),ex=es.filter(e=>e.type==='exp').reduce((s,e)=>s+e.amount,0),inc=es.filter(e=>e.type==='inc'||e.type==='pk').reduce((s,e)=>s+e.amount,0);
   return `<div class="dg"><div class="dgh"><b>${+d.slice(5,7)}月${+d.slice(8)}日</b><span>星期${WD[dt.getDay()]}</span>${d===today?'<span class="tag a">今天</span>':''}<span class="sp"></span><span class="num" ${es.length>1?'':'hidden'}>${inc?'收入 '+H(sg(inc,n2)):''}${ex&&inc?'　':''}${ex?'支出 '+H(n2(ex)):''}</span></div>${es.map(e=>{const amt=e.type==='exp'?-e.amount:e.amount;
-   return `<div class="le" data-le="${e.id}">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${esc(e.cat)}</b></div><div class="lbl">${e.type==='xfer'?esc(accName(e.acc))+' → '+esc(accName(e.to)):(e.type==='pk'&&pkTxt(e)?pkTxt(e)+' · ':'')+esc(accName(e.acc))}${e.old?' · 旧记录':''}${e.type!=='pk'&&e.note?' · '+esc(e.note):''}</div>${e.type==='pk'&&e.note?`<div class="nn">${esc(e.note)}</div>`:''}</div><span class="a num ${e.type==='xfer'?'':cls(amt)}">${H(e.type==='xfer'?n2(e.amount):sg(amt,n2))}</span></div>`}).join('')}</div>`}).join('')||`<div class="empty">${lgT||lgQ?'没有符合条件的记录':'这个月还没有记录<br><button class="btn" data-open style="margin-top:12px">＋ 记一笔</button>'}</div>`}
+   return `<div class="le" data-le="${e.id}">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${esc(e.cat)}</b></div><div class="lbl">${e.type==='xfer'?esc(accName(e.acc))+' → '+esc(accName(e.to)):(e.type==='pk'&&pkTxt(e)?pkTxt(e)+' · ':'')+esc(accName(e.acc))}${e.old?' · 旧记录':''}${e.type!=='pk'&&e.note?' · '+esc(e.note):''}</div>${e.type==='pk'&&e.note?`<div class="nn">${esc(e.note)}</div>`:''}</div><span class="a num ${e.type==='pk'?cls(amt):''}">${H(e.type==='xfer'?n2(e.amount):sg(amt,n2))}</span></div>`}).join('')}</div>`}).join('')||`<div class="empty">${lgT||lgQ?'没有符合条件的记录':'这个月还没有记录<br><button class="btn" data-open style="margin-top:12px">＋ 记一笔</button>'}</div>`}
 function donut(parts,total,label){const r=70,C=2*Math.PI*r;let off=0;
- return `<svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="${r}" fill="none" stroke="#262a33" stroke-width="24"/>${parts.map(([c,v])=>{const L=total?v/total*C:0,s=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${col(c)}" stroke-width="24" stroke-dasharray="${Math.max(0,L-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${c} ${n2(v)}</title></circle>`;off+=L;return s}).join('')}<text x="90" y="84" text-anchor="middle" fill="#8a909c" font-size="12">${label}</text><text x="90" y="106" text-anchor="middle" fill="#f2f3f5" font-size="19" font-weight="800">${H(n0(total))}</text></svg>`}
+ return `<svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="${r}" fill="none" stroke="#262a33" stroke-width="16"/>${parts.map(([c,v])=>{const L=total?v/total*C:0,s=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${col(c)}" stroke-width="16" stroke-dasharray="${Math.max(0,L-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${c} ${n2(v)}</title></circle>`;off+=L;return s}).join('')}<text x="90" y="84" text-anchor="middle" fill="#8a909c" font-size="12">${label}</text><text x="90" y="106" text-anchor="middle" fill="#f2f3f5" font-size="19" font-weight="600">${H(n0(total))}</text></svg>`}
 function fillChart(){const per=chP==='m'?lgM:lgM.slice(0,4),E=LG.filter(e=>e.date.startsWith(per)&&e.type===chT);
  const by={},cnt={};E.forEach(e=>{by[e.cat]=(by[e.cat]||0)+e.amount;cnt[e.cat]=(cnt[e.cat]||0)+1});const tot=Object.values(by).reduce((a,b)=>a+b,0),rk=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=rk.length?rk[0][1]:1;
  const nm=chT==='exp'?'支出':'收入',pl=chP==='m'?mlab(lgM):lgM.slice(0,4)+' 年';
@@ -1662,8 +1660,8 @@ function fillChart(){const per=chP==='m'?lgM:lgM.slice(0,4),E=LG.filter(e=>e.dat
   <div class="rank">${rk.map(([c,v])=>`<div class="rki" data-rk="${esc(c)}">${ci(c)}<div><div style="display:flex;gap:8px"><b>${esc(c)}</b><span class="lbl num">${(v/tot*100).toFixed(1)}%</span><span class="sp"></span><b class="num">${H(n2(v))}</b></div><div class="bar" style="margin-top:5px;height:6px"><b style="width:${v/mx*100}%;background:${col(c)}"></b></div><div class="lbl" style="font-size:11px;margin-top:2px">${cnt[c]} 笔${BUD[c]&&chT==='exp'&&chP==='m'?` · 预算 ${H(n0(BUD[c]))}，${v>BUD[c]?'<span class="loss">超支 '+H(n0(v-BUD[c]))+'</span>':'剩 '+H(n0(BUD[c]-v))}`:''}</div></div></div>`).join('')||'<div class="empty">这段时间没有'+nm+'</div>'}</div>
   ${rk.some(([c])=>c==='其他')&&E.some(e=>e.old&&e.cat==='其他')?'<div class="lbl" style="margin-top:10px">旧记录是整月一个数，都归在「其他」；以后一笔一笔记，分类就会分开。</div>':''}</section>
  <section class="card s3"><div class="ch"><h2>${chP==='m'?'每日':'每月'}${nm}</h2><span class="lbl">${pl}</span></div><div class="mbars" id="chB" style="min-height:200px"></div></section></div>`;
- const el=$('chB'),W=el.clientWidth,Hh=el.clientHeight,bm=Math.max(1,...bins.map(b=>b.v)),bw=W/bins.length,c0=chT==='exp'?LOSS:WIN,Y=v=>Hh-22-(v/bm)*(Hh-40);
- el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><line x1="0" x2="${W}" y1="${Hh-22}" y2="${Hh-22}" stroke="#262a33"/>${bins.map((b,i)=>`<rect x="${i*bw+bw*.18}" y="${Y(b.v)}" width="${bw*.64}" height="${Hh-22-Y(b.v)}" rx="2" fill="${c0}" opacity="${b.k===today||b.k===cm?1:.75}"><title>${b.k}：${n2(b.v)}</title></rect>${chP==='y'||i%(W>520?3:5)===0||i===bins.length-1?`<text x="${i*bw+bw/2}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${b.l}</text>`:''}`).join('')}</svg>`}
+ const el=$('chB'),W=el.clientWidth,Hh=el.clientHeight,bm=Math.max(1,...bins.map(b=>b.v)),bw=W/bins.length,c0=chT==='exp'?'var(--c2)':'var(--c1)',Y=v=>Hh-22-(v/bm)*(Hh-40);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><line x1="0" x2="${W}" y1="${Hh-22}" y2="${Hh-22}" stroke="#262a33"/>${bins.map((b,i)=>`<rect x="${i*bw+bw*.18}" y="${Y(b.v)}" width="${bw*.64}" height="${Hh-22-Y(b.v)}" rx="2" style="fill:${c0}"><title>${b.k}：${n2(b.v)}</title></rect>${b.v>0&&b.v===bm?`<text class="ax" style="fill:var(--ink2)" x="${i*bw+bw/2}" y="${Y(b.v)-6}" text-anchor="${i<2?'start':i>bins.length-3?'end':'middle'}">${H(n0(b.v))}</text>`:''}${chP==='y'||i%(W>520?3:5)===0||i===bins.length-1?`<text x="${i*bw+bw/2}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${b.l}</text>`:''}`).join('')}</svg>`}
 // ---- 扑克：全部场次（旧记录 + 新记的）→ 四格统计、累计曲线、和 Excel 一样的表 ----
 const pkPre=e=>(e.note||'').startsWith('之前累计'); // 开始记录前的合计，不算一场
 function pkStat(E){const G=E.filter(e=>!pkPre(e)),av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,A=G.map(e=>e.amount),W=A.filter(v=>v>0),Lo=A.filter(v=>v<0),h=G.filter(e=>e.hrs>0),hs=h.reduce((s,e)=>s+e.hrs,0),m=av(A);
@@ -1703,13 +1701,13 @@ function pkMonths(host,G){if(!G.length){host.innerHTML='<div class="lbl">还没�
   return `<g><rect x="${f(bw*i)}" y="0" width="${f(bw)}" height="${Hh}" fill="transparent"/>${v?`<path d="M${f(a)} ${f(y0)}V${f(y1+q)}Q${f(a)} ${f(y1)} ${f(a+r)} ${f(y1)}H${f(b-r)}Q${f(b)} ${f(y1)} ${f(b)} ${f(y1+q)}V${f(y0)}Z" style="fill:var(--${v>0?'win':'loss'})"/>`:''}${lab&&v?`<text x="${f(x)}" y="${f(v>0?y1-5:y1+13)}" fill="#c9ccd3" font-size="10.5" text-anchor="middle">${H(sg(v,nk))}</text>`:''}<text x="${f(x)}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${+k.slice(5)}${bw>=30?'月':''}</text><title>${k}：${g[k]?H(sg(v,n0))+'（'+g[k].n+' 场）':'没有打'}</title></g>`}).join('')}</svg>`}
 $('pkPg').addEventListener('click',e=>{const r=e.target.closest('.pki[data-le]'),x=r&&LG.find(v=>String(v.id)===r.dataset.le);if(x)openSheet(x)});
 function pkChart(host,E,dt){let c=0;const P=[{v:0}];E.forEach((e,i)=>{c+=e.amount;P.push({v:c,e,i:i+1})});
- const W=Math.max(200,host.clientWidth),Hh=host.clientHeight||240,L=52,R=12,T0=12,B=24;let mn=Math.min(...P.map(p=>p.v)),mx=Math.max(...P.map(p=>p.v));if(mn===mx){mn--;mx++}const pd=(mx-mn)*.1;mn-=pd;mx+=pd;
+ const W=Math.max(200,host.clientWidth),Hh=host.clientHeight||240,L=4,R=42,T0=12,B=24;let mn=Math.min(...P.map(p=>p.v)),mx=Math.max(...P.map(p=>p.v));if(mn===mx){mn--;mx++}const pd=(mx-mn)*.1;mn-=pd;mx+=pd;
  const X=i=>L+(W-L-R)*i/(P.length-1),Y=v=>Hh-B-(Hh-B-T0)*(v-mn)/(mx-mn),f=v=>v.toFixed(1),n=P.length-1,stp=Math.max(1,Math.ceil(n/(W>640?12:W>380?8:6))),pts=P.map((p,i)=>f(X(i))+','+f(Y(p.v))).join(' ');
- host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="扑克累计波动曲线，明细见下表"><defs><linearGradient id="pkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa7ff" stop-opacity=".3"/><stop offset="1" stop-color="#7aa7ff" stop-opacity="0"/></linearGradient></defs>
- ${niceTicks(mn,mx,5).map(v=>v+0===0?0:v).map(v=>`<line x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="${v===0?'#4a505c':'#262a33'}"/><text x="${L-8}" y="${f(Y(v)+4)}" fill="#8a909c" font-size="11" text-anchor="end">${H(n0(v||0))}</text>`).join('')}
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="扑克累计波动曲线，明细见下表"><defs><linearGradient id="pkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6695f5" stop-opacity=".3"/><stop offset="1" stop-color="#6695f5" stop-opacity="0"/></linearGradient></defs>
+ ${niceTicks(mn,mx,5).map(v=>v+0===0?0:v).map(v=>`<line x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}" class="${v===0?'g0':'gx'}"/><text class="ax" x="${W-R+10}" y="${f(Y(v)+4)}">${kf(v||0)}</text>`).join('')}
  ${P.map((p,i)=>i&&(i-1)%stp===0?`<text x="${f(X(i))}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${i}</text>`:'').join('')}
- <polygon points="${f(X(0))},${Hh-B} ${pts} ${f(X(n))},${Hh-B}" fill="url(#pkG)"/><polyline points="${pts}" fill="none" stroke="#7aa7ff" stroke-width="2" stroke-linejoin="round"/>
- <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#8a909c" stroke-dasharray="3 3" opacity="0"/><circle class="cc" r="5" fill="#7aa7ff" stroke="#16181d" stroke-width="2" opacity="0"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent"/></svg><div class="ctip" hidden></div>`;
+ <polygon points="${f(X(0))},${Hh-B} ${pts} ${f(X(n))},${Hh-B}" fill="url(#pkG)"/><polyline points="${pts}" fill="none" stroke="#6695f5" stroke-width="2" stroke-linejoin="round"/>${endTag(f(X(n)),f(Y(P[n].v)),0,W,'var(--c1)')}
+ <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#8a909c" stroke-dasharray="3 3" opacity="0"/><circle class="cc" r="5" fill="#6695f5" stroke="#16181d" stroke-width="2" opacity="0"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent"/></svg><div class="ctip" hidden></div>`;
  const q=x=>host.querySelector(x),svg=q('svg'),g=q('.cg'),cc=q('.cc'),tip=q('.ctip'),off=()=>{tip.hidden=true;g.setAttribute('opacity',0);cc.setAttribute('opacity',0)};
  q('.ovr').onpointerleave=()=>phUI.stay(host,off);q('.ovr').onpointerdown=q('.ovr').onpointermove=ev=>{phUI.live(host);const r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,i=Math.max(1,Math.min(n,Math.round((x-L)/(W-L-R)*n))),p=P[i],px=X(i),py=Y(p.v);
   g.setAttribute('x1',px);g.setAttribute('x2',px);g.setAttribute('opacity',1);cc.setAttribute('cx',px);cc.setAttribute('cy',py);cc.setAttribute('opacity',1);
@@ -1725,12 +1723,12 @@ function fillAssets(){const tm=tradeMyr(),S0=lgSum(lgM),dim=new Date(+lgM.slice(
   <div class="acc"><b>交易账户</b><span class="v num">${H(n0(tm))}</span><span class="lbl">跟交易记录自动算</span></div>
   <div class="lbl" style="margin-top:8px">对账：输入银行 App 里看到的实际余额，差额记成一笔「对账」，不算收入或支出。</div></section>
  <section class="card"><div class="ch"><h2>固定收支</h2><span class="lbl">${mlab(lgM)}</span><div class="sp"></div><button class="lnk" data-rcnew>＋ 新增</button></div>
-  ${REC.length?st.map(({r,done})=>`<div class="rc">${ci(r.cat)}<div><b>${esc(r.name||r.cat)}</b><div class="lbl">每月 ${r.day} 号 · ${r.type==='inc'?'收入':'支出'}</div></div><span class="num ${r.type==='inc'?'win':'loss'}">${H(n0(r.amount))}</span>${done?'<span class="ok">✓ 已记</span>':`<button class="pill" data-rc="${r.id}">记入</button>`}<button class="lnk" data-rcdel="${r.id}" title="删除这个固定项" style="color:var(--mute);padding:0 4px">×</button></div>`).join(''):'<div class="lbl">房租、电话费、保险、工资这类每月都有的，设好之后每个月点一下就记好。</div>'}
+  ${REC.length?st.map(({r,done})=>`<div class="rc">${ci(r.cat)}<div><b>${esc(r.name||r.cat)}</b><div class="lbl">每月 ${r.day} 号 · ${r.type==='inc'?'收入':'支出'}</div></div><span class="num ">${H(n0(r.amount))}</span>${done?'<span class="ok">✓ 已记</span>':`<button class="pill" data-rc="${r.id}">记入</button>`}<button class="lnk" data-rcdel="${r.id}" title="删除这个固定项" style="color:var(--mute);padding:0 4px">×</button></div>`).join(''):'<div class="lbl">房租、电话费、保险、工资这类每月都有的，设好之后每个月点一下就记好。</div>'}
   ${todo.length>1?`<button class="btn" style="margin-top:10px" data-rcall>全部记入 ${todo.length} 项</button>`:''}
   ${rcOpen?`<div class="mini"><input class="fi" id="rcN" placeholder="名称，如 房租"><input class="fi num" id="rcA" placeholder="金额" inputmode="decimal"><input class="fi num" id="rcD" placeholder="几号" value="1" inputmode="numeric"><select class="fi" id="rcC">${EXC.map(c=>`<option>${c}</option>`).join('')}${INC.map(c=>`<option value="inc:${c}">收入·${c}</option>`).join('')}</select></div><div class="lact" style="margin-top:8px"><button class="btn" data-rcsave>加入固定项</button><button class="btn ghost" data-rccancel>取消</button></div>`:''}</section>
  <section class="card"><div class="ch"><h2>预算</h2><span class="lbl">${mlab(lgM)}</span><div class="sp"></div><button class="lnk" data-bud>${budOn?'完成':'设置预算'}</button></div>
   ${budOn?`<div class="ri" style="grid-template-columns:1fr 120px"><b>每月总预算</b><input class="fi num" data-budt value="${BUDT||''}" placeholder="例如 3000"></div>${EXC.map(c=>`<div class="ri" style="grid-template-columns:1fr 120px"><span style="display:flex;gap:8px;align-items:center">${ci(c)}${c}</span><input class="fi num" data-budc="${c}" value="${BUD[c]||''}" placeholder="不设"></div>`).join('')}`
-  :BUDT||Object.keys(BUD).length?`${BUDT?`<div class="lbl">总预算 ${H(n0(BUDT))} · 已用 ${H(n0(S0.ex))}</div><div class="bar" style="margin:6px 0 12px"><b style="width:${Math.min(100,S0.ex/BUDT*100)}%;background:${S0.ex>BUDT?'var(--loss)':'var(--win)'}"></b></div>`:''}${Object.entries(BUD).map(([c,b])=>{const v=bc[c]||0;return `<div class="hb" style="grid-template-columns:92px 1fr 90px"><span style="display:flex;gap:6px;align-items:center">${ci(c)}${c}</span><span class="t"><b style="left:0;width:${Math.min(100,v/b*100)}%;background:${v>b?'var(--loss)':col(c)}"></b></span><span class="v num">${H(n0(v))}<span class="lbl" style="font-weight:400"> / ${H(n0(b))}</span></span></div>`}).join('')}`:'<div class="lbl">还没设预算。可以只设每月总额，也可以给某几个分类单独设。</div>'}</section></div>`}
+  :BUDT||Object.keys(BUD).length?`${BUDT?`<div class="lbl">总预算 ${H(n0(BUDT))} · 已用 ${H(n0(S0.ex))}</div><div class="bar" style="margin:6px 0 12px"><b style="width:${Math.min(100,S0.ex/BUDT*100)}%;background:${S0.ex>BUDT?'var(--loss)':'var(--c1)'}"></b></div>`:''}${Object.entries(BUD).map(([c,b])=>{const v=bc[c]||0;return `<div class="hb" style="grid-template-columns:92px 1fr 90px"><span style="display:flex;gap:6px;align-items:center">${ci(c)}${c}</span><span class="t"><b style="left:0;width:${Math.min(100,v/b*100)}%;background:${v>b?'var(--loss)':col(c)}"></b></span><span class="v num">${H(n0(v))}<span class="lbl" style="font-weight:400"> / ${H(n0(b))}</span></span></div>`}).join('')}`:'<div class="lbl">还没设预算。可以只设每月总额，也可以给某几个分类单独设。</div>'}</section></div>`}
 $('lgC').addEventListener('click',async e=>{const t=e.target,b=t.closest('button,[data-le],[data-rk]');if(!b)return;
  if(b.dataset.le){const x=LG.find(v=>String(v.id)===b.dataset.le);if(!x)return;if(x.type==='adj'){toast('对账记录不能改；余额不对就再对一次账');return}openSheet(x);return}
  if(b.closest('#lgTf')&&b.dataset.v!=null){lgT=b.dataset.v;segOn($('lgTf'),b);drawList();return}
@@ -1753,8 +1751,8 @@ $('lgC').addEventListener('change',e=>{const t=e.target;if(!t.hasAttribute('data
 // 净值页右上：只显示本月收支 + 去记账
 function fillRecL(){const M=nwSel(),S0=lgSum(M),last=[...S0.E].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,3);
  $('rec').innerHTML=`<div class="ch"><h2>${nwPre()}收支</h2>${M===cm?`<span class="lbl">${mlab(cm)}</span>`:'<button class="lnk" data-nwnow>回到本月</button>'}<div class="sp"></div><button class="btn" data-open>＋ 记一笔</button></div>
- <div class="stats">${[['收入',S0.inc,'win'],['扑克 + 交易',S0.pk+S0.tr,cls(S0.pk+S0.tr)],['支出',-S0.ex,'loss'],['结余',S0.b,cls(S0.b)]].map(([l,v,c])=>`<div class="st"><div class="lbl">${l}</div><div class="v num ${c}">${H(sg(v,n0))}</div></div>`).join('')}</div>
- <div style="margin-top:12px">${last.map(e=>`<div class="le" style="cursor:default">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${e.cat}</b></div><div class="lbl one">${+e.date.slice(5,7)}/${+e.date.slice(8)}${e.note?' · '+esc(e.note):''}</div></div><span class="a num ${e.type==='exp'?'loss':e.type==='xfer'?'':cls(e.amount)}">${H(e.type==='exp'?sg(-e.amount,n2):e.type==='xfer'?n2(e.amount):sg(e.amount,n2))}</span></div>`).join('')}</div>
+ <div class="stats">${[['收入',S0.inc,''],['扑克 + 交易',S0.pk+S0.tr,cls(S0.pk+S0.tr)],['支出',-S0.ex,''],['结余',S0.b,cls(S0.b)]].map(([l,v,c])=>`<div class="st"><div class="lbl">${l}</div><div class="v num ${c}">${H(sg(v,n0))}</div></div>`).join('')}</div>
+ <div style="margin-top:12px">${last.map(e=>`<div class="le" style="cursor:default">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${e.cat}</b></div><div class="lbl one">${+e.date.slice(5,7)}/${+e.date.slice(8)}${e.note?' · '+esc(e.note):''}</div></div><span class="a num ${e.type==='pk'?cls(e.amount):''}">${H(e.type==='exp'?sg(-e.amount,n2):e.type==='xfer'?n2(e.amount):sg(e.amount,n2))}</span></div>`).join('')}</div>
  <a class="pill" href="#lg" title="打开「记账」看这个月的全部记录" style="display:block;text-align:center;text-decoration:none;margin-top:12px">${S0.E.length?`展开全部 ${S0.E.length} 笔 ›`:'去记账 ›'}</a>`}
 // ===== 设置（和旧版设置弹窗同样的项目，加上原来「更多」菜单里的颜色 / 界面大小 / 备份）=====
 function fillSet(){const row=(a,d,v)=>`<div class="set"><b>${a}</b><span class="d2">${d}</span><span class="vv">${v}</span></div>`;
@@ -1786,7 +1784,7 @@ function fillSet(){const row=(a,d,v)=>`<div class="set"><b>${a}</b><span class="
    S=norm(s);save();initUI();recalc();closeDr();fillPage();toast('已导入备份')}catch(x){alert('文件格式不正确')}};r.readAsText(f);e.target.value=''}}
 // ===== 重新计算 / 保存 =====
 function recalc(){tick();N=S.nw;fx=+N.fx||1;T=S.trades;TT=T.filter(isT);cost=T.filter(t=>!isT(t)).reduce((s,t)=>s+pn(t),0);CUR=S.currency||'USDT';syncUsd();
- WIN=S.redUp?'#ff5a4f':'#2fd27a';LOSS=S.redUp?'#2fd27a':'#ff5a4f';document.body.classList.toggle('redup',!!S.redUp);
+ WIN=S.redUp?'#f6525f':'#2ebd85';LOSS=S.redUp?'#2ebd85':'#f6525f';document.body.classList.toggle('redup',!!S.redUp);
  calcA();calcCap();fillTrOpts();fillNtOpts();buildLG()}
 function commit(msg){save();recalc();closeDr();fillPage();if(msg)toast(msg)}
 function setHide(v){hide=!!v;S.ui.hideMoney=hide;save();$('hide').classList.toggle('on',hide);fillPage()}
@@ -1927,7 +1925,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 .hic svg{width:24px;height:24px}
 .spill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:99px;background:var(--card2);color:var(--mute);font-size:13px;font-weight:600;white-space:nowrap;position:relative}
 .spill::after{content:"";position:absolute;inset:-7px -4px}
-.spill i{width:8px;height:8px;border-radius:50%;background:#2fd27a;flex:none}
+.spill i{width:8px;height:8px;border-radius:50%;background:#2ebd85;flex:none}
 .spill.up i{background:var(--acc)}.spill.warn i{background:var(--warn)}.spill.warn{color:#ffe58a}
 .spill.busy i{background:none;border:2px solid var(--acc);border-right-color:transparent;width:11px;height:11px;animation:phSpin .8s linear infinite}
 @keyframes phSpin{to{transform:rotate(1turn)}}
@@ -1949,13 +1947,13 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 /* 列表式「每一场」 */
 .pki{padding:13px 0;border-top:1px solid var(--line)}.pki:first-child{border-top:0}.pki .pn{font-size:14.5px;line-height:1.55;margin-top:4px;color:#d5d8de}.pki .ph1{display:flex;align-items:baseline;gap:6px}.pki .pa{margin-left:auto;font-size:17px;white-space:nowrap}
 #p-tr[data-v=a]>:is(.tb,.tc),#p-tr[data-v=b]>:is(.ta,.tc),#p-tr[data-v=c]>:is(.ta,.tb),#p-pk[data-v=a] #pkPg>section:has(.pkli),#p-pk[data-v=b] #pkPg>:not(:has(.pkli,.empty)){display:none!important}#p-pk[data-v=b] #pkPg>section{margin-top:0!important}
-.trow.flash{background:rgba(122,167,255,.22)}
+.trow.flash{background:rgba(102,149,245,.22)}
 
 /* 锁屏 */
 #phLock{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;justify-content:center;padding:calc(var(--st) + 24px) 24px calc(var(--sb) + 20px);overflow:auto}
 #phLock .lk{width:100%;max-width:320px;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
 #phLock .phLogo{width:64px;height:64px;border-radius:16px}
-#phLock .lt{font-size:20px;font-weight:750;margin-top:12px}
+#phLock .lt{font-size:20px;font-weight:600;margin-top:12px}
 #phLock .ls{color:var(--mute);font-size:14px;line-height:1.55;white-space:pre-line;min-height:44px;display:grid;place-items:center;margin:6px 0 4px}
 #lkDots{display:flex;gap:16px;height:16px;margin:6px 0 26px;justify-content:center}
 #lkDots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mute);transition:background .1s}
@@ -1964,12 +1962,12 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 #lkPad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px;justify-content:center}
 #lkPad button{width:76px;height:76px;border:0;border-radius:50%;background:var(--card2);color:var(--ink);font-size:30px;font-weight:500;padding:0;display:grid;place-items:center}
 #lkPad button:active{background:#4a505c;opacity:1}
-#lkPad .f{background:none;font-size:24px}#lkPad .ok{background:var(--win);color:#06210f;font-weight:800}
+#lkPad .f{background:none;font-size:24px}#lkPad .ok{background:var(--win);color:#06210f;font-weight:600}
 #phLock.busy #lkPad{pointer-events:none;opacity:.45}
 #lkTxt{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:12px}
 #lkTxt input{width:100%;font-size:20px!important;text-align:center;letter-spacing:3px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);outline:none}
 #lkTxt input:focus{border-color:var(--acc)}
-#lkGo{border:0;border-radius:14px;min-height:50px;font-size:17px;font-weight:700;background:var(--win);color:#06210f}#lkGo[disabled]{opacity:.5}
+#lkGo{border:0;border-radius:14px;min-height:50px;font-size:17px;font-weight:600;background:var(--win);color:#06210f}#lkGo[disabled]{opacity:.5}
 #phLock .la{display:flex;justify-content:center;gap:26px;margin-top:22px;min-height:44px}
 #phLock .la button{background:none;border:0;color:var(--acc);font-size:15px;min-height:44px;padding:0 6px}
 @media(max-height:680px){#lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}#lkPad button{width:66px;height:66px;font-size:26px}#lkDots{margin-bottom:18px}#phLock .la{margin-top:10px}#phLock .phLogo{display:none}}
@@ -1981,21 +1979,21 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 .phL{border-radius:16px;overflow:hidden;background:var(--card2)}
 .phL button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0 16px;border:0;border-top:1px solid var(--line);background:none;font-size:16px;text-align:left}
 .phL button:first-child{border-top:0}.phL button::after{content:"›";color:var(--mute);font-size:20px}.phL button.dan{color:#ff6b60}.phL button:active{background:var(--card3);opacity:1}
-.phSheet .cxl{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:16px;background:var(--card2);font-size:16px;font-weight:700}
+.phSheet .cxl{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:16px;background:var(--card2);font-size:16px;font-weight:600}
 .phAsk{display:grid;place-items:center;padding:30px}
 .phAsk .box{width:100%;max-width:320px;background:var(--card2);border-radius:20px;overflow:hidden;text-align:center;animation:phPop .2s var(--ease)}
 @keyframes phPop{from{transform:scale(.92);opacity:0}}
 .phAsk h3{margin:22px 20px 0;font-size:17px;line-height:1.45}.phAsk p{margin:8px 20px 0;color:var(--mute);font-size:14px;line-height:1.55;white-space:pre-line}
 .phAsk .bt{display:flex;margin-top:20px;border-top:1px solid #343944}.phAsk .bt button{flex:1;min-height:50px;border:0;background:none;font-size:17px;color:var(--acc)}
-.phAsk .bt button+button{border-left:1px solid #343944;font-weight:700}.phAsk .bt .dan{color:#ff6b60}
+.phAsk .bt button+button{border-left:1px solid #343944;font-weight:600}.phAsk .bt .dan{color:#ff6b60}
 .toast{top:calc(var(--st) + 60px);bottom:auto;z-index:10002;max-width:calc(100vw - 32px);width:max-content;padding:11px 18px;border-radius:16px;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translate(-50%,-14px);transition:opacity .2s,transform .25s var(--ease)}
 .toast.on{transform:translate(-50%,0)}
 #phOv{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);animation:phFade .18s}
 #phPull{position:fixed;left:50%;top:calc(var(--st) + 56px);z-index:11;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--card3);display:grid;place-items:center;opacity:0;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #phPull svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
 #phPull.go svg{animation:phSpin .7s linear infinite}
-#phNew{position:fixed;left:50%;top:calc(var(--st) + 62px);transform:translateX(-50%);z-index:13;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--acc);color:#0d0e11;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:phFade .2s}
-.need{border-color:var(--loss)!important;box-shadow:0 0 0 3px rgba(255,90,79,.2)}
+#phNew{position:fixed;left:50%;top:calc(var(--st) + 62px);transform:translateX(-50%);z-index:13;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--acc);color:#0d0e11;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:phFade .2s}
+.need{border-color:var(--loss)!important;box-shadow:0 0 0 3px rgba(246,82,95,.2)}
 .fxbtn{display:none}
 .prow{padding:14px 0;border-bottom:1px solid var(--line)}.prow b{display:block}
 
@@ -2003,7 +2001,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  main{padding:0 var(--pr) calc(112px + var(--bb)) var(--pl)}
  .top{position:sticky;top:0;z-index:12;flex-wrap:nowrap;gap:2px;min-height:calc(56px + var(--st));margin:0 calc(-1*var(--pr)) 10px calc(-1*var(--pl));padding:var(--st) calc(var(--pr) - 8px) 0 calc(var(--pl) + 2px);background:rgba(13,14,17,.88);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .2s}
  html.phScr .top{border-color:var(--line)}
- .top h1{font-size:28px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}
+ .top h1{font-size:28px;font-weight:600;white-space:nowrap;letter-spacing:-.2px}
  .top #topx,.top #today,.top .pill{display:none!important}
  .hic{display:grid}#phBack{display:none;margin-left:-12px}
  body[data-pg=set] #phBack,html.phRead #phBack{display:grid}body[data-pg=set] #phGear{display:none}
@@ -2030,7 +2028,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  /* 按键大小：手指点得到 */
  .btn{min-height:42px;padding:0 18px;font-size:15px}.pill{min-height:40px;padding:0 15px;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
  a.pill{display:flex!important;min-height:44px}
- .seg{padding:3px}.seg button{min-height:36px;padding:0 13px;font-size:14px}.seg button.on{background:#3d4350;color:var(--ink);font-weight:650}
+ .seg{padding:3px}.seg button{min-height:36px;padding:0 13px;font-size:14px}.seg button.on{background:#3d4350;color:var(--ink);font-weight:600}
  .ptab{display:flex;margin-bottom:12px}.ptab button{flex:1;min-height:38px;font-size:15px}
  .lnk{font-size:15px;min-height:44px;padding:0 6px;margin:-10px -6px}.rdft .lnk,.rref .lnk{margin:0;padding:0}
  .rref{gap:0 16px}.rref .lnk{font-size:13px;min-height:36px}
@@ -2049,8 +2047,8 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  /* 数字卡：放进同一张卡，用细线分开，不再一格一框 */
  .kpis{gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}.kpis .kpi{background:none;border:0;border-radius:0;padding:12px 0;min-width:0}
  .kpis.k6 .kpi:nth-child(n+3){border-top:1px solid var(--line)}.kpis.k6{gap:0 16px;padding:4px 16px}.kpis.k6 .kpi{padding:11px 0}.kpis.k6 .kpi .v{font-size:21px;margin-top:2px}.kpis.k6 .sub{font-size:11.5px}.kpis.k6 .kpi:last-child:nth-child(odd){grid-column:1/-1}
- #nwK{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 16px 6px}#nwK::before{content:attr(data-m) " 明细";grid-column:1/-1;font-size:17px;font-weight:700;margin-bottom:2px}#nwK .kpi{padding:10px 0}#nwK .kpi:nth-child(n+4){border-top:1px solid var(--line)}
- #nwK .v,.lsum b{font-size:min(17px,4.3vw);font-weight:750;margin-top:2px}#nwK .lbl,.lsum .lbl{font-size:12.5px}
+ #nwK{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 16px 6px}#nwK::before{content:attr(data-m) " 明细";grid-column:1/-1;font-size:17px;font-weight:600;margin-bottom:2px}#nwK .kpi{padding:10px 0}#nwK .kpi:nth-child(n+4){border-top:1px solid var(--line)}
+ #nwK .v,.lsum b{font-size:min(17px,4.3vw);font-weight:600;margin-top:2px}#nwK .lbl,.lsum .lbl{font-size:12.5px}
  #rec .ch .btn{display:none}#rec .st .v{font-size:19px}.lbl.one{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .why{margin-top:10px;font-size:13px;line-height:1.6;color:var(--mute)}.why summary{list-style:none;display:inline-flex;align-items:center;min-height:36px;color:var(--mute)}.why summary::-webkit-details-marker{display:none}.why summary::after{content:"";width:6px;height:6px;margin:-3px 0 0 7px;border:solid;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
  #cuChart{min-height:240px!important}
@@ -2061,12 +2059,12 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  :is(#nwTbl,#lgTbl) tr{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}:is(#nwTbl,#lgTbl) tr.fut{display:none}
  :is(#nwTbl,#lgTbl) tbody tr:last-child{border-bottom:0}
  :is(#nwTbl,#lgTbl) :is(th,td){border:0;padding:0;background:none!important}
- :is(#nwTbl,#lgTbl) :is(th,td):nth-child(1){flex:0 0 17%;font-size:15px;font-weight:700}
+ :is(#nwTbl,#lgTbl) :is(th,td):nth-child(1){flex:0 0 17%;font-size:15px;font-weight:600}
  :is(#nwTbl,#lgTbl) :is(th,td):nth-child(5),:is(#nwTbl,#lgTbl) :is(th,td):nth-child(6){flex:0 0 24%}:is(#nwTbl,#lgTbl) :is(th,td):nth-child(7){flex:0 0 29%}
- :is(#nwTbl,#lgTbl) td:nth-child(n+5):nth-child(-n+7){font-size:15px;line-height:50px;font-weight:500}:is(#nwTbl,#lgTbl) td:nth-child(5) span,:is(#nwTbl,#lgTbl) td:nth-child(6){color:#c9ccd3}:is(#nwTbl,#lgTbl) td:nth-child(7),:is(#nwTbl,#lgTbl) td:nth-child(7) b{font-size:16px;font-weight:750}
+ :is(#nwTbl,#lgTbl) td:nth-child(n+5):nth-child(-n+7){font-size:15px;line-height:50px;font-weight:500}:is(#nwTbl,#lgTbl) td:nth-child(5) span,:is(#nwTbl,#lgTbl) td:nth-child(6){color:#c9ccd3}:is(#nwTbl,#lgTbl) td:nth-child(7),:is(#nwTbl,#lgTbl) td:nth-child(7) b{font-size:16px;font-weight:600}
  :is(#nwTbl,#lgTbl) thead tr{height:34px}:is(#nwTbl,#lgTbl) th:nth-child(n){font-size:12.5px;font-weight:500}:is(#nwTbl,#lgTbl) th:nth-child(-n+4):not(:first-child),:is(#nwTbl,#lgTbl) th:nth-child(8){display:none}
  :is(#nwTbl,#lgTbl) tr[data-m]::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:2px;border:solid var(--mute);border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
- :is(#nwTbl,#lgTbl) td:nth-child(2),:is(#nwTbl,#lgTbl) td:nth-child(3),:is(#nwTbl,#lgTbl) td:nth-child(4),:is(#nwTbl,#lgTbl) td:nth-child(8){display:none;order:9;flex:0 0 25%;text-align:center;font-size:14.5px;font-weight:650;line-height:1.35;padding:9px 0;margin-bottom:12px;background:var(--card2)!important}
+ :is(#nwTbl,#lgTbl) td:nth-child(2),:is(#nwTbl,#lgTbl) td:nth-child(3),:is(#nwTbl,#lgTbl) td:nth-child(4),:is(#nwTbl,#lgTbl) td:nth-child(8){display:none;order:9;flex:0 0 25%;text-align:center;font-size:14.5px;font-weight:600;line-height:1.35;padding:9px 0;margin-bottom:12px;background:var(--card2)!important}
  :is(#nwTbl,#lgTbl) td:nth-child(2){border-radius:12px 0 0 12px;color:var(--ink)}:is(#nwTbl,#lgTbl) td:nth-child(8){border-radius:0 12px 12px 0;color:var(--ink)}
  :is(#nwTbl,#lgTbl) td:nth-child(2)::before,:is(#nwTbl,#lgTbl) td:nth-child(3)::before,:is(#nwTbl,#lgTbl) td:nth-child(4)::before,:is(#nwTbl,#lgTbl) td:nth-child(8)::before{content:"主动收入";display:block;color:var(--mute);font-size:12px;font-weight:500;margin-bottom:2px}
  :is(#nwTbl,#lgTbl) td:nth-child(3)::before{content:"交易"}:is(#nwTbl,#lgTbl) td:nth-child(4)::before{content:"扑克"}:is(#nwTbl,#lgTbl) td:nth-child(8)::before{content:"储蓄率"}
@@ -2080,7 +2078,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  /* 交易记录 */
  .calhd{display:grid;grid-template-columns:44px 1fr 44px;gap:8px 0;align-items:center;margin-bottom:12px}.calhd .sp{display:none}.calhd .mwrap{grid-area:1/2;text-align:center}.calhd .mbtn{margin:0}
  #cp{grid-area:1/1}#cn{grid-area:1/3}#cp,#cn{width:44px;min-height:44px;padding:0;border:0;background:var(--card2);font-size:0}#cp::before,#cn::before{content:"";width:9px;height:9px;border:solid var(--ink);border-width:0 0 2.2px 2.2px;transform:translateX(2px) rotate(45deg)}#cn::before{transform:translateX(-2px) rotate(225deg)}
- .calhd #calW{position:static;transform:none;inset:auto;margin:0;justify-content:flex-start;flex-direction:row;grid-area:2/1/3/3;display:flex;align-items:baseline;gap:8px;text-align:left}#calS{font-size:22px;font-weight:800}#ct{grid-area:2/2/3/4;justify-self:end;min-height:34px;font-size:13.5px}
+ .calhd #calW{position:static;transform:none;inset:auto;margin:0;justify-content:flex-start;flex-direction:row;grid-area:2/1/3/3;display:flex;align-items:baseline;gap:8px;text-align:left}#calS{font-size:22px;font-weight:600}#ct{grid-area:2/2/3/4;justify-self:end;min-height:34px;font-size:13.5px}
  .cal{gap:4px}.d{min-height:56px;border-radius:11px;padding:6px 2px;position:relative}.d .n{padding-left:4px;font-size:12px}.d .n+.p{font-size:11.5px;letter-spacing:-.2px;text-align:center}.d:has(.p) .n{color:rgba(255,255,255,.78)}.d .p+.n{position:absolute;top:7px;right:5px;padding:0;font-size:10px}
  .mtw{max-height:none;margin:0 -4px}#trMon{table-layout:fixed}#trMon th,#trMon td{padding:11px 2px;font-size:13px}
  #trMon th{white-space:normal;font-size:11.5px;line-height:1.3;vertical-align:bottom;position:static}
@@ -2115,7 +2113,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  .ntb tr.nr.l{box-shadow:inset 3px 0 var(--loss)}.ntb tr.nr.w{box-shadow:inset 3px 0 var(--win)}
  .ntb tr.nr td{display:block;border:0;padding:0;box-shadow:none!important;overflow:visible;font-size:14px;text-align:left}
  .ntb tr.nr td:nth-child(1) a::before{content:"#"}.ntb tr.nr td:nth-child(1) a{margin:0 0 0 -8px;padding:10px 8px!important}
- .ntb tr.nr td:nth-child(3){font-weight:700}.ntb tr.nr td:nth-child(5){margin-left:auto;font-size:16px}
+ .ntb tr.nr td:nth-child(3){font-weight:600}.ntb tr.nr td:nth-child(5){margin-left:auto;font-size:16px}
  .ntb tr.nr td:nth-child(n+6){flex:1 0 100%;margin-top:6px;line-height:1.6}
  .ntb tr.nr td:nth-child(n+6)::before{display:block;color:var(--mute);font-size:12px;content:"离场 / 止损原因"}
  .ntb tr.nr td:nth-child(7)::before{content:"问题环节"}.ntb tr.nr td:nth-child(8)::before{content:"开单原因"}.ntb tr.nr td:nth-child(9)::before{content:"做对了什么"}.ntb tr.nr td:nth-child(10)::before{content:"做错了什么"}
@@ -2124,7 +2122,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 
  /* 记账 */
  #lgH .ch{gap:10px}#lgH .ch>.sp{display:none}#lgMs,#lgTab{display:flex;flex:1 1 100%}#lgTab button{flex:1;padding:0}
- #lgMs,#yrSel{align-items:center}#lgMs>button{width:52px}:is(#lgMs>button,#yrSel>button:not(.on),[data-yd]){font-size:0!important;line-height:0;display:flex;align-items:center;justify-content:center}:is(#lgMs>button,#yrSel>button:not(.on),[data-yd])::before{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 0 2px 2px;transform:translateX(2px) rotate(45deg)}:is(#lgMs>button,#yrSel>button,[data-yd]):last-child::before{transform:translateX(-2px) rotate(225deg)}[data-yd][disabled]::before{opacity:.3}#lgMs .mwrap{flex:1}#lgMs .mwrap>button{width:100%;background:none;color:var(--ink);font-size:17px;font-weight:800}
+ #lgMs,#yrSel{align-items:center}#lgMs>button{width:52px}:is(#lgMs>button,#yrSel>button:not(.on),[data-yd]){font-size:0!important;line-height:0;display:flex;align-items:center;justify-content:center}:is(#lgMs>button,#yrSel>button:not(.on),[data-yd])::before{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 0 2px 2px;transform:translateX(2px) rotate(45deg)}:is(#lgMs>button,#yrSel>button,[data-yd]):last-child::before{transform:translateX(-2px) rotate(225deg)}[data-yd][disabled]::before{opacity:.3}#lgMs .mwrap{flex:1}#lgMs .mwrap>button{width:100%;background:none;color:var(--ink);font-size:17px;font-weight:600}
  .lsum{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
  .fbar #lgTf{display:flex;flex:1 1 100%}.fbar #lgTf button{flex:1;padding:0}.fbar #lgQ{flex:1 1 100%!important}
  .le .ci{width:38px;height:38px;font-size:18px}.le{grid-template-columns:38px minmax(0,1fr) auto}.le .nt{font-size:15.5px}.le .a{font-size:16px}
@@ -2152,7 +2150,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  .drp{position:static;width:100%;box-shadow:none;margin-top:4px}.drp button{height:44px;font-size:16px}.drh button{width:42px;font-size:20px}
  textarea.fi{resize:none;line-height:1.55}
  .pmw{position:relative;display:block}.pmw .fi{padding-right:54px}
- .pm{position:absolute;right:4px;bottom:4px;height:36px;min-width:46px;border:0;border-radius:9px;background:var(--card3);font-size:16px;font-weight:700;padding:0 8px}
+ .pm{position:absolute;right:4px;bottom:4px;height:36px;min-width:46px;border:0;border-radius:9px;background:var(--card3);font-size:16px;font-weight:600;padding:0 8px}
  .shist{grid-template-columns:1fr 1fr}.snav .pill{min-height:42px}.shero{gap:16px 20px}.skv{font-size:14px}.sfill{min-height:38px}.slnk{display:inline-block;padding:6px 0}
  .dayx{min-height:50px;align-items:center}
 
@@ -2190,6 +2188,122 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 @media(max-height:620px) and (orientation:portrait){.keys button{height:46px}.cg{padding-top:12px;gap:12px 6px}}
 @media(max-width:360px){.top h1{font-size:21px}.spill{padding:0 9px}.kpi .v,.lsum b,.kpis.k6 .kpi .v,.pkt .st b{font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ===== 手机版视觉规范（金融产品风格）=====
+   颜色：红绿只表示盈亏；--pri 只给主要按键和选中；--acc 给链接和曲线；--c2 给「支出」
+   字号：34 主数字 / 26 页名 / 20 次数字 / 17 标题 / 15 正文 / 13 说明 / 11.5 坐标
+   字重：只有 400 / 500 / 600　　间距：4 的倍数　　分组：先用留白和细线，不再框里套框 */
+:root{--bg:#0c0d10;--card:#15171c;--card2:#1f2229;--card3:#2a2e37;--ink:#f3f4f6;--ink2:#c3c8d1;--mute:#8b919d;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.2);--pri:#3d6bf0;--c1:#6695f5;--c2:#d08430;--r:16px}
+@media(max-width:1000px){
+ html,body{line-height:1.45}
+ b,strong,h1,h2,h3,h4{font-weight:600}
+ .num,.v,.big{font-variant-numeric:tabular-nums lining-nums}
+ .top{background:rgba(12,13,16,.86)}.top h1{font-size:26px;letter-spacing:-.3px}
+ .spill{background:none;padding:0 6px;font-weight:500}.hic{color:var(--ink2)}
+
+ /* 卡片、标题 */
+ .card,.kpis{border:0;border-radius:var(--r)}.card{padding:16px}
+ .grid,.g2,.kpis{gap:12px}
+ .ch h2{font-size:17px;letter-spacing:-.1px}.ch{margin-bottom:12px}
+ .lbl{font-size:13px}.why{margin-top:8px}.why summary{font-size:13px}
+
+ /* 按键：主要按键一个颜色，其余中性 */
+ .btn,#phBar button.pri,#lkGo,#lkPad .ok,.keys .done,.fab{background:var(--pri);color:#fff}
+ .btn{border-radius:12px;font-weight:600}.btn.ghost{background:var(--card2);color:var(--ink)}
+ .pill{border:0;background:var(--card2);border-radius:12px;font-weight:500}.pill.on{background:var(--ink);color:var(--bg)}
+ .fab{box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ .drg button.end{background:var(--pri);color:#fff}.drg button.mid{background:rgba(102,149,245,.16)}
+ .mp-m,#lgPick .mp-m{background:var(--card2)}.mp-m.sel,#lgPick .mp-m.sel{background:var(--pri);color:#fff}.mp-m.sel span{color:#fff}.mp-m.sel small,.mp-m.sel small.win,.mp-m.sel small.loss{color:rgba(255,255,255,.86)!important}
+ input[type=checkbox]{accent-color:var(--pri)}
+ .bar{height:6px;background:var(--card3)}.bar b{background:var(--c1)}
+
+ /* 分段：卡片里的用小滑块，整页的用下划线，层级不混 */
+ .seg{background:var(--card2);border-radius:11px}.seg button{border-radius:9px;font-weight:500}.seg button.on{background:#3a3f4b;font-weight:600}
+ .ptab{background:none;border-radius:0;padding:0;gap:24px;border-bottom:1px solid var(--line);margin:0 0 12px}
+ .ptab button{flex:none;min-height:44px;padding:0;font-size:16px;border-radius:0;position:relative}
+ .ptab button.on{background:none;color:var(--ink)}.ptab button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+
+ /* 标签：多空是方向，不是盈亏，所以用中性色 */
+ .tag{border-radius:6px;font-size:11.5px;padding:2px 7px;font-weight:500}.tag.dirl,.tag.dirs{color:var(--ink2);background:var(--card3)}
+ .tag.dirl::before{content:"↗ "}.tag.dirs::before{content:"↘ "}
+ .chip{border-radius:10px;border-color:transparent;background:var(--card2)}.chip.on{background:rgba(102,149,245,.16);border-color:transparent}
+
+ /* 输入 */
+ .inp,.fi{border-color:transparent;border-radius:12px}.fi:focus,.inp:focus{border-color:var(--c1)}
+ .fxbtn{border-color:transparent}.fsl{font-size:15px;color:var(--ink);padding-top:16px;margin-top:8px}
+
+ /* 图表 */
+ .gx{stroke:rgba(255,255,255,.06)}.g0{stroke:rgba(255,255,255,.24)}.ax{fill:var(--mute);font-size:11.5px}
+ .ctip{background:#2a2e37;border:0;border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.ctip b{color:var(--ink);font-weight:600}
+ .cvl{background:rgba(255,255,255,.3)}
+ .k1,.k2{font-size:10px}.k1{color:var(--c1)}.k2{color:var(--c2)}
+
+ /* 总览：净值直接放在底色上，整个第一屏只有一个主角 */
+ .hero{background:none;padding:4px 0 4px}
+ .hero .ch{display:contents}.hero .ch .sp{display:none}.hero h2{font-size:15px;font-weight:500;color:var(--mute)}
+ .hero .row{order:1;margin:2px 0 8px}.hero .chart{order:2;min-height:196px;margin:0 -16px}
+ .hero .seg{order:3;background:none;margin:8px 0 0;padding:0;gap:8px}.hero .seg button{flex:1;min-height:36px}.hero .seg button.on{background:var(--card2)}
+ .hero .goal{order:4;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+ .big{font-size:40px;letter-spacing:-1px}.hero .row .lbl{margin-top:6px}
+
+ /* 数字组：没有小框，用细线分开 */
+ .stats,.pkt{gap:0 20px}.st,.pkt .st{background:none;border-radius:0;padding:12px 0}
+ .stats .st:nth-child(n+3),.pkt .st:nth-child(n+3){border-top:1px solid var(--line)}
+ .st .v,.pkt .v{font-size:20px;letter-spacing:-.3px;margin-top:2px}#rec .st .v{font-size:20px}
+ section.card:has(>.pkt){padding-block:4px}.pkt .st .lbl{font-size:12.5px}
+ #rec .stats{margin-top:-8px}#rec .le{padding:12px 0}#rec .stats+div{border-top:1px solid var(--line);padding-top:4px}#rec>a.pill{margin-top:8px!important}
+ .kpis{padding:4px 16px}.kpis .lbl{font-size:12.5px}.kpis .sub{font-size:12px;line-height:1.5}
+ #nwK .v,.lsum b{font-size:min(17px,4.3vw);letter-spacing:-.3px}#nwK::before{font-weight:600}
+ .lsum>div:nth-child(n+4):not(.bud){border-top:1px solid var(--line);padding-top:12px}
+
+ /* 交易 · 概况：盈亏是主角，其余六项两列 */
+ #trK .kpi{border-top:1px solid var(--line);padding:12px 0}#trK .kpi:nth-child(3){order:-1;grid-column:1/-1;border-top:0;padding:14px 0 16px}
+ #trK .kpi .v{font-size:20px;letter-spacing:-.3px}#trK .kpi:nth-child(3) .v{font-size:36px;letter-spacing:-1px;line-height:1.15}#trK .kpi:nth-child(3) .sub{font-size:13px}
+ #trK .kpi:last-child:nth-child(odd){grid-column:auto}
+ .wl{display:flex;gap:2px;height:6px;margin-top:8px;max-width:130px}.wl b{border-radius:2px;min-width:2px}.wl b:nth-child(1){background:var(--win)}.wl b:nth-child(2){background:var(--mute)}.wl b:nth-child(3){background:var(--loss)}.wl b[style="flex:0"]{display:none}
+ .d{background:none;border-radius:10px;min-height:52px}.d.today{outline-width:1.5px}.d .n{color:var(--ink2)}
+ .d:has(.p) .n{color:rgba(255,255,255,.82)}.d .n+.p{font-size:12px;font-weight:600}.cal .h{font-size:12px}
+ #cp,#cn{border-radius:12px}#calS{letter-spacing:-.4px}
+ #stats{gap:0 24px}#stats .st{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:11px 0;border-top:1px solid var(--line)}#stats .st .v{font-size:15px;margin:0}
+ .ring{margin-bottom:16px}
+
+ /* 交易 · 分析 */
+ #cuChg{font-size:13px!important;margin:-4px 0 8px}#cuChg b{display:block;font-size:28px;letter-spacing:-.6px;line-height:1.2}
+ #cuChart{margin:0 -16px 0 0;min-height:236px!important}
+ #trMon th,#trMon td{padding:12px 2px}#trMon td b{font-weight:500}#trMon tr.cur td{background:var(--card2)}#trMon tr.cur td:first-child{border-radius:8px 0 0 8px}#trMon tr.cur td:last-child{border-radius:0 8px 8px 0}
+ .hbars{gap:0}.hb{grid-template-columns:1fr auto;gap:8px 12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}.hbars .hb:first-child{border-top:0;padding-top:0}
+ .hb>.t{grid-area:2/1/3/3;height:6px;background:var(--card3)}.hb>.v{grid-area:1/2;font-weight:600}.hb .mute{font-size:12.5px!important}
+ .hb>.t:has(b[style*="50%"]){background:linear-gradient(90deg,transparent calc(50% - 1px),var(--line2) 0,var(--line2) calc(50% + 1px),transparent 0),var(--card3)}
+ #lgC .hb{grid-template-columns:1fr auto!important}
+ .dir2{gap:0}.dbox{background:none;border-radius:0;padding:0 16px 0 0}.dbox+.dbox{border-left:1px solid var(--line);padding:0 0 0 16px}.dbox .r{font-size:14px;margin-top:8px}.dbox .r b{color:var(--ink)}.dbox .r b.win{color:var(--win)}.dbox .r b.loss{color:var(--loss)}
+ .pkr{padding:12px 0}.pkr .t{font-size:15px}.pkr .b{height:6px;margin:8px 0 6px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--line2) 0,var(--line2) calc(50% + 1px),transparent 0),var(--card3)}.ch+.pkr{border-top:0;padding-top:0}
+
+ /* 交易 · 每笔：按月分组，一行两层，右边盈亏 + R */
+ .mgh{position:sticky;top:calc(56px + var(--st));z-index:3;display:flex;align-items:baseline;gap:8px;margin:0 -16px;padding:14px 16px 8px;background:var(--card);font-size:13px;color:var(--mute)}.mgh b{color:var(--ink);font-size:14px}.mgh b.win{color:var(--win)}.mgh b.loss{color:var(--loss)}
+ #trList{margin:0}.trow{padding:12px 0;gap:3px 12px;min-height:60px}.trow:has(+.mgh),.trow:last-child{border-bottom:0}
+ .trow .c3{font-size:16px;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}.trow .c3 .mute{font-size:13px!important;font-weight:400!important}.trow .c3 b.mute{order:3}.trow .c3 span.mute{overflow:hidden;text-overflow:ellipsis}
+ .trow .c2{font-size:13px}.trow .p{grid-row:1;font-size:16px;font-weight:600}.trow .c5{display:block;grid-row:2;grid-column:2;text-align:right;font-size:13px;color:var(--mute)}
+ #fCnt{font-size:12.5px}
+
+ /* 复盘 */
+ .nsum{gap:0;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.nsum>div{background:none;border-radius:0;padding:0 8px 0 0}.nsum>div:nth-child(2),.nsum>div:nth-child(4){border-left:1px solid var(--line);padding:0 0 0 12px}
+ .rdl{padding:4px 16px}.ni{padding:14px 0;border-radius:0;border-top:1px solid var(--line)}.rgh+.ni{border-top:0}.nit{font-size:16px}.nit .lbl{font-weight:400}.nil{margin-left:10px;line-height:1.5}
+ .rgh{background:var(--card);font-size:13px;margin:0 -16px;padding:14px 16px 8px}.rgh b{font-size:14px}
+ .ntb tr.mon td{background:var(--card2)}.rdtt h2{font-size:24px}.rdfacts{gap:8px 16px}.rdfix{border:0}
+
+ /* 记账 */
+ .dgh{padding:14px 0 8px}.dgh b{font-size:14px}.dg{margin-bottom:0}.le{border-radius:0}#lgL .le{padding:12px 0}#lgL .le+.le{border-top:1px solid var(--line)}
+ .le .a{font-weight:600}.rki{padding:10px 0}.rki .bar{height:5px!important}
+ .acc{padding:14px 0}.acc b{font-weight:500}.acc .v{font-weight:600}
+ #accs .acc:last-child b,#accs .acc:last-child .v{font-weight:600}
+
+ /* 弹窗 */
+ .ssec{border-radius:14px;padding:14px}.ssec h4{font-size:14px;margin-bottom:10px}.skv{gap:8px 16px}.shist{gap:12px 16px}.shist>div{background:none;padding:0}
+ .shero{margin:14px 0 18px}.sfill{border-style:solid;border-radius:10px}
+ .set>b{font-weight:500}
+ .rdlab i{background:var(--mute)!important}.sgood .lbl,.sbad .lbl,.sfix .lbl,.sgood>b,.sbad>b,.sfix>b{color:var(--mute)}
+ .ssec :is(.fi,.inp,textarea,.pm){background:var(--card)}.ssec .pm{background:var(--card3)}.stxt small{color:var(--mute)!important}.bigw input{border-color:transparent;border-radius:12px}
+ .kr1 .amtd{letter-spacing:-.5px}
+}
 </style>
 <script>
 /* ===== 手机 App 外壳：切页、弹窗、手势、确认框、键盘 ===== */
@@ -2446,7 +2560,7 @@ window.phUI=(function(){
       if(!ST.base){bar.className=syE?'stale':'';bar.innerHTML=`<div class="pt">${m}</div><div class="pb"><button data-ph="sync">再试一次</button><button data-ph="more">更多</button></div>`}
       setDraw(m);return}
     phUI.pill('');bar.hidden=false;
-    if(!KEY||!ST||!ST.base){bar.className='empty';const h=SEC&&!KEY?'<div class="pt">已上锁</div>':`<div class="pt"><svg class="phLogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2027"/><g stroke-linecap="round" stroke-width="16"><path stroke="#ff5a4f" d="M136 214v164"/><path stroke="#2fd27a" d="M256 160v172M376 104v176"/></g><rect x="106" y="250" width="60" height="92" rx="12" fill="#ff5a4f"/><rect x="226" y="196" width="60" height="100" rx="12" fill="#2fd27a"/><rect x="346" y="138" width="60" height="104" rx="12" fill="#2fd27a"/><rect x="96" y="414" width="320" height="16" rx="8" fill="#4a505c"/></svg><h1>交易日志</h1>电脑先在「设置 → 手机同步」生成 <b>手机配对.json</b>，再点「配对电脑」选它<br>（OneDrive › Documents › TradingJournal）</div><div class="pb"><button class="pri" data-ph="pair">配对电脑</button><button data-ph="open">打开数据文件</button></div>`;
+    if(!KEY||!ST||!ST.base){bar.className='empty';const h=SEC&&!KEY?'<div class="pt">已上锁</div>':`<div class="pt"><svg class="phLogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2027"/><g stroke-linecap="round" stroke-width="16"><path stroke="#f6525f" d="M136 214v164"/><path stroke="#2ebd85" d="M256 160v172M376 104v176"/></g><rect x="106" y="250" width="60" height="92" rx="12" fill="#f6525f"/><rect x="226" y="196" width="60" height="100" rx="12" fill="#2ebd85"/><rect x="346" y="138" width="60" height="104" rx="12" fill="#2ebd85"/><rect x="96" y="414" width="320" height="16" rx="8" fill="#4a505c"/></svg><h1>交易日志</h1>电脑先在「设置 → 手机同步」生成 <b>手机配对.json</b>，再点「配对电脑」选它<br>（OneDrive › Documents › TradingJournal）</div><div class="pb"><button class="pri" data-ph="pair">配对电脑</button><button data-ph="open">打开数据文件</button></div>`;
       if(bar._h!==h)bar.innerHTML=bar._h=h;return}
     bar._h='';const n=cnt(),meta=ST.meta||{},hrs=meta.loadedAt?(Date.now()-meta.loadedAt)/3600000:0,stale=hrs>=12;
     bar.className=stale?'stale':'';
