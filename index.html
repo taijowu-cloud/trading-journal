@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="交易日志"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d0e11"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no">
+<meta name="tj-ver" content="2026122702">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>交易日志</title>
@@ -1991,6 +1992,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 #phPull{position:fixed;left:50%;top:calc(var(--st) + 56px);z-index:11;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--card3);display:grid;place-items:center;opacity:0;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #phPull svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
 #phPull.go svg{animation:phSpin .7s linear infinite}
+#phNew{position:fixed;left:50%;top:calc(var(--st) + 62px);transform:translateX(-50%);z-index:13;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--acc);color:#0d0e11;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:phFade .2s}
 .need{border-color:var(--loss)!important;box-shadow:0 0 0 3px rgba(255,90,79,.2)}
 .fxbtn{display:none}
 .prow{padding:14px 0;border-bottom:1px solid var(--line)}.prow b{display:block}
@@ -2027,7 +2029,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
  .lnk{font-size:15px;min-height:44px;padding:0 6px;margin:-10px -6px}.rdft .lnk,.rref .lnk{margin:0;padding:0}
  .rref{gap:0 16px}.rref .lnk{font-size:13px;min-height:36px}
  .x{width:36px;height:36px;font-size:20px;position:relative}.x::after{content:"";position:absolute;inset:-6px}
- .chip{min-height:38px;padding:0 14px;font-size:14px;white-space:nowrap;flex:none}
+ .chip{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;font-size:14px;white-space:nowrap;flex:none}
  .inp,.fi{min-height:44px;border-radius:12px;padding:8px 12px}select.inp{padding-right:28px}
  .mbtn{min-height:44px;font-size:18px}
  a.costTg{display:inline-block;padding:10px 12px;margin:-10px -12px}
@@ -2218,7 +2220,7 @@ window.phUI=(function(){
     D.body.classList.toggle('phHide',$('hide').classList.contains('on'));
     let o=$('phOv');if(PK()&&!o){o=el('','');o.id='phOv';o.onclick=()=>{const p=PK();if(p)p.hidden=true};D.body.append(o)}else if(!PK()&&o)o.remove();
     if(on&&!hist){history.pushState({ov:1},'');hist=true}else if(!on&&hist){hist=false;skip++;history.back()}
-    dress()}
+    dress();if(nv)fresh()}
   new MutationObserver(()=>{if(!tm)tm=setTimeout(upd,20)}).observe(D.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
   history.scrollRestoration='manual';
   addEventListener('popstate',()=>{if(skip){skip--;return}if(hist){hist=false;const t=top();if(t)t.close();if(!tm)tm=setTimeout(upd,20)}});
@@ -2293,8 +2295,16 @@ window.phUI=(function(){
   const stay=(e,f)=>{clearTimeout(e._h);e._h=setTimeout(f,1800)},live=e=>clearTimeout(e._h);
   // ---- 同步状态小标签
   function pill(st,txt){const p=$('phPill');p.hidden=!st;if(!st)return;const c='spill '+st;if(p.className!==c)p.className=c;if(p.lastChild.textContent!==txt)p.lastChild.textContent=txt}
+  // ---- 有新版：锁屏时自动换上；正在用就出一个按钮，点了才换（换版要重新输入密码，所以不打断）
+  const VER=+D.querySelector('meta[name="tj-ver"]').content;let nv=0,lk=0;
+  const done=v=>{try{if(v)sessionStorage['tj-upd']=v;return +sessionStorage['tj-upd']||0}catch(e){return 1/0}};
+  function look(){const c=navigator.serviceWorker.controller;if(!c||Date.now()-lk<30000)return;lk=Date.now();c.postMessage({v:VER})}
+  function fresh(){if(!nv||done()>=nv)return;if(window.phIdle&&window.phIdle()){done(nv);location.reload();return}
+    if($('phNew'))return;const b=D.createElement('button');b.id='phNew';b.textContent='有新版，点这里更新';b.onclick=()=>{done(nv);location.reload()};D.body.append(b)}
   // ---- 离线也打得开（只存程式，不存交易数据）
-  if(navigator.serviceWorker&&(location.protocol==='https:'||/[?&]sw=1/.test(location.search)))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(navigator.serviceWorker&&(location.protocol==='https:'||/[?&]sw=1/.test(location.search))){navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.nv>VER){nv=e.data.nv;fresh()}});navigator.serviceWorker.addEventListener('controllerchange',look);
+    addEventListener('pageshow',look);D.addEventListener('visibilitychange',()=>{if(!D.hidden)look()});setInterval(()=>{if(!D.hidden)look()},900000);look()}
   return {ask,tell,menu,go,nav,after,keep,shown,closeAll,pill,stay,live,busy:()=>{const t=top();return !!t&&['ask','menu','pick','big'].includes(t.k)},installed:()=>!!navigator.standalone||matchMedia('(display-mode:standalone)').matches};
 })();
 </script>
@@ -2516,6 +2526,7 @@ window.phUI=(function(){
     }catch(e){say(e.k?TJSync.msg(e):e.message);bad()}
     finally{busy(false)}
   }
+  window.phIdle=()=>lockMode==='unlock'&&!pin&&!$('lkPin').value&&!$('phLock').classList.contains('busy')&&!document.querySelector('.phAsk');
   // ---- 启动
   phUI.after();
   const old=LS.get('tj-phone-base');
