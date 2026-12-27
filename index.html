@@ -772,7 +772,7 @@ function norm(s){
 function load(){try{const s=NATIVE?NATIVE.load():JSON.parse(localStorage.getItem(KEY));if(s&&(s.days||s.trades))return norm(s)}catch(e){}
  return norm(window.__SEED__?JSON.parse(JSON.stringify(window.__SEED__)):{version:2,currency:'USDT',initial:0,weekStart:1,redUp:false,flows:[],days:{},trades:[]})}
 function save(){try{if(N===S.nw){syncTotals();syncUsd()}if(NATIVE){NATIVE.save(S);syTouch()}else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存失败：'+e.message,8000)}}
-const SY={c:null,L:[],etag:null,bad:new Set(),last:null,dirty:false,busy:false,again:false,err:'',at:0,next:0,tm:0,ui:'',keyAt:0}; // 自动同步的状态
+const SY={c:null,L:[],etag:null,bad:new Set(),last:null,dirty:false,busy:false,again:false,err:'',at:0,show:false,next:0,tm:0,ui:'',keyAt:0}; // 自动同步的状态
 let S=load(),N,fx,hide=false;
 const n0=v=>Math.round(v).toLocaleString('en-US'),n2=v=>(+v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const sg=(v,f=n0)=>(v>0?'+':v<0?'−':'')+f(Math.abs(v)),cls=v=>v>0?'win':v<0?'loss':'mute';
@@ -1826,8 +1826,8 @@ if(NATIVE&&NATIVE.onPhone){const run=p=>{let r={n:0,conflict:0,renum:0};
 // ===== 自动同步（电脑这边）：收手机的改动 → 合并 → 把最新数据加密上传 =====
 const syKey=()=>TJMerge.sk(Object.assign({},S,{ui:0})); // 界面选择（隐藏金额等）不算改动
 function syLater(ms){clearTimeout(SY.tm);SY.tm=setTimeout(syRun,ms)}
-function syTouch(){if(!SY.c)return;const d=syKey()!==SY.last;if(d!==SY.dirty){SY.dirty=d;NATIVE.syncDirty(d)}if(d&&!SY.busy)syLater(SY.err?Math.max(25000,SY.next-Date.now()):4000)}
-const syTyping=()=>{const a=document.activeElement;return editing()||!!(a&&document.hasFocus()&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='file'&&Date.now()-SY.keyAt<60000)};
+function syTouch(){if(!SY.c)return;const d=syKey()!==SY.last;if(d!==SY.dirty){SY.dirty=d;NATIVE.syncDirty(d)}if(d&&!SY.busy)syLater(SY.err?Math.max(5000,SY.next-Date.now()):1500)}
+const syTyping=()=>{const a=document.activeElement;return editing()||!!(a&&document.hasFocus()&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='file'&&Date.now()-SY.keyAt<(page!=='set'&&/^(select-one|month|date|checkbox|radio)$/.test(a.type)?3000:60000))}; // 选月份这类选好就算完，打字的等久一点
 addEventListener('input',()=>SY.keyAt=Date.now(),true);
 function syApply(got){const D=TJMerge.cp(S),A={n:0,renum:0,conflict:0};D.sync=D.sync||{};D.sync.ack=D.sync.ack||{};
  got.forEach(({f,b})=>{const r=TJMerge.apply(D,b.ops);for(const k in A)A[k]+=r[k];D.sync.ack[f.dev]=f.seq}); // 收到第几份，和数据存在一起
@@ -1835,7 +1835,7 @@ function syApply(got){const D=TJMerge.cp(S),A={n:0,renum:0,conflict:0};D.sync=D.
  if(A.n)toast(`已合并手机记录：${A.n} 项改动`+(A.conflict?`；${A.conflict} 项两边都改过，以手机为准（原版本在备份里）`:''),6000)}
 async function syRun(){
  if(!SY.c)return false;if(SY.busy){SY.again=true;return false}
- SY.busy=true;clearTimeout(SY.tm);const c=SY.c;let ok=false,hold=false;syUi();
+ SY.busy=true;SY.show=SY.show||SY.dirty||!SY.at;clearTimeout(SY.tm);const c=SY.c;let ok=false,hold=false;syUi();
  try{
   const l=await TJSync.list(c,SY.etag);if(!l.same){SY.L=l.L;SY.etag=l.etag||null}
   const ack=(S.sync||{}).ack||{},got=[],stop=new Set();
@@ -1850,12 +1850,12 @@ async function syRun(){
   SY.last=k;
   for(const f of SY.L.filter(f=>f.seq<=(A[f.dev]||0))){await TJSync.del(c,f.tag+'.json',f.sha);SY.L=SY.L.filter(x=>x!==f)}
   SY.err='';SY.next=0;SY.at=Date.now();ok=true;
- }catch(e){const m=TJSync.msg(e),hard=['auth','perm','repo','public'].includes(e&&e.k);if(hard&&SY.err!==m&&SY.ui!=='edit')toast('自动同步停了：'+m,9000);SY.err=m;SY.next=Date.now()+(hard?600000:25000)}
- finally{SY.busy=false;if(SY.c){syTouch();if(hold||SY.again){SY.again=false;syLater(hold?4000:300)}}syUi()}
+ }catch(e){const m=TJSync.msg(e),hard=['auth','perm','repo','public'].includes(e&&e.k);if(hard&&SY.err!==m&&SY.ui!=='edit')toast('自动同步停了：'+m,9000);SY.err=m;SY.next=Date.now()+(hard?600000:e&&e.k==='limit'?300000:e&&e.k==='net'?4000:10000)}
+ finally{SY.busy=false;SY.show=false;if(SY.c){syTouch();if(hold||SY.again){SY.again=false;syLater(hold?5000:300)}}syUi()}
  return ok}
 // ---- 设置页里的「手机自动同步」
-const syTxt=()=>SY.c&&SY.c.broken?'要重新连接':SY.busy?'同步中…':SY.err?SY.err:SY.at?`已同步 · ${pad(new Date(SY.at).getHours())}:${pad(new Date(SY.at).getMinutes())}`:'准备同步…';
-function syUi(){const e=$('syTxt');if(e&&SY.c){e.textContent=syTxt();e.style.color=SY.err&&!SY.busy?'var(--loss)':''}}
+const syTxt=()=>SY.c&&SY.c.broken?'要重新连接':SY.busy&&SY.show?'同步中…':SY.err?SY.err:SY.at?`已同步 · ${pad(new Date(SY.at).getHours())}:${pad(new Date(SY.at).getMinutes())}`:'准备同步…';
+function syUi(){const e=$('syTxt');if(e&&SY.c){const t=syTxt();if(e.textContent!==t)e.textContent=t;e.style.color=SY.err&&t===SY.err?'var(--loss)':''}}
 function syDraw(){const B=$('syBox');if(!B)return;if(!(NATIVE&&NATIVE.syncGet)){B.innerHTML='';return}
  const c=SY.c,on=c&&!c.broken,head=(d,b)=>`<div class="set"><b>自动同步</b><span class="d2" id="syTxt">${esc(d)}</span><span class="vv">${b}</span></div>`;
  B.innerHTML=(on?head(syTxt(),'<button class="pill" data-sy="now">立即同步</button><button class="pill" data-sy="pair">配对手机</button><button class="pill" data-sy="edit">重新连接</button><button class="pill" data-sy="off">停用</button>')
@@ -1865,7 +1865,7 @@ function syDraw(){const B=$('syBox');if(!B)return;if(!(NATIVE&&NATIVE.syncGet)){
   <label>仓库<input class="fi" id="syRepo" spellcheck="false" autocomplete="off" value="${esc(on?c.repo:'taijowu-cloud/tj-sync')}"></label>
   <label>钥匙<input class="fi" id="syTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
   <div class="sye" id="syMsg"></div><div class="syb"><button class="btn" data-sy="connect">连接</button><button class="pill" data-sy="close">取消</button></div></div>`:
- SY.ui==='pair'?`<div class="syp"><label>配对密码（至少 8 位，等一下在手机上输入）<input class="fi" id="syPw" type="password" autocomplete="new-password"></label>
+ SY.ui==='pair'?`<div class="syp"><label>配对密码（至少 6 位，等一下在手机上输入）<input class="fi" id="syPw" type="password" autocomplete="new-password"></label>
   <label>再输入一次<input class="fi" id="syPw2" type="password" autocomplete="new-password"></label>
   <div class="sye" id="syMsg"></div><div class="syb"><button class="btn" data-sy="mkpair">生成配对文件</button><button class="pill" data-sy="close">取消</button></div></div>`:
  SY.ui==='paired'?`<div class="syp"><div class="sys"><span>配对文件已放到 OneDrive › Documents › TradingJournal › <b>手机配对.json</b><br>手机上按 ⋯ › 开启自动同步，选这个文件，再输入配对密码。文件 1 天后自动删除。</span></div><div class="syb"><button class="pill" data-sy="close">好</button></div></div>`:'');syUi()}
@@ -1883,16 +1883,16 @@ async function syConnect(btn){const say=t=>{const e=$('syMsg');if(e)e.textConten
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sy]');if(!b)return;const a=b.dataset.sy;
  if(a==='edit'||a==='pair'||a==='close'){SY.ui=a==='close'?'':a;syDraw();const f=$('syTok')||$('syPw');if(f)f.focus()}
  else if(a==='web')NATIVE.syncWeb(b.dataset.w);
- else if(a==='now')syRun();
+ else if(a==='now'){SY.show=true;syRun()}
  else if(a==='connect')syConnect(b);
  else if(a==='off'){if(!confirm('停用自动同步？\n电脑和手机上的数据都会保留，只是不再自动更新。'))return;clearTimeout(SY.tm);SY.c=null;SY.ui='';SY.err='';SY.at=0;SY.dirty=false;NATIVE.syncDirty(false);NATIVE.syncSet(null);syDraw();toast('已停用自动同步')}
- else if(a==='mkpair'){const p=$('syPw').value,m=t=>$('syMsg').textContent=t;if(p.length<8){m('配对密码至少要 8 位');return}if(p!==$('syPw2').value){m('两次输入的不一样');return}
+ else if(a==='mkpair'){const p=$('syPw').value,m=t=>$('syMsg').textContent=t;if(p.length<6){m('配对密码至少要 6 位');return}if(p!==$('syPw2').value){m('两次输入的不一样');return}
   b.disabled=true;m('生成中…');try{const t=await TJSync.pairMake(p,SY.c);if(!NATIVE.syncPair(t))throw new Error('没办法写入 OneDrive 文件夹');SY.ui='paired';syDraw()}catch(x){m(x.message);b.disabled=false}}});
 if(NATIVE&&NATIVE.syncGet){SY.c=NATIVE.syncGet()||null;if(SY.c&&SY.c.broken){SY.c=null;toast('自动同步要重新连接：设置 › 手机同步',9000)}
  NATIVE.onSyncFlush(async()=>{clearTimeout(SY.tm);for(let i=0;SY.busy&&i<50;i++)await new Promise(r=>setTimeout(r,200));if(SY.dirty)await syRun();NATIVE.syncFlushed()});
  const kick=()=>{if(SY.c&&!SY.busy&&Date.now()>=SY.next)syRun()};
- let bg=0;setInterval(()=>{if(document.hidden&&++bg%4)return;kick()},30000);
- addEventListener('focus',()=>{if(Date.now()-SY.at>5000)kick()});addEventListener('online',()=>{SY.next=0;syLater(1000)});
+ setInterval(kick,5000);
+ addEventListener('focus',()=>{if(Date.now()-SY.at>1500)kick()});addEventListener('online',()=>{SY.next=0;syLater(1000)});
  if(SY.c)syLater(1200)}
 window.tjApp={norm,toast,editing:syTyping,swap:d=>{S=norm(d);initUI();recalc();fillPage()},get:()=>S,show:d=>{PEND.length=0;closeSheet();closeDr();S=norm(d);initUI();recalc();go()}};
 initUI();recalc();go();
@@ -2013,7 +2013,7 @@ body.phBlur .app{filter:blur(18px)}
       const n=cnt(),w=left().filter(b=>b.up).flatMap(b=>b.ops).filter(real).length,t=syAt?new Date(syAt):null;
       const m=syB&&syM?'同步中…':syE?syE+(n?` · ${n} 项等待上传`:''):!ST.base?'正在载入…':n?`${n} 项等待上传`:w?`已上传 ${w} 项，电脑打开就会收到`:'已同步'+(t?` · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:'');
       bar.className='xpnote'+(syE?' stale':'');
-      bar.innerHTML='<div class="pt" id="phSt" style="flex:1 1 90px"></div><div class="pb"><button data-ph="sync">同步</button><button data-ph="lock" title="上锁">🔒</button><button data-ph="more" title="更多">⋯</button></div>';$('phSt').textContent=m;return}
+      if(!$('phSt'))bar.innerHTML='<div class="pt" id="phSt" style="flex:1 1 90px"></div><div class="pb"><button data-ph="sync">同步</button><button data-ph="lock" title="上锁">🔒</button><button data-ph="more" title="更多">⋯</button></div>';if($('phSt').textContent!==m)$('phSt').textContent=m;return} // 按钮不重画，才不会点到一半不见
     if(!KEY||!ST||!ST.base){bar.className='xpnote empty';bar.innerHTML=SEC&&!KEY?'<div class="pt">已上锁</div>':`<div class="pt">还没有载入数据。点「打开数据」，在「文件」App 里选 <b>OneDrive › Documents › TradingJournal › trading-journal-data.json</b>。电脑已开自动同步的话，点「自动同步」选同一个文件夹里的 <b>手机配对.json</b>。</div><div class="pb"><button class="pri" data-ph="open">打开数据</button><button data-ph="pair">自动同步</button></div>`;return}
     const n=cnt(),meta=ST.meta||{},hrs=meta.loadedAt?(Date.now()-meta.loadedAt)/3600000:0,stale=hrs>=12;
     bar.className='xpnote'+(stale?' stale':'');
@@ -2069,7 +2069,7 @@ body.phBlur .app{filter:blur(18px)}
     else if(a==='wipe'){const n=cnt();if(confirm('清除手机上保存的交易数据和密码？\nOneDrive 上的数据不受影响，之后可以重新「打开数据」。'+(n?`\n\n⚠️ 还有 ${n} 项改动没传到电脑，会一起清除。`:'')))wipe()}
   };
   // ---- 自动同步：改动打包 → 加密上传；拿电脑的最新数据 → 把电脑还没收到的改动套回去
-  let syB=false,syM=false,syAg=false,syE='',syT=0,syAt=0,PAIR=null;
+  let syB=false,syM=false,syAg=false,syE='',syT=0,syAt=0,syNx=0,PAIR=null;
   const later=ms=>{clearTimeout(syT);syT=setTimeout(()=>sync(),ms)};
   const same=o=>TJMerge.sk(Object.assign({},o,{ui:0,sync:0}));
   function take(my,s){
@@ -2099,11 +2099,11 @@ body.phBlur .app{filter:blur(18px)}
       if(!g)throw new Error(my.rev?'云端没有数据，要在电脑重新连接':'电脑还没上传数据，先打开电脑版');
       if(!g.same){const s=await TJSync.open(c.key,'pc',g.text);if(ST!==my)return;
         if(my.base&&tjApp.editing())hold=true;else{const n=take(my,s);my.etag=g.etag;if(n)await persist()}}
-      syAt=Date.now();syE='';
-    }catch(e){syE=e&&e.k?TJSync.msg(e):e.message}
-    finally{syB=false;syM=false;if(KEY&&ST){phoneUpd();if(ST.sync&&(hold||syAg)){syAg=false;later(hold?3000:300)}}}
+      syAt=Date.now();syE='';syNx=0;
+    }catch(e){syE=e&&e.k?TJSync.msg(e):e.message;syNx=Date.now()+(e.k==='limit'?300000:['auth','perm','repo','public','key'].includes(e.k)?60000:e.k==='net'?0:10000)}
+    finally{syB=false;syM=false;if(KEY&&ST){phoneUpd();if(ST.sync&&(hold||syAg)){syAg=false;later(hold?5000:300)}}}
   }
-  setInterval(()=>{if(!document.hidden&&KEY&&ST&&ST.sync)sync()},30000);
+  setInterval(()=>{if(!document.hidden&&KEY&&ST&&ST.sync&&Date.now()>=syNx)sync()},5000);
   addEventListener('online',()=>later(500));
   // ---- 配对：选电脑生成的「手机配对.json」，输入配对密码
   $('phPair').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
