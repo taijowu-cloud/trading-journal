@@ -1590,9 +1590,9 @@ const pkPre=e=>(e.note||'').startsWith('之前累计'); // 开始记录前的合
 function pkStat(E){const G=E.filter(e=>!pkPre(e)),av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,A=G.map(e=>e.amount),W=A.filter(v=>v>0),Lo=A.filter(v=>v<0),h=G.filter(e=>e.hrs>0),hs=h.reduce((s,e)=>s+e.hrs,0),m=av(A);
  // 大盲：级别写成 1/2、2/5 这样才算得出 BB / 小时
  const bb=e=>{const x=/^\s*[\d.]+\s*\/\s*([\d.]+)/.exec(e.lv||'');return x?+x[1]:0},hb=h.filter(e=>bb(e)>0),hbs=hb.reduce((s,e)=>s+e.hrs,0);
- let c=0,pk=0,dd=0;E.forEach(e=>{c+=e.amount;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});
- return {G,n:G.length,sum:E.reduce((s,e)=>s+e.amount,0),avg:m,sd:A.length>1?Math.sqrt(A.reduce((s,v)=>s+(v-m)**2,0)/(A.length-1)):null,w:W.length,l:Lo.length,aw:av(W),al:av(Lo),mx:W.length?Math.max(...W):null,mn:Lo.length?Math.min(...Lo):null,
-  hs,ph:hs?h.reduce((s,e)=>s+e.amount,0)/hs:null,bbh:hbs?hb.reduce((s,e)=>s+e.amount/bb(e),0)/hbs:null,dd,now:pk-c}}
+ const P=G.filter(e=>e.buy>0&&e.out!=null);
+ return {G,n:G.length,sum:E.reduce((s,e)=>s+e.amount,0),avg:m,w:W.length,l:Lo.length,aw:av(W),al:av(Lo),bn:P.length,bi:P.reduce((s,e)=>s+e.buy,0),bo:P.reduce((s,e)=>s+e.out,0),db:P.filter(e=>e.out>=2*e.buy).length,bs:P.filter(e=>e.out===0).length,
+  hs,ph:hs?h.reduce((s,e)=>s+e.amount,0)/hs:null,bbh:hbs?hb.reduce((s,e)=>s+e.amount/bb(e),0)/hbs:null}}
 function fillPk(){const E=LG.filter(e=>e.type==='pk').sort((a,b)=>a.date.localeCompare(b.date));
  if(!E.length){$('pkPg').innerHTML='<section class="card"><div class="empty">还没有扑克记录<br><button class="btn" data-open style="margin-top:12px">＋ 记一场</button></div></section>';return}
  const s=pkStat(E),d=x=>x==null||x===''?'-':x,dt=e=>pkPre(e)?'之前':`${+e.date.slice(8)}/${+e.date.slice(5,7)}/${e.date.slice(0,4)}`,m=v=>v==null?'-':H(sg(v,n0)),c=v=>v==null?'':cls(v);
@@ -1603,11 +1603,11 @@ function fillPk(){const E=LG.filter(e=>e.type==='pk').sort((a,b)=>a.date.localeC
  const lv=[...new Set(s.G.map(e=>e.lv).filter(Boolean))],B=s.G.filter(e=>e.buy>0);
  $('pkPg').innerHTML=`<section class="card"><div class="pkt">
  ${st('总波动',m(s.sum),c(s.sum),`${s.n} 场${E.length>s.n?' + 之前累计':''}`)}
- ${st('每小时',m(s.ph),c(s.ph),[s.bbh==null?'':H(sg(s.bbh,v=>v.toFixed(1)))+' BB / 小时',s.hs?`共 ${+s.hs.toFixed(1)} H`:'还没填时长'].filter(Boolean).join(' · '),'只算有填时长的场次')}
+ ${st('平均波动（每场）',m(s.avg),c(s.avg),s.n?`赢 ${m(s.aw)} · 输 ${m(s.al)}`:'还没有场次','赢的场次平均赢多少，输的场次平均输多少')}
+ ${st('每小时收益',m(s.ph),c(s.ph),[s.bbh==null?'':H(sg(s.bbh,v=>v.toFixed(1)))+' BB / 小时',s.hs?`共 ${+s.hs.toFixed(1)} H`:'还没填时长'].filter(Boolean).join(' · '),'只算有填时长的场次')}
  ${st('胜率',s.n?(s.w/s.n*100).toFixed(1)+'%':'-','',`赢 ${s.w} · 输 ${s.l} · 平 ${s.n-s.w-s.l}`)}
- ${st('平均波动',m(s.avg),c(s.avg),s.sd==null?'每场':`每场 · 起伏 ${H('±'+n0(s.sd))}`,'起伏 = 标准差，大约三分之二的场次在平均值上下这个范围')}
- ${st('平均赢 / 平均输',`<span class="${c(s.aw)}">${m(s.aw)}</span> / <span class="${c(s.al)}">${m(s.al)}</span>`,'',`最大 ${m(s.mx)} / ${m(s.mn)}`)}
- ${st('最大回撤',s.dd?H('−'+n0(s.dd)):'-',s.dd?'loss':'',s.now>0?`离最高点还差 ${H(n0(s.now))}`:'目前在最高点','累计波动从最高点往下掉最多的一次')}
+ ${st('平均买入 → Cash Out',s.bn?H(n0(s.bi/s.bn))+' → '+H(n0(s.bo/s.bn)):'-','',s.bn?`每买入 100 拿回 ${H(n0(s.bo/s.bi*100))}`:'还没填买入','只算有填买入和 Cash Out 的场次')}
+ ${st('翻倍 / 输光',s.bn?`<span class="win">${(s.db/s.bn*100).toFixed(0)}%</span> / <span class="loss">${(s.bs/s.bn*100).toFixed(0)}%</span>`:'-','',s.bn?`${s.bn} 场里 ${s.db} 场 / ${s.bs} 场`:'还没填买入','翻倍 = Cash Out 至少是买入的两倍；输光 = Cash Out 是 0。只算有填买入和 Cash Out 的场次')}
  </div></section>
  <div class="pkg two"><section class="card"><div class="ch"><h2>累计波动</h2><span class="lbl">按场次</span></div><div id="pkC"></div></section><section class="card"><div class="ch"><h2>每月波动</h2><span class="lbl">最近 12 个月</span></div><div id="pkM"></div></section></div>
  <div class="pkg">
