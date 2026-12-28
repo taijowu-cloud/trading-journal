@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="交易日志"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d0e11"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no">
-<meta name="tj-ver" content="2026122802">
+<meta name="tj-ver" content="2026122803">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>交易日志</title>
@@ -847,7 +847,7 @@ const mTradeD=mk=>{let w=0,l=0;T.forEach(t=>{if(ck(t).slice(0,7)===mk){if(pn(t)>
 // 折线图（收入与支出）
 function lineChart(el,labels,series,tip){const W=el.clientWidth,Hh=el.clientHeight;el.onpointermove=el.onpointerdown=el.onpointerleave=null;if(!W)return;const all=series.flatMap(s=>s.vals.filter(v=>v!=null));
  if(!all.length){el.innerHTML='<div class="lbl" style="padding:80px 0;text-align:center">还没有数据</div>';return}
- let hi=Math.max(1,...all)*1.06,lo=Math.min(0,...all);const L=4,R=38,T0=12,B=24,n=labels.length,yt=niceTicks(lo,hi,4),X=i=>L+6+(W-L-R-12)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),f=v=>v.toFixed(1),ev=W<520?2:1,cs=['var(--c1)','var(--c2)'];
+ let hi=Math.max(1,...all)*1.06,lo=Math.min(0,...all);const L=4,R=38,T0=12,B=24,n=labels.length,yt=niceTicks(lo,hi,4),X=i=>L+6+(W-L-R-12)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),f=v=>v.toFixed(1),ev=W<520?2:1,cs=['var(--win)','var(--loss)'];
  let g=yt.map(v=>`<line class="${Math.abs(v)<1e-9?'g0':'gx'}" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="ax" x="${W-R+10}" y="${f(Y(v)+4)}">${kf(v)}</text>`).join('');
  labels.forEach((l,i)=>{if((n-1-i)%ev===0)g+=`<text class="ax" x="${f(X(i))}" y="${Hh-5}" text-anchor="middle">${l}</text>`});
  series.forEach((s,k)=>{const c=cs[k]||s.color,P=s.vals.map((v,i)=>v==null?null:[f(X(i)),f(Y(v))]).filter(Boolean);if(P.length>1)g+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" style="stroke:${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;if(P.length)g+=endTag(...P[P.length-1],0,W,c)});
@@ -1499,18 +1499,18 @@ function monTbl(yr,hl){const labels=[],iv=[],ev=[],avm=[];let ti=0,te=0,tt=0,tp=
   rows+=`<tr class="avg" title="已过完、有记录的月份共 ${n} 个月（本月还没过完不算）；每一列的合计 ÷ ${n}，没记的格子当 0"><td>月平均<small style="display:block;font-weight:400">÷ ${n} 个月</small></td><td class="num win">${H(n0(ai))}</td><td class="num ${cls(at)}">${sg0(at)}</td><td class="num ${cls(ap)}">${sg0(ap)}</td><td class="num ${cls(aT)}">${H(n0(aT))}</td><td class="num loss">${H(n0(ae))}</td><td class="num ${cls(aB)}">${sg0(aB)}</td><td class="num mute">${rt(aB,aT)}</td></tr>`}
  return {h:'<thead><tr><th>月份</th><th>主动收入</th><th>交易</th><th>扑克</th><th>总收入</th><th>支出</th><th>结余</th><th>储蓄率</th></tr></thead><tbody>'+rows+'</tbody>',labels,iv,ev}}
 function fillNwT(){$('yrLbl').textContent=yr;const {h,labels,iv,ev}=monTbl(yr,nwSel());$('nwTbl').innerHTML=h;
- lineChart($('ieChart'),labels,[{color:WIN,vals:iv},{color:LOSS,vals:ev}],i=>{const a=iv[i],b=ev[i];return `<b>${yr} 年 ${i+1} 月</b>总收入 <span>${a!=null?H(n0(a)):'–'}</span><br>支出 <span>${b!=null?H(n0(b)):'–'}</span>`+(a!=null&&b!=null?`<br>结余 <span class="${cls(a-b)}">${H(sg(a-b,n0))}</span>`:'')})}
+ lineChart($('ieChart'),labels,[{color:WIN,vals:iv},{color:LOSS,vals:ev}],i=>{const a=iv[i],b=ev[i];return `<b>${yr} 年 ${i+1} 月</b>总收入 <span class="${a!=null?cls(a):''}">${a!=null?H(n0(a)):'–'}</span><br>支出 <span class="loss">${b!=null?H(n0(b)):'–'}</span>`+(a!=null&&b!=null?`<br>结余 <span class="${cls(a-b)}">${H(sg(a-b,n0))}</span>`:'')})}
 // 六张卡片：主动收入 / 交易 / 扑克 / 总收入 / 支出 / 结余（和记账页表头同名、同顺序）
 let nwM='';const nwSel=()=>nwM||cm,nwPre=()=>nwSel()===cm?'本月':(nwSel().slice(0,4)===cm.slice(0,4)?'':nwSel().slice(0,4)+' 年 ')+(+nwSel().slice(5))+' 月';
 function fillNwK(){const M=nwSel(),r=N.months[M]||{},E=LG.filter(e=>e.date.startsWith(M)),inc=+r.income||0,ex=+r.expense||0,pk=+r.poker||0,tr=mTradeD(M);
  const hI=E.some(e=>e.type==='inc'),hE=E.some(e=>e.type==='exp'),hP=E.some(e=>e.type==='pk'),pkW=E.filter(e=>e.type==='pk'&&e.amount>0).reduce((s,e)=>s+e.amount,0),pkL=Math.abs(E.filter(e=>e.type==='pk'&&e.amount<0).reduce((s,e)=>s+e.amount,0));
  const list=ty=>{const L=E.filter(e=>e.type===ty),g={};L.forEach(e=>{const k=e.old?(e.lit.name||'未命名'):e.cat;g[k]=(g[k]||0)+e.amount});const a=Object.entries(g);return L.length>1?`${L.length} 笔：`+a.slice(0,6).map(([k,v])=>`${esc(k)} ${H(n0(v))}`).join(' · ')+(a.length>6?' …':''):''};
  const tot=inc+tr.net+pk,any=hI||hP||tr.has;
- $('nwK').innerHTML=kp('主动收入',hI?H(sg(inc,n2)):'–',list('inc'),hI?'':'mute')+
+ $('nwK').innerHTML=kp('主动收入',hI?H(sg(inc,n2)):'–',list('inc'),hI?cls(inc):'mute')+
   kp('交易',tr.has?H(sg(tr.net,n2)):'–',tr.has?`盈利 ${H(n0(tr.w))} · 亏损 ${H(n0(-tr.l))}`:'这个月没有交易',tr.has?cls(tr.net):'mute')+
   kp('扑克',hP?H(sg(pk,n2)):'–',hP?`赢 ${H(n0(pkW))} · 输 ${H(n0(pkL))}`:'这个月没有扑克记录',hP?cls(pk):'mute')+
-  kp('总收入',any?H(sg(tot,n2)):'–','主动收入 + 交易 + 扑克',any?'':'mute')+
-  kp('支出',hE?H(sg(-ex,n2)):'–',list('exp'),hE?'':'mute')+
+  kp('总收入',any?H(sg(tot,n2)):'–','主动收入 + 交易 + 扑克',any?cls(tot):'mute')+
+  kp('支出',hE?H(sg(-ex,n2)):'–',list('exp'),hE?'loss':'mute')+
   kp('结余',any||hE?H(sg(tot-ex,n2)):'–','总收入 − 支出'+(hE&&tot>0?` · 储蓄率 ${((tot-ex)/tot*100).toFixed(0)}%`:''),any||hE?cls(tot-ex):'mute');
  $('nwK').dataset.m=mlab(M);$('nwK').querySelectorAll('.kpi').forEach(k=>{const e=k.querySelector('.sub');k.title=e.textContent;e.remove()})}
 function fillNw(){const tt=total();$('nw2Usd').innerHTML=`${H(n0(tt))} <small style="font-size:16px;color:var(--mute);font-weight:600">MYR</small>`;$('nw2Myr').textContent=H(`交易账户 ${n0(tradeMyr())} + 其他 ${n0(other())}`)+` · 1 ${CUR} = ${fx} MYR`;
@@ -1657,7 +1657,7 @@ let lgPY=0;
 function renderLgP(){const y=lgPY;let h=`<div class="mp-head"><button class="pill" data-a="lpy">‹</button><span>${y} 年</span><button class="pill" data-a="lny" ${y>=+cm.slice(0,4)?'disabled':''}>›</button></div><div class="mp-grid">`,te=0,tb=0,any=false;
  for(let m=1;m<=12;m++){const k=`${y}-${pad(m)}`,fut=k>cm,s=fut?null:lgSum(k),has=!!s&&(s.E.length>0||s.tr!==0);if(has){te+=s.ex;tb+=s.b;any=true}
   h+=`<button class="mp-m${k===lgM?' sel':''}${k===cm?' now':''}" data-lm="${k}" ${fut?'disabled':''}><span>${m} 月</span>${has?`<small class="num loss">支 ${H(n0(s.ex))}</small><small class="num ${cls(s.b)}">余 ${H(sg(s.b,n0))}</small>`:'<small>-</small>'}</button>`}
- h+=`</div><div class="mp-foot"><button class="pill" data-a="lnow">回到本月</button><div class="mp-year"><span class="lbl">${y} 年结余</span><b class="num ${any?cls(tb):''}">${any?H(sg(tb,n0)):'-'}</b><span class="lbl num">支出 ${any?H(n0(te)):'-'}</span></div><span class="lbl" style="text-align:right">支 = 支出<br>余 = 结余（含交易）</span></div>`;
+ h+=`</div><div class="mp-foot"><button class="pill" data-a="lnow">回到本月</button><div class="mp-year"><span class="lbl">${y} 年结余</span><b class="num ${any?cls(tb):''}">${any?H(sg(tb,n0)):'-'}</b><span class="lbl num">支出 <span class="${any?'loss':''}">${any?H(n0(te)):'-'}</span></span></div><span class="lbl" style="text-align:right">支 = 支出<br>余 = 结余（含交易）</span></div>`;
  $('lgPick').innerHTML=h}
 $('lgH').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.closest('#lgPick')){e.stopPropagation();if(b.dataset.lm){lgM=b.dataset.lm;fillLg();return}const a=b.dataset.a;
@@ -1673,7 +1673,7 @@ function drawList(){const E=lgSum(lgM).E.filter(e=>(!lgT||e.type===lgT)&&(!lgQ||
   return `<div class="dg"><div class="dgh"><b>${+d.slice(5,7)}月${+d.slice(8)}日</b><span>星期${WD[dt.getDay()]}</span>${d===today?'<span class="tag a">今天</span>':''}<span class="sp"></span><span class="num" ${es.length>1?'':'hidden'}>${inc?'收入 <b class="'+cls(inc)+'">'+H(sg(inc,n2))+'</b>':''}${ex&&inc?'　':''}${ex?'支出 <b class="loss">'+H(sg(-ex,n2))+'</b>':''}</span></div>${es.map(e=>{const amt=e.type==='exp'?-e.amount:e.amount;
    return `<div class="le" data-le="${e.id}">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${esc(e.cat)}</b></div><div class="lbl">${e.type==='xfer'?esc(accName(e.acc))+' → '+esc(accName(e.to)):(e.type==='pk'&&pkTxt(e)?pkTxt(e)+' · ':'')+esc(accName(e.acc))}${e.old?' · 旧记录':''}${e.type!=='pk'&&e.note?' · '+esc(e.note):''}</div>${e.type==='pk'&&e.note?`<div class="nn">${esc(e.note)}</div>`:''}</div><span class="a num ${e.type==='xfer'?'':cls(amt)}">${H(e.type==='xfer'?n2(e.amount):sg(amt,n2))}</span></div>`}).join('')}</div>`}).join('')||`<div class="empty">${lgT||lgQ?'没有符合条件的记录':'这个月还没有记录<br><button class="btn" data-open style="margin-top:12px">＋ 记一笔</button>'}</div>`}
 function donut(parts,total,label){const r=70,C=2*Math.PI*r;let off=0;
- return `<svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="${r}" fill="none" stroke="#262a33" stroke-width="16"/>${parts.map(([c,v])=>{const L=total?v/total*C:0,s=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${col(c)}" stroke-width="16" stroke-dasharray="${Math.max(0,L-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(c)} ${n2(v)}</title></circle>`;off+=L;return s}).join('')}<text x="90" y="84" text-anchor="middle" fill="#8a909c" font-size="12">${label}</text><text x="90" y="106" text-anchor="middle" fill="#f2f3f5" font-size="19" font-weight="600">${H(n0(total))}</text></svg>`}
+ return `<svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="${r}" fill="none" stroke="#262a33" stroke-width="16"/>${parts.map(([c,v])=>{const L=total?v/total*C:0,s=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${col(c)}" stroke-width="16" stroke-dasharray="${Math.max(0,L-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(c)} ${n2(v)}</title></circle>`;off+=L;return s}).join('')}<text x="90" y="84" text-anchor="middle" fill="#8a909c" font-size="12">${label}</text><text x="90" y="106" text-anchor="middle" style="fill:var(--${total?chT==='exp'?'loss':'win':'mute'})" font-size="19" font-weight="600">${H(n0(total))}</text></svg>`}
 function fillChart(){const per=chP==='m'?lgM:lgM.slice(0,4),E=LG.filter(e=>e.date.startsWith(per)&&e.type===chT);
  const by={},cnt={};E.forEach(e=>{by[e.cat]=(by[e.cat]||0)+e.amount;cnt[e.cat]=(cnt[e.cat]||0)+1});const tot=Object.values(by).reduce((a,b)=>a+b,0),rk=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=rk.length?rk[0][1]:1;
  const nm=chT==='exp'?'支出':'收入',pl=chP==='m'?mlab(lgM):lgM.slice(0,4)+' 年';
@@ -1684,7 +1684,7 @@ function fillChart(){const per=chP==='m'?lgM:lgM.slice(0,4),E=LG.filter(e=>e.dat
   <div style="display:grid;place-items:center;padding:8px 0">${donut(rk,tot,pl+' '+nm)}</div>
   <div class="lbl" style="text-align:center">${E.length} 笔 · ${chP==='m'?'日均 '+H(n0(tot/(lgM===cm?+today.slice(8):bins.length))):'月均 '+H(n0(tot/(per===cm.slice(0,4)?+cm.slice(5):12)))}</div></section>
  <section class="card s2"><div class="ch"><h2>${nm}排行</h2><span class="lbl">${pl}</span><div class="sp"></div><span class="lbl">点一项看明细</span></div>
-  <div class="rank">${rk.map(([c,v])=>`<div class="rki" data-rk="${esc(c)}">${ci(c)}<div><div style="display:flex;gap:8px"><b>${esc(c)}</b><span class="lbl num">${(v/tot*100).toFixed(1)}%</span><span class="sp"></span><b class="num">${H(n2(v))}</b></div><div class="bar" style="margin-top:5px;height:6px"><b style="width:${v/mx*100}%;background:${col(c)}"></b></div><div class="lbl" style="font-size:11px;margin-top:2px">${cnt[c]} 笔${BUD[c]&&chT==='exp'&&chP==='m'?` · 预算 ${H(n0(BUD[c]))}，${v>BUD[c]?'<span class="loss">超支 '+H(n0(v-BUD[c]))+'</span>':'剩 '+H(n0(BUD[c]-v))}`:''}</div></div></div>`).join('')||'<div class="empty">这段时间没有'+nm+'</div>'}</div>
+  <div class="rank">${rk.map(([c,v])=>`<div class="rki" data-rk="${esc(c)}">${ci(c)}<div><div style="display:flex;gap:8px"><b>${esc(c)}</b><span class="lbl num">${(v/tot*100).toFixed(1)}%</span><span class="sp"></span><b class="num ${chT==='exp'?'loss':'win'}">${H(n2(v))}</b></div><div class="bar" style="margin-top:5px;height:6px"><b style="width:${v/mx*100}%;background:${col(c)}"></b></div><div class="lbl" style="font-size:11px;margin-top:2px">${cnt[c]} 笔${BUD[c]&&chT==='exp'&&chP==='m'?` · 预算 ${H(n0(BUD[c]))}，${v>BUD[c]?'<span class="loss">超支 '+H(n0(v-BUD[c]))+'</span>':'剩 '+H(n0(BUD[c]-v))}`:''}</div></div></div>`).join('')||'<div class="empty">这段时间没有'+nm+'</div>'}</div>
   ${rk.some(([c])=>c==='其他')&&E.some(e=>e.old&&e.cat==='其他')?'<div class="lbl" style="margin-top:10px">旧记录是整月一个数，都归在「其他」；以后一笔一笔记，分类就会分开。</div>':''}</section>
  <section class="card s3"><div class="ch"><h2>${chP==='m'?'每日':'每月'}${nm}</h2><span class="lbl">${pl}</span></div><div class="mbars" id="chB" style="min-height:200px"></div></section></div>`;
  const el=$('chB'),W=el.clientWidth,Hh=el.clientHeight,bm=Math.max(1,...bins.map(b=>b.v)),bw=W/bins.length,c0=chT==='exp'?'var(--loss)':'var(--win)',Y=v=>Hh-22-(v/bm)*(Hh-40);
@@ -1778,8 +1778,8 @@ $('lgC').addEventListener('change',e=>{const t=e.target;if(!t.hasAttribute('data
 // 净值页右上：只显示本月收支 + 去记账
 function fillRecL(){const M=nwSel(),S0=lgSum(M),last=[...S0.E].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,3);
  $('rec').innerHTML=`<div class="ch"><h2>${nwPre()}收支</h2>${M===cm?`<span class="lbl">${mlab(cm)}</span>`:'<button class="lnk" data-nwnow>回到本月</button>'}<div class="sp"></div><button class="btn" data-open>＋ 记一笔</button></div>
- <div class="stats">${[['收入',S0.inc,''],['扑克 + 交易',S0.pk+S0.tr,cls(S0.pk+S0.tr)],['支出',-S0.ex,''],['结余',S0.b,cls(S0.b)]].map(([l,v,c])=>`<div class="st"><div class="lbl">${l}</div><div class="v num ${c}">${H(sg(v,n0))}</div></div>`).join('')}</div>
- <div style="margin-top:12px">${last.map(e=>`<div class="le" style="cursor:default">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${esc(e.cat)}</b></div><div class="lbl one">${+e.date.slice(5,7)}/${+e.date.slice(8)}${e.note?' · '+esc(e.note):''}</div></div><span class="a num ${e.type==='pk'?cls(e.amount):''}">${H(e.type==='exp'?sg(-e.amount,n2):e.type==='xfer'?n2(e.amount):sg(e.amount,n2))}</span></div>`).join('')}</div>
+ <div class="stats">${[['收入',S0.inc,'win'],['扑克 + 交易',S0.pk+S0.tr,cls(S0.pk+S0.tr)],['支出',-S0.ex,'loss'],['结余',S0.b,cls(S0.b)]].map(([l,v,c])=>`<div class="st"><div class="lbl">${l}</div><div class="v num ${c}">${H(sg(v,n0))}</div></div>`).join('')}</div>
+ <div style="margin-top:12px">${last.map(e=>`<div class="le" style="cursor:default">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${esc(e.cat)}</b></div><div class="lbl one">${+e.date.slice(5,7)}/${+e.date.slice(8)}${e.note?' · '+esc(e.note):''}</div></div><span class="a num ${e.type==='exp'?'loss':e.type==='xfer'?'':cls(e.amount)}">${H(e.type==='exp'?sg(-e.amount,n2):e.type==='xfer'?n2(e.amount):sg(e.amount,n2))}</span></div>`).join('')}</div>
  <a class="pill" href="#lg" title="打开「记账」看这个月的全部记录" style="display:block;text-align:center;text-decoration:none;margin-top:12px">${S0.E.length?`展开全部 ${S0.E.length} 笔 ›`:'去记账 ›'}</a>`}
 // ===== 设置（和旧版设置弹窗同样的项目，加上原来「更多」菜单里的颜色 / 界面大小 / 备份）=====
 function fillSet(){const row=(a,d,v)=>`<div class="set"><b>${a}</b><span class="d2">${d}</span><span class="vv">${v}</span></div>`;
@@ -2224,7 +2224,7 @@ html.phTiny .keys button{height:46px}html.phTiny .cg{padding-top:12px;gap:12px 6
 html.phSlim .top h1{font-size:21px}html.phSlim .spill{padding:0 9px}html.phSlim .kpi .v,html.phSlim .lsum b,html.phSlim .kpis.k6 .kpi .v,html.phSlim .pkt .st b{font-size:17px!important}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* ===== 手机版视觉规范（金融产品风格）=====
-   颜色：红绿只表示盈亏，记账页另外用来分收入（绿）和支出（红）；--pri 只给主要按键和选中；--acc 给链接和曲线；--c2 给「支出」
+   颜色：红绿表示盈亏，也用来分收入（绿）和支出（红）；--pri 只给主要按键和选中；--acc 给链接和曲线；--c2 目前没用
    字号：34 主数字 / 26 页名 / 20 次数字 / 17 标题 / 15 正文 / 13 说明 / 11.5 坐标
    字重：只有 400 / 500 / 600　　间距：4 的倍数　　分组：先用留白和细线，不再框里套框 */
 :root{--bg:#0c0d10;--card:#15171c;--card2:#1f2229;--card3:#2a2e37;--ink:#f3f4f6;--ink2:#c3c8d1;--mute:#8b919d;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.2);--pri:#3d6bf0;--c1:#6695f5;--c2:#d08430;--r:16px}
@@ -2270,7 +2270,7 @@ html.phSlim .top h1{font-size:21px}html.phSlim .spill{padding:0 9px}html.phSlim 
  .gx{stroke:rgba(255,255,255,.06)}.g0{stroke:rgba(255,255,255,.24)}.ax{fill:var(--mute);font-size:11.5px}
  .ctip{background:#2a2e37;border:0;border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.ctip b{color:var(--ink);font-weight:600}
  .cvl{background:rgba(255,255,255,.3)}
- .k1,.k2{font-size:10px}.k1{color:var(--c1)}.k2{color:var(--c2)}
+ .k1,.k2{font-size:10px}.k1{color:var(--win)}.k2{color:var(--loss)}
 
  /* 总览：净值直接放在底色上，整个第一屏只有一个主角 */
  .hero{background:none;padding:4px 0 4px}
@@ -2343,9 +2343,9 @@ html.phSlim .top h1{font-size:21px}html.phSlim .spill{padding:0 9px}html.phSlim 
  .seg button,.chip,.sfill,.rref .lnk,.why summary,#bigR button,.rc .pill{position:relative}
  .seg:not(.ptab) button::after,.chip::after,.pm::after,.sfill::after,.rref .lnk::after,.why summary::before{content:"";position:absolute;inset:-5px 0}
  .pill,.btn,.accx,.ntb tr.nr td:nth-child(1) a,.snav .pill,.rdnav .pill,#ct{min-height:44px}.kopt label{min-height:44px}.kr1 input,.chipsel,#bigDays,#cuDays{min-height:44px}.costTg,.ntb tr.nr .lnk{display:inline-flex;align-items:center;min-height:44px}.why summary{min-height:44px}.chart.noD{display:none}.dayx{padding:10px 0;margin:0;background:none;border-radius:0}.dayx>b{flex:none}.dayx>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dayx+.dayx{border-top:1px solid var(--line)}#cuChart:has(>.lbl:only-child){min-height:60px!important}.ni{content-visibility:auto;contain-intrinsic-size:auto 92px}.trow{content-visibility:auto;contain-intrinsic-size:auto 70px}
- /* 记账页：收入绿、支出红 */
+ /* 收入绿、支出红：总览和记账一样 */
  .dgh .num b{font-size:inherit;font-weight:500}.dgh .num b.win{color:var(--win)}.dgh .num b.loss{color:var(--loss)}
- #lgTbl td:nth-child(2),#lgTbl td:nth-child(5) span.win,#lgTbl tr:is(.sum,.avg) td.win:nth-child(5){color:var(--win)!important}#lgTbl td:nth-child(5) span.loss,#lgTbl tr:is(.sum,.avg) td.loss:nth-child(5),#lgTbl td:nth-child(6){color:var(--loss)!important}
+ :is(#nwTbl,#lgTbl) td:nth-child(2),:is(#nwTbl,#lgTbl) td:nth-child(5) span.win,:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.win:nth-child(5){color:var(--win)!important}:is(#nwTbl,#lgTbl) td:nth-child(5) span.loss,:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.loss:nth-child(5),:is(#nwTbl,#lgTbl) td:nth-child(6){color:var(--loss)!important}
  .bnav a{font-size:11px}.ni .nil{opacity:1;color:var(--mute)}.mp-m.sel small,.mp-m.sel small.win,.mp-m.sel small.loss,#lgPick .mp-m.sel small{color:#fff!important}
 }
 </style>
