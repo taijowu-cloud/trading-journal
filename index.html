@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="交易日志"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no">
-<meta name="tj-ver" content="2026122902">
+<meta name="tj-ver" content="2026122903">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>交易日志</title>
@@ -523,19 +523,35 @@ body:not(#_) #nwK.open .kpi{display:flex;justify-content:space-between;align-ite
 body:not(#_) #nwK .kpi .lbl{font-size:17px;color:var(--ink2)}
 body:not(#_) #nwK .kpi .v{font-size:17px;font-weight:500;margin:0;letter-spacing:0}
 body:not(#_) .lchart{height:220px}
-body:not(#_) :is(#nwTbl,#lgTbl) thead{display:none}
-body:not(#_) :is(#nwTbl,#lgTbl) tr{border-color:var(--sep)}
-body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(1){flex:1 0 58%;font-size:17px;font-weight:400;line-height:54px}
-body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7){flex:0 0 auto;line-height:54px}
-body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7),body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7) b{font-size:17px;font-weight:500}
-body:not(#_) :is(#nwTbl,#lgTbl) tr[data-m]::after{margin-left:14px}
-body:not(#_) :is(#nwTbl,#lgTbl) tr td:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(8)){display:none;order:9;flex:0 0 33.33%;text-align:left;font-size:16px;font-weight:500;line-height:1.35;padding:6px 0 12px;margin:0;border-radius:0;background:none!important}
-body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(5)::before,body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(6)::before{content:"总收入";display:block;color:var(--mute);font-size:13px;font-weight:400;margin-bottom:2px}
-body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(6)::before{content:"支出"}
-body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(n)::before{font-size:13px!important;font-weight:400!important}
-body:not(#_).phMon :is(#nwTbl,#lgTbl) tr td:not(.go):nth-child(n),body:not(#_) :is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td:nth-child(n),body:not(#_) :is(#nwTbl,#lgTbl):not(.shut) tr.cur td:nth-child(n){display:block}
-body:not(#_) :is(#nwTbl,#lgTbl) td.go{text-align:left;margin:0}
-body:not(#_) :is(#nwTbl,#lgTbl) td.go button{text-align:left;padding:0;font-size:16px;margin-bottom:6px}
+body:not(#_) .tscroll:has(#nwTbl,#lgTbl){background:none;padding:0;border-radius:0;margin:0 -2px}
+body:not(#_) :is(#nwTbl,#lgTbl){display:table;width:100%;table-layout:auto;border-collapse:separate;border-spacing:0;font-size:13px}
+body:not(#_) :is(#nwTbl,#lgTbl) thead{display:table-header-group}
+body:not(#_) :is(#nwTbl,#lgTbl) tbody{display:table-row-group}
+body:not(#_) :is(#nwTbl,#lgTbl) tr:not(.fut){display:table-row;height:auto}
+body:not(#_) :is(#nwTbl,#lgTbl) tr::after{content:none!important}
+body:not(#_) :is(#nwTbl,#lgTbl) :is(th,td):nth-child(n){display:table-cell;width:auto;padding:0 0 0 5px;margin:0;height:41px;vertical-align:middle;text-align:right;font-size:inherit;font-weight:400;line-height:1.2;border:0;border-top:1px solid var(--sep);border-radius:0;white-space:nowrap;background:none!important}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(n)::before{content:none}
+body:not(#_) :is(#nwTbl,#lgTbl) :is(th,td):nth-child(1){text-align:left;padding-left:6px;color:var(--ink)}
+body:not(#_) :is(#nwTbl,#lgTbl) :is(th,td):nth-child(8){padding-right:6px;color:var(--mute)}
+body:not(#_) :is(#nwTbl,#lgTbl) thead tr{height:auto}
+body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(n){height:36px;border-top:0;font-size:11px;font-weight:400;color:var(--mute);vertical-align:bottom;padding-bottom:8px}
+body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(1){width:11%}
+body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(2){width:13%}
+body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(3),body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(4){width:12.5%}
+body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(5),body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(6){width:13%}
+body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(7){width:13.5%}
+body:not(#_) :is(#nwTbl,#lgTbl) th:nth-child(8){width:13%}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7),body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7) b{font-size:inherit;font-weight:600}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.cur td:nth-child(n){background:rgba(120,120,128,.28)!important;border-top-color:transparent}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.cur td:nth-child(1){border-radius:12px 0 0 12px}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.cur td:nth-child(8){border-radius:0 12px 12px 0}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.cur+tr td:nth-child(n){border-top-color:transparent}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.sum{border:0}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.sum td:nth-child(n){font-weight:600;border-top-color:#636366}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.avg td:nth-child(1){line-height:1.2;color:var(--ink)}
+body:not(#_) :is(#nwTbl,#lgTbl) tr.avg small{display:none!important}
+body:not(#_) .monGo{display:block;width:100%;text-align:left;min-height:44px;padding:0 8px;font-size:17px;color:var(--acc);margin-top:4px}
+body:not(#_) .monGo[hidden]{display:none}
 body:not(#_) .ptab{margin:4px 0 24px;border-radius:99px;padding:3px;background:#1c1c1e;--th:#48484a}
 body:not(#_) .ptab button{border-radius:99px;min-height:40px;color:var(--mute)}
 body:not(#_) .ptab button.on{color:var(--ink)}
@@ -804,8 +820,8 @@ window.phDraft={d:{},get:function(){return this.d},set:function(a){this.d=a;if(w
     <div class="lchart" id="ieChart"></div>
    </section>
    <section class="card s3">
-    <div class="ch"><h2>每月收支</h2><button class="lnk monAll" type="button">全部展开</button><div class="sp"></div><div class="seg" id="yrSel"><button data-d="-1">‹</button><button class="on" id="yrLbl"></button><button data-d="1">›</button></div></div>
-    <div class="tscroll"><table class="tbl" id="nwTbl"></table></div>
+    <div class="ch"><h2>每月收支</h2><div class="sp"></div><div class="seg" id="yrSel"><button data-d="-1">‹</button><button class="on" id="yrLbl"></button><button data-d="1">›</button></div></div>
+    <div class="tscroll"><table class="tbl" id="nwTbl"></table></div><button class="lnk monGo" type="button" data-t="nwTbl" hidden></button>
     <details class="why"><summary>说明</summary>总收入 = 主动收入 + 交易 + 扑克；结余 = 总收入 − 支出；储蓄率 = 结余 ÷ 总收入。月平均 = 每一列合计 ÷ 已过完、有记录的月份数（本月不算）。点月份展开细项，上面的数字也会换成那个月。</details>
    </section>
   </div>
@@ -1682,17 +1698,17 @@ function yrRows(){const rows=[];for(let m=1;m<=12;m++){const k=`${yr}-${pad(m)}`
   rows.push({k,inc,tr,pk,tot,ex,b,rate:ex&&tot>0?b/tot:null,has:!!r})}return rows}
 // 每月收支（和旧版一样：全年 1–12 月由上往下，最后是「全年」和「月平均」）+ 收入与支出折线
 function monTbl(yr,hl){const labels=[],iv=[],ev=[],avm=[];let ti=0,te=0,tt=0,tp=0,rows='';
- const sg0=v=>H(sg(v,n0)),rt=(b,t)=>t>0?(b/t*100).toFixed(0)+'%':'–',nz=v=>v!=null&&+v!==0?+v:null;
+ const sg0=v=>H(sg(v,n0).replace('+','')),rt=(b,t)=>t>0?(b/t*100).toFixed(0)+'%':'–',nz=v=>v!=null&&+v!==0?+v:null;
  for(let m=0;m<12;m++){const mk=`${yr}-${pad(m+1)}`,r=N.months[mk]||{},t=mTradeD(mk),inc=nz(r.income),ex=nz(r.expense),pk=nz(r.poker);
   labels.push(`${m+1}月`);ev.push(ex);
   const hasIn=inc!=null||t.has||pk!=null,has=hasIn||ex!=null,tot=(inc||0)+t.net+(pk||0),b=tot-(ex||0);iv.push(hasIn?tot:null);
   if(inc!=null)ti+=inc;if(ex!=null)te+=ex;tt+=t.net;tp+=pk||0;if(has&&mk<cm)avm.push({i:inc||0,t:t.net,p:pk||0,e:ex||0});
-  rows+=`<tr data-m="${mk}" style="cursor:pointer" class="${mk===hl?'cur':''}${mk>cm?' fut':''}"><td>${m+1} 月</td><td class="num win">${inc!=null?H(n0(inc)):'–'}</td><td class="num ${t.has?cls(t.net):'mute'}">${t.has?sg0(Math.trunc(t.net)):'–'}</td><td class="num ${pk!=null?cls(pk):'mute'}">${pk!=null?sg0(pk):'–'}</td><td class="num">${hasIn?`<span class="${cls(tot)}">${H(n0(tot))}</span>`:'–'}</td><td class="num loss">${ex!=null?H(n0(ex)):'–'}</td><td class="num">${has?`<b class="${cls(b)}">${sg0(b)}</b>`:'–'}</td><td class="num mute">${ex!=null&&hasIn?rt(b,tot):'–'}</td><td class="go"><button type="button">看 ${m+1} 月明细 ›</button></td></tr>`}
+  rows+=`<tr data-m="${mk}" style="cursor:pointer" class="${mk===hl?'cur':''}${mk>cm?' fut':''}"><td>${m+1} 月</td><td class="num win">${inc!=null?H(n0(inc)):'–'}</td><td class="num ${t.has?cls(t.net):'mute'}">${t.has?sg0(Math.trunc(t.net)):'–'}</td><td class="num ${pk!=null?cls(pk):'mute'}">${pk!=null?sg0(pk):'–'}</td><td class="num">${hasIn?`<span class="${cls(tot)}">${H(n0(tot))}</span>`:'–'}</td><td class="num loss">${ex!=null?H(n0(ex)):'–'}</td><td class="num">${has?`<b class="${cls(b)}">${sg0(b)}</b>`:'–'}</td><td class="num mute">${ex!=null&&hasIn?rt(b,tot):'–'}</td></tr>`}
  const tti=ti+tt+tp,tb=tti-te;
  rows+=`<tr class="sum"><td>全年</td><td class="num win">${H(n0(ti))}</td><td class="num ${cls(tt)}">${tt?sg0(tt):'–'}</td><td class="num ${cls(tp)}">${tp?sg0(tp):'–'}</td><td class="num ${cls(tti)}">${H(n0(tti))}</td><td class="num loss">${H(n0(te))}</td><td class="num ${cls(tb)}">${sg0(tb)}</td><td class="num mute">${rt(tb,tti)}</td></tr>`;
  if(avm.length){const n=avm.length,Av=k=>avm.reduce((s,x)=>s+x[k],0)/n,ai=Av('i'),at=Av('t'),ap=Av('p'),ae=Av('e'),aT=ai+at+ap,aB=aT-ae;
   rows+=`<tr class="avg" title="已过完、有记录的月份共 ${n} 个月（本月还没过完不算）；每一列的合计 ÷ ${n}，没记的格子当 0"><td>月平均<small style="display:block;font-weight:400">÷ ${n} 个月</small></td><td class="num win">${H(n0(ai))}</td><td class="num ${cls(at)}">${sg0(at)}</td><td class="num ${cls(ap)}">${sg0(ap)}</td><td class="num ${cls(aT)}">${H(n0(aT))}</td><td class="num loss">${H(n0(ae))}</td><td class="num ${cls(aB)}">${sg0(aB)}</td><td class="num mute">${rt(aB,aT)}</td></tr>`}
- return {h:'<thead><tr><th>月份</th><th>主动收入</th><th>交易</th><th>扑克</th><th>总收入</th><th>支出</th><th>结余</th><th>储蓄率</th></tr></thead><tbody>'+rows+'</tbody>',labels,iv,ev}}
+ return {h:'<thead><tr><th>月份</th><th>主动<br>收入</th><th>交易</th><th>扑克</th><th>总收入</th><th>支出</th><th>结余</th><th>储蓄率</th></tr></thead><tbody>'+rows+'</tbody>',labels,iv,ev}}
 function fillNwT(){$('yrLbl').textContent=yr;const {h,labels,iv,ev}=monTbl(yr,nwSel());$('nwTbl').innerHTML=h;
  lineChart($('ieChart'),labels,[{color:WIN,vals:iv},{color:LOSS,vals:ev}],i=>{const a=iv[i],b=ev[i];return `<b>${yr} 年 ${i+1} 月</b>总收入 <span class="${a!=null?cls(a):''}">${a!=null?H(n0(a)):'–'}</span><br>支出 <span class="loss">${b!=null?H(n0(b)):'–'}</span>`+(a!=null&&b!=null?`<br>结余 <span class="${cls(a-b)}">${H(sg(a-b,n0))}</span>`:'')})}
 // 六张卡片：主动收入 / 交易 / 扑克 / 总收入 / 支出 / 结余（和记账页表头同名、同顺序）
@@ -1713,7 +1729,7 @@ function fillNw(){const tt=total();$('nw2Usd').innerHTML=`${H(n0(tt))} <small st
  area($('nwChart2'),sv,'#30d158',undefined,p=>`<b>${p.k}</b>总净值 ${H(n0(p.v))} MYR${p.k!==first?`<br>当月结余 <span class="${cls(bal(p.k))}">${H(sg(bal(p.k),n0))}</span>`:''}<br><span class="mute">${p.k===last?'现在的实际总净值':'按本月倒推'}</span>`);
  fillRecL();fillAcc();fillNwK();fillNwT()}
 function setNwM(m){nwM=m===cm?'':m;fillRecL();fillNwK();fillNwT()}
-$('nwTbl').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr||tr.dataset.m>cm)return;if(e.target.closest('.go')){lgM=tr.dataset.m;lgTab='list';lgT='';lgQ='';phUI.nav('lg');return}phUI.mon(tr,()=>setNwM(tr.dataset.m))};
+$('nwTbl').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr||tr.dataset.m>cm)return;phUI.mon(tr,()=>setNwM(tr.dataset.m))};document.addEventListener('click',e=>{const g=e.target.closest('.monGo');if(!g)return;const t=$(g.dataset.t).querySelector('tr.cur');if(!t)return;lgM=t.dataset.m;lgTab='list';lgT='';lgQ='';if(page==='lg'){fillLg();scrollTo(0,0)}else phUI.nav('lg')});
 $('rec').addEventListener('click',e=>{if(e.target.closest('[data-nwnow]')){yr=+cm.slice(0,4);setNwM(cm)}else if(e.target.closest('a[href="#lg"]')){lgM=nwSel();lgTab='list';lgT='';lgQ=''}});
 $('yrSel').onclick=e=>{const b=e.target.closest('button');if(!b||!+b.dataset.d)return;yr+=+b.dataset.d;fillNwT()};
 $('accAdd').onclick=()=>accForm(null);
@@ -1843,11 +1859,11 @@ function fillLg(){const S0=lgSum(lgM),left=BUDT-S0.ex;
  ({list:fillList,chart:fillChart,mon:fillLgMon,acc:fillAssets})[lgTab]()}
 let lgYr=0;
 function fillLgMon(){if(!lgYr)lgYr=+lgM.slice(0,4);const cy0=+cm.slice(0,4);
- $('lgC').innerHTML=`<section class="card"><div class="ch"><h2>每月收支</h2><button class="lnk monAll" type="button">全部展开</button><div class="sp"></div><div class="seg"><button data-yd="-1">‹</button><button class="on">${lgYr}</button><button data-yd="1" ${lgYr>=cy0?'disabled':''}>›</button></div></div>
- <div class="tscroll"><table class="tbl" id="lgTbl">${monTbl(lgYr,lgM).h}</table></div>
+ $('lgC').innerHTML=`<section class="card"><div class="ch"><h2>每月收支</h2><div class="sp"></div><div class="seg"><button data-yd="-1">‹</button><button class="on">${lgYr}</button><button data-yd="1" ${lgYr>=cy0?'disabled':''}>›</button></div></div>
+ <div class="tscroll"><table class="tbl" id="lgTbl">${monTbl(lgYr,lgM).h}</table></div><button class="lnk monGo" type="button" data-t="lgTbl" hidden></button>
  <details class="why"><summary>说明</summary>总收入 = 主动收入 + 交易 + 扑克；结余 = 总收入 − 支出；储蓄率 = 结余 ÷ 总收入。月平均 = 每一列合计 ÷ 已过完、有记录的月份数（本月不算）。点月份展开细项。</details></section>`}
 $('lgC').addEventListener('click',e=>{const y=e.target.closest('[data-yd]');if(y){const n=lgYr+(+y.dataset.yd);if(n<=+cm.slice(0,4)){lgYr=n;fillLgMon()}return}
- const tr=e.target.closest('#lgTbl tr[data-m]');if(tr&&tr.dataset.m<=cm){if(e.target.closest('.go')){lgM=tr.dataset.m;lgTab='list';fillLg();scrollTo(0,0)}else phUI.mon(tr,()=>{lgM=tr.dataset.m;fillLg()})}});
+ const tr=e.target.closest('#lgTbl tr[data-m]');if(tr&&tr.dataset.m<=cm){phUI.mon(tr,()=>{lgM=tr.dataset.m;fillLg()})}});
 let lgPY=0;
 function renderLgP(){const y=lgPY;let h=`<div class="mp-head"><button class="pill" data-a="lpy">‹</button><span>${y} 年</span><button class="pill" data-a="lny" ${y>=+cm.slice(0,4)?'disabled':''}>›</button></div><div class="mp-grid">`,te=0,tb=0,any=false;
  for(let m=1;m<=12;m++){const k=`${y}-${pad(m)}`,fut=k>cm,s=fut?null:lgSum(k),has=!!s&&(s.E.length>0||s.tr!==0);if(has){te+=s.ex;tb+=s.b;any=true}
@@ -2758,13 +2774,15 @@ window.phUI=(function(){
   // ---- 分页（交易：概况 / 分析 / 每笔；扑克：统计 / 每一场）、每月收支展开、月度汇总只先看最近 6 个月
   const setTab=(pg,sg,v)=>{$(pg).dataset.v=v;$(sg).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))},trTab=v=>setTab('p-tr','trTab',v);
   [['p-tr','trTab'],['p-pk','pkTab']].forEach(([p,g])=>$(g).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!==$(p).dataset.v){setTab(p,g,b.dataset.v);A().fill()}scrollTo(0,0)});
-  function mon(tr,set){const T=tr.closest('table'),id=T.id,m=tr.dataset.m,y=tr.getBoundingClientRect().top;if(tr.classList.contains('cur')){T.classList.toggle('shut');return}
-    T.classList.remove('shut');set();const n=D.querySelector(`#${id} tr[data-m="${m}"]`);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}
-  D.addEventListener('click',e=>{if(e.target.closest('.monAll')){D.body.classList.toggle('phMon');['nwTbl','lgTbl'].forEach(i=>$(i)&&$(i).classList.remove('shut'))}});
+  function mon(tr,set){const T=tr.closest('table'),id=T.id,m=tr.dataset.m,y=tr.getBoundingClientRect().top;if(tr.classList.contains('cur'))return;
+    set();const n=D.querySelector(`#${id} tr[data-m="${m}"]`);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}
+  // 每月收支：整张表放得进画面，放不下就把字缩小一点；下面的「看 N 月明细」跟着选中的月份
+  function monFit(){['nwTbl','lgTbl'].forEach(i=>{const T=$(i);if(!T||!T.offsetParent)return;const w=T.parentElement.clientWidth;let f=13;do T.style.fontSize=f+'px';while(T.offsetWidth>w&&(f-=.5)>=9);
+    const g=D.querySelector(`.monGo[data-t=${i}]`),c=T.querySelector('tr.cur');if(g){g.hidden=!c;if(c)put(g,`看 ${+c.dataset.m.slice(5)} 月明细 ›`)}})}
   $('monMore').onclick=()=>{$('trMon').classList.toggle('all');dress()};
   const put=(e,v)=>{if(e.textContent!==v)e.textContent=v};
   function dress(){
-    D.querySelectorAll('.monAll').forEach(b=>put(b,D.body.classList.contains('phMon')?'全部收起':'全部展开'));
+    monFit();
     const mn=D.querySelectorAll('#trMon tbody tr[class]').length;$('monMore').hidden=mn<=6;put($('monMore'),$('trMon').classList.contains('all')?'只看最近 6 个月':`显示全部 ${mn} 个月`);
     key($('t_pnl'),'±','切换盈利 / 亏损',flip);key($('dPnl'),'±','切换盈利 / 亏损',flip);const N=$('pkN');if(N){N.inputMode='decimal';key(N,'±','切换赢 / 输',flip);N.nextSibling.hidden=N.readOnly}
     key(D.querySelector('[data-pk=buy]'),'＋','加一次补码',i=>{if(i.value&&!/\+$/.test(i.value))i.value+='+'});
@@ -2828,7 +2846,7 @@ window.phUI=(function(){
   if(navigator.serviceWorker&&(location.protocol==='https:'||/[?&]sw=1/.test(location.search))){navigator.serviceWorker.register('sw.js').catch(()=>{});
     navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.nv>VER){nv=e.data.nv;fresh()}});navigator.serviceWorker.addEventListener('controllerchange',look);
     addEventListener('pageshow',look);D.addEventListener('visibilitychange',()=>{if(!D.hidden)look()});setInterval(()=>{if(!D.hidden)look()},900000);look()}
-  return {ask,tell,mon,trTab,menu,go,nav,after,keep,shown,closeAll,pill,stay,live,busy:()=>{const t=top();return !!t&&['ask','menu','pick','big'].includes(t.k)},installed:()=>!!navigator.standalone||matchMedia('(display-mode:standalone)').matches};
+  return {monFit,ask,tell,mon,trTab,menu,go,nav,after,keep,shown,closeAll,pill,stay,live,busy:()=>{const t=top();return !!t&&['ask','menu','pick','big'].includes(t.k)},installed:()=>!!navigator.standalone||matchMedia('(display-mode:standalone)').matches};
 })();
 </script>
 <script>
