@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="交易日志"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no">
-<meta name="tj-ver" content="2026122901">
+<meta name="tj-ver" content="2026122902">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>交易日志</title>
@@ -461,6 +461,201 @@ a.pill{color:var(--ink);text-decoration:none}
  .bnav a{color:var(--mute);text-decoration:none;text-align:center;font-size:12px;font-weight:600;padding:6px}
  .bnav a.on{color:var(--ink)}
 }
+
+/* ===== Apple App 简约排版：共用 =====
+   一屏一个主角；其余是「左边名称、右边数字」的清单；卡片里不再放格子 */
+:root{--sep:rgba(84,84,88,.5);--grp:#1c1c1e;--rg:26px}
+/* 日历：只有数字，今天是蓝色圆点，有交易的日子一层很淡的底色 */
+.d:not(#_){background:none;box-shadow:none}.d.dgn:not(#_){background:color-mix(in srgb,var(--win) 15%,transparent)!important}.d.dls:not(#_){background:color-mix(in srgb,var(--loss) 15%,transparent)!important}
+.d.dgn .p{color:var(--win)}.d.dls .p{color:var(--loss)}.d[style*="--warn"]:not(#_){box-shadow:inset 0 0 0 1px var(--warn)!important}
+.d.today:not(#_){outline:none}.d.today .n:first-child{background:var(--pri);color:#fff}
+.tag.dirl,.tag.dirs{background:none!important;color:var(--mute);padding:0;font-weight:500}
+.why summary{cursor:pointer;color:var(--mute);font-size:13px;list-style:none;display:inline-flex;align-items:center}.why summary::-webkit-details-marker{display:none}
+.why{color:var(--mute);line-height:1.6}
+
+
+@media(max-width:900px){
+body:not(#_) .top h1{font-weight:700}
+body:not(#_) .card{background:none;padding:0;border-radius:0;corner-shape:initial}
+body:not(#_) .grid,body:not(#_) .g2,body:not(#_) .pkg{gap:36px!important}
+body:not(#_) .grid[style],body:not(#_) .kpis[style],body:not(#_) #lgC,body:not(#_) .pkg{margin-top:36px!important}
+body:not(#_) .ch{padding:0 4px;margin-bottom:12px}
+body:not(#_) .ch h2{font-size:22px;font-weight:700;letter-spacing:-.3px}
+body:not(#_) .ch h2+.lbl{font-size:15px;font-weight:400;letter-spacing:0;color:var(--mute)}
+body:not(#_) .why{padding:0 4px;margin-top:4px}
+body:not(#_) #accs,body:not(#_) #rec .stats,body:not(#_) #rec .stats+div,body:not(#_) .tscroll:has(#nwTbl,#lgTbl),body:not(#_) #stats,body:not(#_) .mtw,body:not(#_) .hbars,body:not(#_) #byDir,body:not(#_) .setl,body:not(#_) .rank{background:var(--grp);border-radius:var(--rg);padding:2px 18px;margin:0}
+body:not(#_) #accs .acc,body:not(#_) .setl .set{border-color:var(--sep)}
+body:not(#_) .acc{min-height:54px;padding:0}
+body:not(#_) .acc b,body:not(#_) .acc .v{font-size:17px;font-weight:400!important}
+body:not(#_) .acc .v{color:var(--ink2)}
+body:not(#_) #accs .acc:last-child b,body:not(#_) #accs .acc:last-child .v{font-weight:600!important;color:var(--ink)}
+body:not(#_) #accs .acc{align-content:center;align-items:center;margin:0!important;padding:0!important}
+body:not(#_) .tag.a{background:none;color:var(--mute);padding:0;font-size:13px;margin-left:4px}
+body:not(#_) .hero.card{padding:0 4px}
+body:not(#_) .hero h2{font-size:17px;font-weight:500;color:var(--mute)}
+body:not(#_) .big{font-size:56px;font-weight:700;letter-spacing:-2.2px}
+body:not(#_) .big small{font-size:17px!important;font-weight:500!important}
+body:not(#_) #nw2Myr{display:none}
+body:not(#_) .hero .row{margin:0 0 4px}
+body:not(#_) .hero .chart{margin:0 -20px;min-height:216px}
+body:not(#_) .hero .seg{margin-top:4px;gap:0;--th:#2c2c2e}
+body:not(#_) .hero .seg button{color:var(--mute);font-weight:500;border-radius:99px;min-height:34px}
+body:not(#_) .hero .seg button.on{color:var(--ink);font-weight:600}
+body:not(#_) .hero .goal{margin:20px -4px 0;padding:16px 18px;border:0;background:var(--grp);border-radius:var(--rg);gap:10px}
+body:not(#_) .goal>span:first-child{color:var(--ink);font-size:17px}
+body:not(#_) .goal #gTxt2{order:3;font-size:13px}
+body:not(#_) #rec .stats{display:block}
+body:not(#_) #rec .st{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0;margin:0;border:0}
+body:not(#_) #rec .st+.st{border-top:1px solid var(--sep)}
+body:not(#_) #rec .st .lbl{font-size:17px;color:var(--ink)}
+body:not(#_) #rec .st .v{font-size:17px;font-weight:500;margin:0;letter-spacing:0}
+body:not(#_) #rec .stats+div{margin-top:12px!important;border:0}
+body:not(#_) #rec .le{padding:13px 0}
+body:not(#_) #rec .le b{font-weight:500}
+body:not(#_) .le .a{font-weight:500!important;font-size:17px}
+body:not(#_) #rec>a.pill{background:none;color:var(--acc);font-size:17px;font-weight:400;justify-content:flex-start;padding:0 4px;margin:2px 0 0!important}
+body:not(#_) #nwK{display:block;background:var(--grp);border-radius:var(--rg);padding:0 18px;margin-top:16px!important;position:relative}
+body:not(#_) #nwK::before{display:flex;align-items:center;min-height:54px;font-size:17px;font-weight:400;margin:0;letter-spacing:0}
+body:not(#_) #nwK::after{content:"";position:absolute;right:21px;top:22px;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s}
+body:not(#_) #nwK.open::after{transform:translateY(3px) rotate(225deg)}
+body:not(#_) #nwK .kpi{display:none;border:0;border-top:1px solid var(--sep)!important;padding:0;min-height:52px}
+body:not(#_) #nwK.open .kpi{display:flex;justify-content:space-between;align-items:center}
+body:not(#_) #nwK .kpi .lbl{font-size:17px;color:var(--ink2)}
+body:not(#_) #nwK .kpi .v{font-size:17px;font-weight:500;margin:0;letter-spacing:0}
+body:not(#_) .lchart{height:220px}
+body:not(#_) :is(#nwTbl,#lgTbl) thead{display:none}
+body:not(#_) :is(#nwTbl,#lgTbl) tr{border-color:var(--sep)}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(1){flex:1 0 58%;font-size:17px;font-weight:400;line-height:54px}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7){flex:0 0 auto;line-height:54px}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7),body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(7) b{font-size:17px;font-weight:500}
+body:not(#_) :is(#nwTbl,#lgTbl) tr[data-m]::after{margin-left:14px}
+body:not(#_) :is(#nwTbl,#lgTbl) tr td:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(8)){display:none;order:9;flex:0 0 33.33%;text-align:left;font-size:16px;font-weight:500;line-height:1.35;padding:6px 0 12px;margin:0;border-radius:0;background:none!important}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(5)::before,body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(6)::before{content:"总收入";display:block;color:var(--mute);font-size:13px;font-weight:400;margin-bottom:2px}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(6)::before{content:"支出"}
+body:not(#_) :is(#nwTbl,#lgTbl) td:nth-child(n)::before{font-size:13px!important;font-weight:400!important}
+body:not(#_).phMon :is(#nwTbl,#lgTbl) tr td:not(.go):nth-child(n),body:not(#_) :is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td:nth-child(n),body:not(#_) :is(#nwTbl,#lgTbl):not(.shut) tr.cur td:nth-child(n){display:block}
+body:not(#_) :is(#nwTbl,#lgTbl) td.go{text-align:left;margin:0}
+body:not(#_) :is(#nwTbl,#lgTbl) td.go button{text-align:left;padding:0;font-size:16px;margin-bottom:6px}
+body:not(#_) .ptab{margin:4px 0 24px;border-radius:99px;padding:3px;background:#1c1c1e;--th:#48484a}
+body:not(#_) .ptab button{border-radius:99px;min-height:40px;color:var(--mute)}
+body:not(#_) .ptab button.on{color:var(--ink)}
+body:not(#_) .seg{border-radius:99px;background:#1c1c1e;--th:#48484a}
+body:not(#_) .seg button{border-radius:99px;color:var(--mute)}
+body:not(#_) .seg button.on{color:var(--ink)}
+body:not(#_) #trK{display:block;background:none;padding:0}
+body:not(#_) #trK .kpi,body:not(#_) .pkt .st{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:0 14px;background:var(--grp);padding:9px 18px!important;min-height:60px;border:0!important;position:relative;margin:0}
+body:not(#_) #trK .kpi:nth-child(3){position:static}
+body:not(#_) #trK{display:flex;flex-direction:column}
+body:not(#_) #trK .kpi:nth-child(n) .lbl,body:not(#_) .pkt .st .lbl:first-child{grid-column:1;font-size:17px;color:var(--ink)}
+body:not(#_) #trK .kpi .sub,body:not(#_) .pkt .st .lbl:last-child{grid-column:1;font-size:13px;color:var(--mute);line-height:1.4}
+body:not(#_) #trK .kpi .v,body:not(#_) .pkt .st .v{grid-column:2;grid-row:1/span 2;font-size:17px!important;font-weight:500;margin:0;letter-spacing:0;color:var(--ink2)}
+body:not(#_) #trK .kpi .v.win,body:not(#_) .pkt .st .v.win{color:var(--win)}
+body:not(#_) #trK .kpi .v.loss,body:not(#_) .pkt .st .v.loss{color:var(--loss)}
+body:not(#_) #trK .kpi:nth-child(1),body:not(#_) .pkt .st:nth-child(2){border-radius:var(--rg) var(--rg) 0 0}
+body:not(#_) #trK .kpi:nth-child(7),body:not(#_) .pkt .st:last-child{border-radius:0 0 var(--rg) var(--rg)}
+body:not(#_) #trK .kpi:nth-child(n+2):not(:nth-child(3))::before,body:not(#_) .pkt .st:nth-child(n+3)::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--sep)}
+body:not(#_) #trK .kpi:nth-child(3),body:not(#_) .pkt .st:first-child{display:block;background:none;padding:0 4px 24px!important}
+body:not(#_) #trK .kpi:nth-child(3) .lbl,body:not(#_) .pkt .st:first-child .lbl:first-child{color:var(--mute)}
+body:not(#_) #trK .kpi:nth-child(3) .v,body:not(#_) .pkt .st:first-child .v{font-size:56px!important;font-weight:700;letter-spacing:-2.2px;line-height:1.1}
+body:not(#_) #trK .kpi:nth-child(3) .sub{font-size:15px}
+body:not(#_) .pkt{display:block}
+body:not(#_) section.card:has(>.pkt){padding:0}
+body:not(#_) .wl{height:5px}
+body:not(#_) .calhd{grid-template-columns:1fr 44px 44px;gap:0;padding:0 0 0 4px;margin-bottom:10px}
+body:not(#_) .calhd .mwrap{grid-area:1/1;text-align:left}
+body:not(#_) .calhd .mbtn{font-size:22px;font-weight:700;padding:0;letter-spacing:-.3px}
+body:not(#_) #cp{grid-area:1/2}
+body:not(#_) #cn{grid-area:1/3}
+body:not(#_) #cp:not(#_),body:not(#_) #cn:not(#_){background:none!important}
+body:not(#_) #cp::before,body:not(#_) #cn::before{border-color:var(--acc)}
+body:not(#_) .calhd #calW{grid-area:2/1/3/2}
+body:not(#_) #calL{font-size:15px}
+body:not(#_) #calS{font-size:17px;font-weight:600;letter-spacing:0}
+body:not(#_) #ct:not(#_){grid-area:2/2/3/4;background:none!important;color:var(--acc);font-size:17px;font-weight:400;padding:0 14px 0 0}
+body:not(#_) #cp:not(#_),body:not(#_) #cn:not(#_),body:not(#_) #ct:not(#_){min-height:44px}
+body:not(#_) .cal{gap:2px}
+body:not(#_) .cal .h{color:var(--mute);font-size:13px;padding-bottom:6px}
+body:not(#_) .d{min-height:58px;padding:5px 0;align-items:center;justify-content:flex-start;gap:2px;border-radius:14px}
+body:not(#_) .d .n:first-child,body:not(#_) .d:has(.p) .n:first-child{font-size:18px;color:var(--ink);padding:0;width:32px;height:32px;line-height:32px;border-radius:50%;text-align:center}
+body:not(#_) .d .n+.p{font-size:11px;font-weight:600}
+body:not(#_) .d .p+.n{display:none}
+body:not(#_) #stats{gap:0 26px;padding:8px 18px}
+body:not(#_) #stats .st{border:0;padding:9px 0}
+body:not(#_) #stats .st .lbl{font-size:15px}
+body:not(#_) #stats .st .v{font-weight:500}
+body:not(#_) .ring{padding:0 4px}
+body:not(#_) #wr,body:not(#_) #wrs{font-weight:600!important}
+body:not(#_) #cuChg{padding:0 4px}
+body:not(#_) #cuChg b{font-size:34px;font-weight:700}
+body:not(#_) .ch .pill,body:not(#_) #cuBtn,body:not(#_) #cuBig{background:#1c1c1e!important;font-weight:400;min-height:44px}
+body:not(#_) #trMon th,body:not(#_) #trMon td{border-color:var(--sep)}
+body:not(#_) #trMon tr.cur td{background:none}
+body:not(#_) #monMore{background:none!important;color:var(--acc);font-size:17px;font-weight:400}
+body:not(#_) .hb,body:not(#_) .pkr{border-color:var(--sep)!important}
+body:not(#_) .hbars .hb:first-child{padding-top:14px}
+body:not(#_) #byDir{padding:14px 18px}
+body:not(#_) .hbars>.lbl,body:not(#_) .hbars>.why{padding-bottom:6px}
+body:not(#_) .hbars>.why{border-top:1px solid var(--sep)}
+body:not(#_) .pkr{background:var(--grp);padding:14px 18px}
+body:not(#_) .ch+.pkr{border-radius:var(--rg) var(--rg) 0 0;padding-top:16px}
+body:not(#_) .pkr:last-child{border-radius:0 0 var(--rg) var(--rg);padding-bottom:16px}
+body:not(#_) .ch+.pkr:last-child{border-radius:var(--rg)}
+body:not(#_) .pkr b{font-weight:500}
+body:not(#_) #trBox .ch{display:none}
+body:not(#_) #trBox .fbar .inp[type=search],body:not(#_) .fbar .inp[type=search]{background:#1c1c1e;font-size:17px}
+body:not(#_) .fxbtn{background:#1c1c1e;border-radius:99px}
+body:not(#_) #fCnt{display:none}
+body:not(#_) .mgh,body:not(#_) .rgh{background:rgba(0,0,0,.88)!important;padding:20px 20px 8px;font-size:15px}
+body:not(#_) .mgh b:first-child,body:not(#_) .rgh b:first-child{font-size:20px;font-weight:700;letter-spacing:-.2px}
+body:not(#_) .mgh b.num{font-weight:500;font-size:15px}
+body:not(#_) .trow{padding:13px 4px;border-color:var(--sep)}
+body:not(#_) .trow .c3 b,body:not(#_) .trow .p{font-size:17px}
+body:not(#_) .trow .p{font-weight:500}
+body:not(#_) .trow .c3 b.mute{display:none}
+body:not(#_) #p-nt>.card:first-child{margin-bottom:0!important}
+body:not(#_) .chip,body:not(#_) .chip.on{background:#1c1c1e;box-shadow:none;color:var(--mute)}
+body:not(#_) .chip.on{background:#48484a;color:var(--ink)}
+body:not(#_) #nCnt{display:none}
+body:not(#_) .nsum{background:var(--grp);border:0;border-radius:var(--rg);padding:14px 18px;margin-top:16px}
+body:not(#_) .nsum b{font-weight:600}
+body:not(#_) .nsum>div:not(:first-child){border-color:var(--sep)}
+body:not(#_) .rdl{padding:0}
+body:not(#_) .ni{padding:14px 4px;border-color:var(--sep)}
+body:not(#_) .nit{font-size:17px}
+body:not(#_) .nit .nbar{display:none}
+body:not(#_) .nil{margin-left:0;font-size:15px}
+body:not(#_) .rdp{padding:0 4px}
+body:not(#_) #lgH .ch{gap:14px;margin-bottom:18px;padding:0}
+body:not(#_) #lgMs{background:none;padding:0}
+body:not(#_) #lgMs>button{background:none;color:var(--acc)}
+body:not(#_) #lgMs .mwrap>button{font-size:22px;font-weight:700;letter-spacing:-.3px}
+body:not(#_) .lsum{background:var(--grp);border-radius:var(--rg);padding:14px 18px 6px;margin:0}
+body:not(#_) .lsum>div:nth-child(n+4):not(.bud){border-color:var(--sep)}
+body:not(#_) .lsum b{font-weight:500}
+body:not(#_) .lsum .lbl{font-size:13px}
+body:not(#_) .dgh{border-color:var(--sep);padding:18px 4px 8px}
+body:not(#_) .dgh b{font-size:17px}
+body:not(#_) #lgL .le{padding:13px 4px}
+body:not(#_) #lgL .le+.le{border:0}
+body:not(#_) .le+.le::before{background:var(--sep)}
+body:not(#_) .le b{font-weight:500}
+body:not(#_) .le .ci{width:36px;height:36px}
+body:not(#_) #lgC .card:has(.acc)>.ch~*{background:var(--grp);padding-left:18px;padding-right:18px}
+body:not(#_) #lgC .card:has(.acc)>.ch+*{border-radius:var(--rg) var(--rg) 0 0}
+body:not(#_) #lgC .card:has(.acc)>:last-child{border-radius:0 0 var(--rg) var(--rg);padding-bottom:14px;margin-top:0!important}
+body:not(#_) #lgC .acc{padding-block:10px;border-color:var(--sep)}
+body:not(#_) .pkli .pki{border-color:var(--sep);padding:14px 4px}
+body:not(#_) .pki b{font-weight:500}
+body:not(#_) #phSet .phL{background:none!important;border-radius:0;margin:0!important;overflow:visible;box-shadow:none}
+body:not(#_) #phSet .phL button{background:none;padding-left:0;padding-right:0;border-color:var(--sep)}
+body:not(#_) .setl .set{min-height:56px;padding:9px 0}
+body:not(#_) .set>b{font-weight:400;font-size:17px}
+body:not(#_) .set .d2{font-size:13px}
+body:not(#_) .setl .vv :is(input,select).fi{background-color:transparent;border:0;color:var(--mute);width:130px;font-size:17px!important;padding-left:0;padding-right:0}
+body:not(#_) .setl .vv select.fi{padding-right:24px!important;background-position:right 0 center!important}
+body:not(#_) .setl .vv input.fi:focus{color:var(--ink);box-shadow:none}
+
+}
 </style>
 <script>
 window.__SEED__=null;
@@ -827,9 +1022,9 @@ function series(){const mk=Object.keys(N.months).filter(k=>k<=cm).sort(),first=m
 const kf=v=>{if(hide)return '••';const a=Math.abs(v),t=a>=1000?(a/1000).toFixed(a%1000?1:0).replace(/\.0$/,'')+'k':String(Math.round(a*100)/100);return (v<0?'−':'')+t};
 function endTag(x,y,v,W,c){return `<circle cx="${x}" cy="${y}" r="7" style="fill:${c};opacity:.22"/><circle cx="${x}" cy="${y}" r="3.5" style="fill:${c}"/>`}
 function area(el,s,color,fmtL=p=>`${+p.k.slice(5)}月`,tip){el.classList.toggle('noD',s.length<2);const W=el.clientWidth,Hh=el.clientHeight;el.onpointermove=el.onpointerdown=el.onpointerleave=null;if(!W||s.length<2){el.innerHTML='';return}
- const L=16,R=52,T0=14,B=24,c='var(--c1)',vs=s.map(p=>p.v),mn0=Math.min(...vs),mx0=Math.max(...vs),pd=(mx0-mn0)*.1||1,mn=mn0-pd,mx=mx0+pd,n=s.length-1,X=i=>L+i/n*(W-L-R),Y=v=>Hh-B-(v-mn)/(mx-mn)*(Hh-B-T0),f=v=>v.toFixed(1);
+ const L=4,R=14,T0=14,B=26,c='var(--c1)',vs=s.map(p=>p.v),mn0=Math.min(...vs),mx0=Math.max(...vs),pd=(mx0-mn0)*.1||1,mn=mn0-pd,mx=mx0+pd,n=s.length-1,X=i=>L+i/n*(W-L-R),Y=v=>Hh-B-(v-mn)/(mx-mn)*(Hh-B-T0),f=v=>v.toFixed(1);
  const pts=s.map((p,i)=>f(X(i))+','+f(Y(p.v))).join(' '),step=Math.max(1,Math.ceil(s.length/(W>520?12:5))),gid='g'+Math.random().toString(36).slice(2,7);
- el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:.22"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></linearGradient></defs>${niceTicks(mn,mx,4).map(v=>`<line class="gx" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="ax" x="${W-R+12}" y="${f(Y(v)+4)}">${kf(v)}</text>`).join('')}<polygon points="${f(X(0))},${Hh-B} ${pts} ${f(X(n))},${Hh-B}" fill="url(#${gid})"/><polyline points="${pts}" fill="none" style="stroke:${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${endTag(f(X(n)),f(Y(s[n].v)),s[n].v,W,c)}${s.map((p,i)=>(n-i)%step===0?`<text class="ax" x="${f(X(i))}" y="${Hh-5}" text-anchor="${i===0?'start':'middle'}">${fmtL(p)}</text>`:'').join('')}</svg>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:.22"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></linearGradient></defs>${[].map(v=>`<line class="gx" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="ax" x="${W-R+12}" y="${f(Y(v)+4)}">${kf(v)}</text>`).join('')}<polygon points="${f(X(0))},${Hh-B} ${pts} ${f(X(n))},${Hh-B}" fill="url(#${gid})"/><polyline points="${pts}" fill="none" style="stroke:${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${endTag(f(X(n)),f(Y(s[n].v)),s[n].v,W,c)}${s.map((p,i)=>(n-i)%step===0?`<text class="ax" x="${f(X(i))}" y="${Hh-5}" text-anchor="${i===0?'start':'middle'}">${fmtL(p)}</text>`:'').join('')}</svg>`;
  if(!tip)return;const vl=document.createElement('div'),tp=document.createElement('div');vl.className='cvl';tp.className='ctip';vl.hidden=tp.hidden=true;el.append(vl,tp);
  el.onpointerdown=el.onpointermove=e=>{phUI.live(el);const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(n,Math.round((e.clientX-r.left-L)/(W-L-R)*n)));vl.hidden=tp.hidden=false;vl.style.left=X(i)+'px';tp.innerHTML=tip(s[i],i);tp.style.transform='none';const tw=tp.offsetWidth;tp.style.left=Math.max(8,X(i)+14+tw>W-8?X(i)-14-tw:X(i)+14)+'px';tp.style.top='4px'};
  el.onpointerleave=()=>phUI.stay(el,()=>{vl.hidden=tp.hidden=true})}
@@ -847,7 +1042,7 @@ const mTradeD=mk=>{let w=0,l=0;T.forEach(t=>{if(ck(t).slice(0,7)===mk){if(pn(t)>
 // 折线图（收入与支出）
 function lineChart(el,labels,series,tip){const W=el.clientWidth,Hh=el.clientHeight;el.onpointermove=el.onpointerdown=el.onpointerleave=null;if(!W)return;const all=series.flatMap(s=>s.vals.filter(v=>v!=null));
  if(!all.length){el.innerHTML='<div class="lbl" style="padding:80px 0;text-align:center">还没有数据</div>';return}
- let hi=Math.max(1,...all)*1.06,lo=Math.min(0,...all);const L=4,R=38,T0=12,B=24,n=labels.length,yt=niceTicks(lo,hi,4),X=i=>L+6+(W-L-R-12)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),f=v=>v.toFixed(1),ev=W<520?2:1,cs=['var(--winf)','var(--lossf)'];
+ let hi=Math.max(1,...all)*1.06,lo=Math.min(0,...all);const L=4,R=38,T0=12,B=24,n=labels.length,yt=niceTicks(lo,hi,3),X=i=>L+6+(W-L-R-12)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),f=v=>v.toFixed(1),ev=W<520?2:1,cs=['var(--winf)','var(--lossf)'];
  let g=yt.map(v=>`<line class="${Math.abs(v)<1e-9?'g0':'gx'}" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="ax" x="${W-R+10}" y="${f(Y(v)+4)}">${kf(v)}</text>`).join('');
  labels.forEach((l,i)=>{if((n-1-i)%ev===0)g+=`<text class="ax" x="${f(X(i))}" y="${Hh-5}" text-anchor="middle">${l}</text>`});
  series.forEach((s,k)=>{const c=cs[k]||s.color,P=s.vals.map((v,i)=>v==null?null:[f(X(i)),f(Y(v))]).filter(Boolean);if(P.length>1)g+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" style="stroke:${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;if(P.length)g+=endTag(...P[P.length-1],0,W,c)});
@@ -876,7 +1071,7 @@ function drawCal(){const m=`${cy}-${pad(cmo+1)}`,ws=+(S.weekStart??1);$('calT').
  let h=[0,1,2,3,4,5,6].map(i=>`<div class="h">${wn[(i+ws)%7]}</div>`).join('')+'<div class="h hw">周合计</div>',wk=0,has=false;
  const cell=i=>{const day=i-off+1;if(day<1||day>dim)return '<div class="d x"></div>';const k=`${m}-${pad(day)}`,v=byD[k];
   const a=v?Math.min(.55,.12+Math.abs(v.p)/mx*.45):0,bg=v&&v.p?(v.p>0?`rgba(${rgbW()},${a})`:`rgba(${rgbL()},${a})`):'',md=S.days[k];
-  if(v){wk+=v.p;has=true}return `<div class="d${k===today?' today':''}" data-d="${k}" title="${md?'有手动记录'+(md.note?'：'+esc(md.note):''):'点击查看这一天 / 添加交易'}" style="${bg?'background:'+bg:''}${md?';box-shadow:inset 0 0 0 1px var(--warn)':''}"><span class="n">${day}</span>${v?`<span class="p num">${H(sg(v.p,Math.abs(v.p)>=1000?n0:n2))}</span>${v.c?`<span class="n" style="text-align:right">${v.c}笔</span>`:''}`:''}</div>`};
+  if(v){wk+=v.p;has=true}return `<div class="d${k===today?' today':''}${v&&v.p?v.p>0?' dgn':' dls':''}" data-d="${k}" title="${md?'有手动记录'+(md.note?'：'+esc(md.note):''):'点击查看这一天 / 添加交易'}" style="${bg?'background:'+bg:''}${md?';box-shadow:inset 0 0 0 1px var(--warn)':''}"><span class="n">${day}</span>${v?`<span class="p num">${H(sg(v.p,Math.abs(v.p)>=1000?n0:n2))}</span>${v.c?`<span class="n" style="text-align:right">${v.c}笔</span>`:''}`:''}</div>`};
  const rows=Math.ceil((off+dim)/7);for(let r=0;r<rows;r++){wk=0;has=false;for(let c=0;c<7;c++)h+=cell(r*7+c);h+=`<div class="wk"><small>第${r+1}周</small><span class="num ${cls(wk)}">${has?H(sg(wk,n2)):'-'}</span></div>`}
  $('cal').innerHTML=h;
  // 本月统计（按日）：和旧版同样 10 项
@@ -2888,7 +3083,7 @@ const NUM='.big,.kpi .v,.lsum b,.st .v,.dbox .v,#calS,#wr,#wrs,#ttl',LINE='.page
 const all=s=>[...D.querySelectorAll(s)];
 /* 折线画出来，底色跟着淡入 */
 function line(p,i){let L;try{L=p.getTotalLength()}catch(e){return}if(!L)return;an(p,[{strokeDasharray:`${L} ${L}`,strokeDashoffset:L},{strokeDasharray:`${L} ${L}`,strokeDashoffset:0}],{duration:700,delay:i*60,fill:'backwards',easing:'cubic-bezier(.4,0,.1,1)'});
- const s=p.ownerSVGElement;if(i||!s)return;s.querySelectorAll('polygon').forEach(g=>an(g,[{opacity:0},{opacity:1}],{duration:520,delay:260,fill:'backwards'}));s.querySelectorAll('circle').forEach(g=>an(g,[{opacity:0},{opacity:1}],{duration:220,delay:540,fill:'backwards'}))}
+ const s=p.ownerSVGElement;if(i||!s)return;s.querySelectorAll('polygon').forEach(g=>an(g,[{opacity:0},{opacity:1}],{duration:520,delay:260,fill:'backwards'}));s.querySelectorAll('circle:not(.cc)').forEach(g=>an(g,[{opacity:0},{opacity:1}],{duration:220,delay:540,fill:'backwards'}))}
 /* 柱子从基线长出来 */
 function bar(b,i){if(/transparent/.test(b.getAttribute('fill')||''))return;const neg=/--loss/.test(b.getAttribute('style')||'')&&b.tagName==='path';b.style.transformBox='fill-box';b.style.transformOrigin=neg?'50% 0':'50% 100%';an(b,[{transform:'scaleY(0)'},{transform:'none'}],{duration:620,delay:Math.min(i,14)*22,fill:'backwards',easing:SPR})}
 function hbar(b,i){b.style.transformOrigin=b.matches('.pkr i.l')?'100% 50%':'0 50%';an(b,[{transform:'scaleX(0)'},{transform:'none'}],{duration:700,delay:Math.min(i,10)*30,fill:'backwards'})}
@@ -2910,6 +3105,11 @@ D.addEventListener('click',e=>{if(RM.matches||!e.target.closest)return;const g=e
 let last=null,q=0;const chk=()=>{const p=page();if(p===last||D.hidden)return;const lk=D.getElementById('phLock');if(lk&&!lk.hidden)return;last=p;cancelAnimationFrame(q);q=requestAnimationFrame(enter)};
 const mo=new MutationObserver(chk);const go=()=>{all('.page').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['hidden']}));const lk=D.getElementById('phLock');if(lk)new MutationObserver(()=>{if(!lk.hidden)last=null;else chk()}).observe(lk,{attributes:true,attributeFilter:['hidden']});chk()};
 D.readyState==='loading'?D.addEventListener('DOMContentLoaded',go):go()})();
+</script>
+<script>
+/* 简约排版：「明细」点一下才展开（手机）；两版共用 */
+(()=>{const k=document.getElementById('nwK');if(!k)return;
+k.addEventListener('click',()=>{if(innerWidth<=900)k.classList.toggle('open')})})();
 </script>
 </body>
 </html>
