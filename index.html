@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="交易日志"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0d0e11"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no">
-<meta name="tj-ver" content="2026122803">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no,date=no,address=no">
+<meta name="tj-ver" content="2026122901">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>交易日志</title>
@@ -847,7 +847,7 @@ const mTradeD=mk=>{let w=0,l=0;T.forEach(t=>{if(ck(t).slice(0,7)===mk){if(pn(t)>
 // 折线图（收入与支出）
 function lineChart(el,labels,series,tip){const W=el.clientWidth,Hh=el.clientHeight;el.onpointermove=el.onpointerdown=el.onpointerleave=null;if(!W)return;const all=series.flatMap(s=>s.vals.filter(v=>v!=null));
  if(!all.length){el.innerHTML='<div class="lbl" style="padding:80px 0;text-align:center">还没有数据</div>';return}
- let hi=Math.max(1,...all)*1.06,lo=Math.min(0,...all);const L=4,R=38,T0=12,B=24,n=labels.length,yt=niceTicks(lo,hi,4),X=i=>L+6+(W-L-R-12)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),f=v=>v.toFixed(1),ev=W<520?2:1,cs=['var(--win)','var(--loss)'];
+ let hi=Math.max(1,...all)*1.06,lo=Math.min(0,...all);const L=4,R=38,T0=12,B=24,n=labels.length,yt=niceTicks(lo,hi,4),X=i=>L+6+(W-L-R-12)*(n<=1?.5:i/(n-1)),Y=v=>Hh-B-(Hh-B-T0)*(v-lo)/(hi-lo),f=v=>v.toFixed(1),ev=W<520?2:1,cs=['var(--winf)','var(--lossf)'];
  let g=yt.map(v=>`<line class="${Math.abs(v)<1e-9?'g0':'gx'}" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="ax" x="${W-R+10}" y="${f(Y(v)+4)}">${kf(v)}</text>`).join('');
  labels.forEach((l,i)=>{if((n-1-i)%ev===0)g+=`<text class="ax" x="${f(X(i))}" y="${Hh-5}" text-anchor="middle">${l}</text>`});
  series.forEach((s,k)=>{const c=cs[k]||s.color,P=s.vals.map((v,i)=>v==null?null:[f(X(i)),f(Y(v))]).filter(Boolean);if(P.length>1)g+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" style="stroke:${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;if(P.length)g+=endTag(...P[P.length-1],0,W,c)});
@@ -861,12 +861,12 @@ function calcA(){const d={},g=k=>d[k]=d[k]||{pnl:0,n:0,tp:0,tr:false};T.forEach(
 const TAGS=['进场','持仓','离场','止损'];
 const isSL=t=>pn(t)<0&&(/止损|stop|\bsl\b/i.test(String(t.exitReason||''))||pf(t.rr)===-1);
 const willingOf=v=>{const s=String(v??'').trim();if(!s)return null;if(/^(yes|y|是|甘愿)/i.test(s))return 'y';if(/^(no|n|否|不)/i.test(s))return 'n';return 'o'};
-let CUR='USDT',WIN='#2ebd85',LOSS='#f6525f';
+let CUR='USDT',WIN='#30d158',LOSS='#ff453a';
 const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 // 时间段：过去 N 天（0 = 全部）。起点补一个点 = 那天的值
 function cut(pts,days){if(!pts.length)return pts;if(!days)return pts;const ds=dstr(new Date(now-days*864e5)),b=pts.filter(p=>p.k<ds).pop();return [{k:ds,v:b?b.v:pts[0].v,p:0,f:0,start:1},...pts.filter(p=>p.k>=ds)]}
 const dLab=s=>{const long=s.length>1&&(Date.parse(s[s.length-1].k)-Date.parse(s[0].k))>200*864e5;return p=>long?p.k.slice(2,7).replace('-','/'):p.k.slice(5).replace('-','/')};
-const rgbW=()=>S.redUp?'246,82,95':'46,189,133',rgbL=()=>S.redUp?'46,189,133':'246,82,95';
+const rgbW=()=>S.redUp?'255,69,58':'48,209,88',rgbL=()=>S.redUp?'48,209,88':'255,69,58';
 // ===== 日历 / 月度汇总（交易记录页）=====
 let cy=now.getFullYear(),cmo=now.getMonth();
 function drawCal(){const m=`${cy}-${pad(cmo+1)}`,ws=+(S.weekStart??1);$('calT').textContent=`${cy} 年 ${cmo+1} 月 ▾`;
@@ -882,7 +882,7 @@ function drawCal(){const m=`${cy}-${pad(cmo+1)}`,ws=+(S.weekStart??1);$('calT').
  // 本月统计（按日）：和旧版同样 10 项
  const dv=Object.values(byD).map(v=>v.p),w=dv.filter(v=>v>0),l=dv.filter(v=>v<0),sum=dv.reduce((a,b)=>a+b,0),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,mt=TT.filter(t=>!unf(t)&&ck(t).slice(0,7)===m),mw=mt.filter(t=>pn(t)>0).length,r=mt.length?mw/mt.length:0;
  $('wr').textContent=mt.length?(r*100).toFixed(1)+'%':'-';$('wrn').textContent=mt.length?`${mw} 胜 / ${mt.length} 笔`:'';$('wrs').textContent=H(sg(sum,n2));$('wrs').className='num '+cls(sum);$('calL').textContent=`${cmo+1} 月盈亏`;$('calS').textContent=dv.length?H(sg(sum,n2)):'-';$('calS').className='num '+(dv.length?cls(sum):'mute');
- const C=2*Math.PI*30;$('ring').innerHTML=`<circle cx="37" cy="37" r="30" fill="none" stroke="#262a33" stroke-width="8"/><circle cx="37" cy="37" r="30" fill="none" stroke="${WIN}" stroke-width="8" stroke-linecap="${r?'round':'butt'}" stroke-dasharray="${C*r} ${C}" transform="rotate(-90 37 37)"/>`;
+ const C=2*Math.PI*30;$('ring').innerHTML=`<circle cx="37" cy="37" r="30" fill="none" stroke="#2f2f32" stroke-width="8"/><circle cx="37" cy="37" r="30" fill="none" stroke="${WIN}" stroke-width="8" stroke-linecap="${r?'round':'butt'}" stroke-dasharray="${C*r} ${C}" transform="rotate(-90 37 37)"/>`;
  const mo=(v,ok,c)=>ok?`<span class="${c||cls(v)}">${H(sg(v,n2))}</span>`:'-';
  const st=[['盈利天数',w.length],['亏损天数',l.length],['最佳单日',mo(dv.length?Math.max(...dv):0,dv.length)],['最差单日',mo(dv.length?Math.min(...dv):0,dv.length)],
   ['平均盈利日',mo(avg(w),w.length)],['平均亏损日',mo(avg(l),l.length)],['盈亏比',l.length&&w.length?(avg(w)/Math.abs(avg(l))).toFixed(2):'-'],['日均盈亏',mo(dv.length?sum/dv.length:0,dv.length)]];
@@ -1072,11 +1072,11 @@ function cuChart(host,rg,onZoom){const all=cuData();
  yt.forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="${Math.abs(v)<1e-9?'g0':'gx'}"/><text class="ax" x="${W-R+10}" y="${(Y(v)+4).toFixed(1)}">${kf(v)}</text>`});
  const nl=W<420?2:W<620?3:5;for(let i=0;i<=nl;i++){const t=t0+(t1-t0)*i/nl;g+=`<text x="${X(t).toFixed(1)}" y="${Hh-6}" class="ax" text-anchor="${i===0?'start':i===nl?'end':'middle'}">${t1-t0>200*DAY?dstr(new Date(t)).slice(0,7).replace('-','/'):dstr(new Date(t)).slice(5).replace('-','/')}</text>`}
  const line=dp.map(p=>`${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' '),evs=dp.filter(p=>p.e),gid='bg'+Math.random().toString(36).slice(2,7);
- host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6695f5" stop-opacity=".3"/><stop offset="1" stop-color="#6695f5" stop-opacity="0"/></linearGradient></defs>${g}
-  <polygon points="${X(dp[0].t).toFixed(1)},${Hh-B} ${line} ${X(dp[dp.length-1].t).toFixed(1)},${Hh-B}" fill="url(#${gid})"/><polyline points="${line}" fill="none" stroke="#6695f5" stroke-width="2.2" stroke-linejoin="round"/>
-  ${endTag(X(dp[dp.length-1].t).toFixed(1),Y(dp[dp.length-1].v).toFixed(1),0,W,'var(--c1)')}${onZoom&&evs.length<=80?evs.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.8" fill="#6695f5"/>`).join(''):''}
-  <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#8a909c" stroke-dasharray="3 3" opacity="0" style="pointer-events:none"/><circle class="cc" r="5" fill="#6695f5" stroke="#16181d" stroke-width="2" opacity="0" style="pointer-events:none"/>
-  <rect class="sel" y="${T0}" height="${Hh-B-T0}" fill="#6695f5" opacity="0" style="pointer-events:none"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent" style="cursor:crosshair"/></svg><div class="ctip" hidden></div>`;
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2997ff" stop-opacity=".3"/><stop offset="1" stop-color="#2997ff" stop-opacity="0"/></linearGradient></defs>${g}
+  <polygon points="${X(dp[0].t).toFixed(1)},${Hh-B} ${line} ${X(dp[dp.length-1].t).toFixed(1)},${Hh-B}" fill="url(#${gid})"/><polyline points="${line}" fill="none" stroke="#2997ff" stroke-width="2.2" stroke-linejoin="round"/>
+  ${endTag(X(dp[dp.length-1].t).toFixed(1),Y(dp[dp.length-1].v).toFixed(1),0,W,'var(--c1)')}${onZoom&&evs.length<=80?evs.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.8" fill="#2997ff"/>`).join(''):''}
+  <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#98989d" stroke-dasharray="3 3" opacity="0" style="pointer-events:none"/><circle class="cc" r="5" fill="#2997ff" stroke="#1c1c1e" stroke-width="2" opacity="0" style="pointer-events:none"/>
+  <rect class="sel" y="${T0}" height="${Hh-B-T0}" fill="#2997ff" opacity="0" style="pointer-events:none"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent" style="cursor:crosshair"/></svg><div class="ctip" hidden></div>`;
  const svg=host.querySelector('svg'),ov=svg.querySelector('.ovr'),cg=svg.querySelector('.cg'),cc=svg.querySelector('.cc'),sel=svg.querySelector('.sel'),tip=host.querySelector('.ctip');
  const toX=e=>{const r=svg.getBoundingClientRect();return Math.min(Math.max((e.clientX-r.left)*W/r.width,L),W-R)};
  const pick=x=>{const t=t0+(x-L)/(W-L-R)*(t1-t0);let i=Math.round((t-t0)/DAY);return dp[Math.max(0,Math.min(dp.length-1,i))]};
@@ -1351,7 +1351,7 @@ const NF={q:'',tag:'',mon:'',res:'',sort:'d',view:'read',sel:null,mread:false};
 let allTags=[],NALL=[];const hasNote=hasNote2;
 function fillNtOpts(){allTags=[...new Set(TT.flatMap(t=>t.tags||[]))];NALL=T.filter(hasNote);const ms=[...new Set(NALL.map(t=>ck(t).slice(0,7)))].sort().reverse();if(NF.mon&&!ms.includes(NF.mon))NF.mon='';
  $('nMon').innerHTML='<option value="">全部月份</option>'+ms.map(m=>`<option ${m===NF.mon?'selected':''}>${m}</option>`).join('')}
-const TAGC={进场:'#6695f5',离场:'#ffd166',持仓:'#a29bfe',止损:'#f6525f'};
+const TAGC={进场:'#2997ff',离场:'#ffd426',持仓:'#bf5af2',止损:'#ff453a'};
 const clip=s=>String(s||'').replace(/\s+/g,' ').trim();
 const resTag=t=>pn(t)>0?'<span class="tag l">盈利</span>':pn(t)<0?'<span class="tag s">亏损</span>':'<span class="tag">持平</span>';
 let NL=[];
@@ -1391,7 +1391,7 @@ function drawPane(){const i=NL.findIndex(t=>t.id===NF.sel),t=NL[i];if(!t)return;
   <div class="rdfacts num">${facts.map(([a,b])=>`<span>${a}<b>${esc(b)}</b></span>`).join('')}</div>
   ${(t.tags||[]).length?`<div class="rdtags"><span class="lbl">问题环节</span>${t.tags.map(g=>`<span class="tag a">${esc(g)}</span>`).join('')}</div>`:''}</div>
  ${t.fix?`<div class="rdfix"><div class="lbl">解决方案 / 下次提醒</div><p>${esc(t.fix)}</p></div>`:'<div class="rdfix none"><div class="lbl">还没写「解决方案 / 下次提醒」</div></div>'}
- <div class="rdbody">${row('开单原因','#6695f5',t.reason)}${row('进场决策','#6695f5',t.decision)}${row('离场 / 止损原因','#ffd166',t.exitReason)}${row('做对了什么','#2ebd85',t.good)}${row('做错了什么','#f6525f',t.detail)}${row('为什么这样决定','#fd9644',t.why)}${row('止损甘愿吗','#8a909c',wTxt,wPre)}</div>
+ <div class="rdbody">${row('开单原因','#2997ff',t.reason)}${row('进场决策','#2997ff',t.decision)}${row('离场 / 止损原因','#ffd426',t.exitReason)}${row('做对了什么','#30d158',t.good)}${row('做错了什么','#ff453a',t.detail)}${row('为什么这样决定','#ffb340',t.why)}${row('止损甘愿吗','#98989d',wTxt,wPre)}</div>
  <div class="rdft"><button class="lnk" data-op="${t.id}">查看这笔交易的总结 ›</button>　<button class="lnk" data-gt="${t.id}">跳到「交易记录」里的这一笔 ›</button></div>`}
 function selNote(id,scroll){NF.sel=id;document.querySelectorAll('#rdl .ni').forEach(b=>b.classList.toggle('on',+b.dataset.ni===id));drawPane();
  const b=document.querySelector(`#rdl .ni[data-ni="${id}"]`);if(scroll&&b)b.scrollIntoView({block:'nearest'});const p=$('rdp');if(p&&p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'})}
@@ -1411,7 +1411,7 @@ function drawRules(){const F=NL.filter(t=>t.fix),base=TAGS,order=[...base,...all
  F.forEach(t=>{const g=(t.tags||[])[0]||'未分类';(G[g]=G[g]||[]).push(t)});
  $('notes').innerHTML=`<div class="lbl" style="margin-bottom:14px">把每篇复盘的「解决方案」按问题类型整理成清单（一笔有几个标签时，放在第一个标签下）。交易前可以快速看一遍；点下面的交易编号可以打开那篇复盘。</div><div class="g2">${order.filter(g=>G[g]).map(g=>{const its=G[g],s=its.reduce((a,t)=>a+pn(t),0),m=new Map();
   its.forEach(t=>{const k=clip(t.fix);if(!m.has(k))m.set(k,[]);m.get(k).push(t)});
-  return `<section class="card"><div class="ch"><span class="rdot" style="background:${TAGC[g]||'#8a909c'}"></span><h2>${esc(g)}</h2><span class="lbl">${m.size} 条 · 相关交易合计 <span class="${cls(s)}">${H(sg(s,n0))}</span></span></div><ol class="rul">${[...m].map(([fx,ts])=>`<li><p>${esc(fx)}</p><div class="rref">${ts.map(t=>`<button class="lnk" data-go="${t.id}">#${t.no} ${esc(t.pair)} · ${ck(t).slice(2)} · <span class="${cls(pn(t))}">${H(sg(pn(t),n2))}</span></button>`).join('')}</div></li>`).join('')}</ol></section>`}).join('')||`<div class="card empty">${NALL.length?'没有符合条件的解决方案':'还没有复盘笔记'}</div>`}</div>`}
+  return `<section class="card"><div class="ch"><span class="rdot" style="background:${TAGC[g]||'#98989d'}"></span><h2>${esc(g)}</h2><span class="lbl">${m.size} 条 · 相关交易合计 <span class="${cls(s)}">${H(sg(s,n0))}</span></span></div><ol class="rul">${[...m].map(([fx,ts])=>`<li><p>${esc(fx)}</p><div class="rref">${ts.map(t=>`<button class="lnk" data-go="${t.id}">#${t.no} ${esc(t.pair)} · ${ck(t).slice(2)} · <span class="${cls(pn(t))}">${H(sg(pn(t),n2))}</span></button>`).join('')}</div></li>`).join('')}</ol></section>`}).join('')||`<div class="card empty">${NALL.length?'没有符合条件的解决方案':'还没有复盘笔记'}</div>`}</div>`}
 $('notes').onclick=e=>{const b=e.target.closest('[data-ni],[data-nmv],[data-nb],[data-op],[data-go],[data-gt],[data-nr]');if(!b)return;
  if(b.dataset.gt){goT=+b.dataset.gt;Object.assign(F,{q:'',pair:'',dir:'',res:'',mon:''});$('fQ').value='';$('fPair').value='';$('fMon').value='';['fDir','fRes'].forEach(i=>segOn($(i),$(i).firstElementChild));phUI.nav('tr');return}
  if(b.dataset.nr){b.classList.toggle('op');return}
@@ -1515,7 +1515,7 @@ function fillNwK(){const M=nwSel(),r=N.months[M]||{},E=LG.filter(e=>e.date.start
  $('nwK').dataset.m=mlab(M);$('nwK').querySelectorAll('.kpi').forEach(k=>{const e=k.querySelector('.sub');k.title=e.textContent;e.remove()})}
 function fillNw(){const tt=total();$('nw2Usd').innerHTML=`${H(n0(tt))} <small style="font-size:16px;color:var(--mute);font-weight:600">MYR</small>`;$('nw2Myr').textContent=H(`交易账户 ${n0(tradeMyr())} + 其他 ${n0(other())}`)+` · 1 ${CUR} = ${fx} MYR`;
  nwGoal();const ser=series(),sv=nwR2?ser.slice(-nwR2):ser,last=ser[ser.length-1].k,first=ser[0].k;
- area($('nwChart2'),sv,'#2ebd85',undefined,p=>`<b>${p.k}</b>总净值 ${H(n0(p.v))} MYR${p.k!==first?`<br>当月结余 <span class="${cls(bal(p.k))}">${H(sg(bal(p.k),n0))}</span>`:''}<br><span class="mute">${p.k===last?'现在的实际总净值':'按本月倒推'}</span>`);
+ area($('nwChart2'),sv,'#30d158',undefined,p=>`<b>${p.k}</b>总净值 ${H(n0(p.v))} MYR${p.k!==first?`<br>当月结余 <span class="${cls(bal(p.k))}">${H(sg(bal(p.k),n0))}</span>`:''}<br><span class="mute">${p.k===last?'现在的实际总净值':'按本月倒推'}</span>`);
  fillRecL();fillAcc();fillNwK();fillNwT()}
 function setNwM(m){nwM=m===cm?'':m;fillRecL();fillNwK();fillNwT()}
 $('nwTbl').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr||tr.dataset.m>cm)return;if(e.target.closest('.go')){lgM=tr.dataset.m;lgTab='list';lgT='';lgQ='';phUI.nav('lg');return}phUI.mon(tr,()=>setNwM(tr.dataset.m))};
@@ -1526,8 +1526,8 @@ $('accs').onclick=e=>{const r=e.target.closest('[data-acc]');if(r)accForm(r.data
 // ===== 记账（鲨鱼记账式：＋ → 选分类 → 数字键盘 → 完成）=====
 const EXC0=['餐饮','零食','日用','购物','交通','汽车','居住','水电','通讯','娱乐','运动','旅行','医疗','学习','人情','其他'],INC0=['工资','奖金','红包','报销','副业','利息','投资','其他'];let EXC=EXC0.slice(),INC=INC0.slice();
 const EMO={餐饮:'🍜',零食:'🧋',日用:'🧴',购物:'🛍️',交通:'🚗',汽车:'⛽',居住:'🏠',水电:'💡',通讯:'📱',娱乐:'🎮',运动:'🏸',旅行:'✈️',医疗:'💊',学习:'📚',人情:'🎁',其他:'📦',工资:'💼',奖金:'🏆',红包:'🧧',报销:'🧾',副业:'🛠️',利息:'🏦',投资:'📈',扑克:'🃏',转账:'🔁',对账:'⚖️'};
-const PAL=['#ff9f43','#feca57','#48dbfb','#ff6b9d','#54a0ff','#a29bfe','#1dd1a1','#ffd166','#0fb9b1','#f368e0','#26de81','#45aaf2','#ff7675','#7bed9f','#fd79a8','#8a909c'];
-const CC={扑克:'#fd9644',转账:'#6695f5',对账:'#b2bec3'};EXC.forEach((c,i)=>CC[c]=PAL[i]);INC.forEach((c,i)=>CC[c]=CC[c]||PAL[(i*3+1)%15]);CC['其他']='#8a909c';
+const PAL=['#ff9f0a','#ffd60a','#64d2ff','#ff375f','#0a84ff','#bf5af2','#66d4cf','#ffd426','#40c8e0','#e06bd0','#32d74b','#5e9bff','#ff6961','#8ce99a','#ff8fb3','#98989d'];
+const CC={扑克:'#ffb340',转账:'#2997ff',对账:'#8e8e93'};EXC.forEach((c,i)=>CC[c]=PAL[i]);INC.forEach((c,i)=>CC[c]=CC[c]||PAL[(i*3+1)%15]);CC['其他']='#98989d';
 const col=c=>CC[c]||PAL[[...c].reduce((s,ch)=>s+ch.charCodeAt(0),0)%15];
 const ci=c=>`<i class="ci" style="background:${col(c)}2e;color:${col(c)}">${EMO[c]||esc((c||'?')[0])}</i>`;
 let LG=[],ACC=[];
@@ -1673,7 +1673,7 @@ function drawList(){const E=lgSum(lgM).E.filter(e=>(!lgT||e.type===lgT)&&(!lgQ||
   return `<div class="dg"><div class="dgh"><b>${+d.slice(5,7)}月${+d.slice(8)}日</b><span>星期${WD[dt.getDay()]}</span>${d===today?'<span class="tag a">今天</span>':''}<span class="sp"></span><span class="num" ${es.length>1?'':'hidden'}>${inc?'收入 <b class="'+cls(inc)+'">'+H(sg(inc,n2))+'</b>':''}${ex&&inc?'　':''}${ex?'支出 <b class="loss">'+H(sg(-ex,n2))+'</b>':''}</span></div>${es.map(e=>{const amt=e.type==='exp'?-e.amount:e.amount;
    return `<div class="le" data-le="${e.id}">${ci(e.cat)}<div style="min-width:0"><div class="nt"><b>${esc(e.cat)}</b></div><div class="lbl">${e.type==='xfer'?esc(accName(e.acc))+' → '+esc(accName(e.to)):(e.type==='pk'&&pkTxt(e)?pkTxt(e)+' · ':'')+esc(accName(e.acc))}${e.old?' · 旧记录':''}${e.type!=='pk'&&e.note?' · '+esc(e.note):''}</div>${e.type==='pk'&&e.note?`<div class="nn">${esc(e.note)}</div>`:''}</div><span class="a num ${e.type==='xfer'?'':cls(amt)}">${H(e.type==='xfer'?n2(e.amount):sg(amt,n2))}</span></div>`}).join('')}</div>`}).join('')||`<div class="empty">${lgT||lgQ?'没有符合条件的记录':'这个月还没有记录<br><button class="btn" data-open style="margin-top:12px">＋ 记一笔</button>'}</div>`}
 function donut(parts,total,label){const r=70,C=2*Math.PI*r;let off=0;
- return `<svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="${r}" fill="none" stroke="#262a33" stroke-width="16"/>${parts.map(([c,v])=>{const L=total?v/total*C:0,s=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${col(c)}" stroke-width="16" stroke-dasharray="${Math.max(0,L-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(c)} ${n2(v)}</title></circle>`;off+=L;return s}).join('')}<text x="90" y="84" text-anchor="middle" fill="#8a909c" font-size="12">${label}</text><text x="90" y="106" text-anchor="middle" style="fill:var(--${total?chT==='exp'?'loss':'win':'mute'})" font-size="19" font-weight="600">${H(n0(total))}</text></svg>`}
+ return `<svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="${r}" fill="none" stroke="#2f2f32" stroke-width="16"/>${parts.map(([c,v])=>{const L=total?v/total*C:0,s=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${col(c)}" stroke-width="16" stroke-dasharray="${Math.max(0,L-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(c)} ${n2(v)}</title></circle>`;off+=L;return s}).join('')}<text x="90" y="84" text-anchor="middle" fill="#98989d" font-size="12">${label}</text><text x="90" y="106" text-anchor="middle" style="fill:var(--${total?chT==='exp'?'loss':'win':'mute'})" font-size="19" font-weight="600">${H(n0(total))}</text></svg>`}
 function fillChart(){const per=chP==='m'?lgM:lgM.slice(0,4),E=LG.filter(e=>e.date.startsWith(per)&&e.type===chT);
  const by={},cnt={};E.forEach(e=>{by[e.cat]=(by[e.cat]||0)+e.amount;cnt[e.cat]=(cnt[e.cat]||0)+1});const tot=Object.values(by).reduce((a,b)=>a+b,0),rk=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=rk.length?rk[0][1]:1;
  const nm=chT==='exp'?'支出':'收入',pl=chP==='m'?mlab(lgM):lgM.slice(0,4)+' 年';
@@ -1687,8 +1687,8 @@ function fillChart(){const per=chP==='m'?lgM:lgM.slice(0,4),E=LG.filter(e=>e.dat
   <div class="rank">${rk.map(([c,v])=>`<div class="rki" data-rk="${esc(c)}">${ci(c)}<div><div style="display:flex;gap:8px"><b>${esc(c)}</b><span class="lbl num">${(v/tot*100).toFixed(1)}%</span><span class="sp"></span><b class="num ${chT==='exp'?'loss':'win'}">${H(n2(v))}</b></div><div class="bar" style="margin-top:5px;height:6px"><b style="width:${v/mx*100}%;background:${col(c)}"></b></div><div class="lbl" style="font-size:11px;margin-top:2px">${cnt[c]} 笔${BUD[c]&&chT==='exp'&&chP==='m'?` · 预算 ${H(n0(BUD[c]))}，${v>BUD[c]?'<span class="loss">超支 '+H(n0(v-BUD[c]))+'</span>':'剩 '+H(n0(BUD[c]-v))}`:''}</div></div></div>`).join('')||'<div class="empty">这段时间没有'+nm+'</div>'}</div>
   ${rk.some(([c])=>c==='其他')&&E.some(e=>e.old&&e.cat==='其他')?'<div class="lbl" style="margin-top:10px">旧记录是整月一个数，都归在「其他」；以后一笔一笔记，分类就会分开。</div>':''}</section>
  <section class="card s3"><div class="ch"><h2>${chP==='m'?'每日':'每月'}${nm}</h2><span class="lbl">${pl}</span></div><div class="mbars" id="chB" style="min-height:200px"></div></section></div>`;
- const el=$('chB'),W=el.clientWidth,Hh=el.clientHeight,bm=Math.max(1,...bins.map(b=>b.v)),bw=W/bins.length,c0=chT==='exp'?'var(--loss)':'var(--win)',Y=v=>Hh-22-(v/bm)*(Hh-40);
- el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><line x1="0" x2="${W}" y1="${Hh-22}" y2="${Hh-22}" stroke="#262a33"/>${bins.map((b,i)=>`<rect x="${i*bw+bw*.18}" y="${Y(b.v)}" width="${bw*.64}" height="${Hh-22-Y(b.v)}" rx="2" style="fill:${c0}"><title>${b.k}：${n2(b.v)}</title></rect>${b.v>0&&b.v===bm?`<text class="ax" style="fill:var(--ink2)" x="${i*bw+bw/2}" y="${Y(b.v)-6}" text-anchor="${i<2?'start':i>bins.length-3?'end':'middle'}">${H(n0(b.v))}</text>`:''}${chP==='y'||i%(W>520?3:5)===0||i===bins.length-1?`<text x="${i*bw+bw/2}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${b.l}</text>`:''}`).join('')}</svg>`}
+ const el=$('chB'),W=el.clientWidth,Hh=el.clientHeight,bm=Math.max(1,...bins.map(b=>b.v)),bw=W/bins.length,c0=chT==='exp'?'var(--lossf)':'var(--winf)',Y=v=>Hh-22-(v/bm)*(Hh-40);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}"><line x1="0" x2="${W}" y1="${Hh-22}" y2="${Hh-22}" stroke="#2f2f32"/>${bins.map((b,i)=>`<rect x="${i*bw+bw*.18}" y="${Y(b.v)}" width="${bw*.64}" height="${Hh-22-Y(b.v)}" rx="2" style="fill:${c0}"><title>${b.k}：${n2(b.v)}</title></rect>${b.v>0&&b.v===bm?`<text class="ax" style="fill:var(--ink2)" x="${i*bw+bw/2}" y="${Y(b.v)-6}" text-anchor="${i<2?'start':i>bins.length-3?'end':'middle'}">${H(n0(b.v))}</text>`:''}${chP==='y'||i%(W>520?3:5)===0||i===bins.length-1?`<text x="${i*bw+bw/2}" y="${Hh-6}" fill="#98989d" font-size="11" text-anchor="middle">${b.l}</text>`:''}`).join('')}</svg>`}
 // ---- 扑克：全部场次（旧记录 + 新记的）→ 四格统计、累计曲线、和 Excel 一样的表 ----
 const pkPre=e=>(e.note||'').startsWith('之前累计'); // 开始记录前的合计，不算一场
 function pkStat(E){const G=E.filter(e=>!pkPre(e)),av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,A=G.map(e=>e.amount),W=A.filter(v=>v>0),Lo=A.filter(v=>v<0),h=G.filter(e=>e.hrs>0),hs=h.reduce((s,e)=>s+e.hrs,0),m=av(A);
@@ -1724,17 +1724,17 @@ function pkMonths(host,G){if(!G.length){host.innerHTML='<div class="lbl">还没�
  const g={};G.forEach(e=>{const k=e.date.slice(0,7),o=g[k]=g[k]||{v:0,n:0};o.v+=e.amount;o.n++});
  const ks=[],end=Object.keys(g).sort().pop();let [y,mo]=end.split('-').map(Number);const first=Object.keys(g).sort()[0];for(let i=0;i<12;i++){const k=`${y}-${pad(mo)}`;if(k<first)break;ks.unshift(k);if(!--mo){mo=12;y--}}
  const W=Math.max(220,host.clientWidth),Hh=host.clientHeight||200,T0=18,B=38,V=ks.map(k=>g[k]?g[k].v:0),mx=Math.max(0,...V),mn=Math.min(0,...V),sp=(mx-mn)||1,Y=v=>T0+(Hh-B-T0)*(mx-v)/sp,bw=W/ks.length,w=Math.min(28,bw*.62),f=v=>v.toFixed(1),lab=bw>=25,nk=v=>bw<36&&Math.abs(v)>=1000?(v/1000).toFixed(1)+'k':n0(v);
- host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="每月波动"><line x1="0" x2="${W}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="#4a505c"/>${ks.map((k,i)=>{const v=V[i],x=bw*(i+.5),h=Math.abs(Y(v)-Y(0)),r=Math.min(4,h,w/2),a=x-w/2,b=x+w/2,y0=Y(0),y1=Y(v),q=v>0?r:-r;
-  return `<g><rect x="${f(bw*i)}" y="0" width="${f(bw)}" height="${Hh}" fill="transparent"/>${v?`<path d="M${f(a)} ${f(y0)}V${f(y1+q)}Q${f(a)} ${f(y1)} ${f(a+r)} ${f(y1)}H${f(b-r)}Q${f(b)} ${f(y1)} ${f(b)} ${f(y1+q)}V${f(y0)}Z" style="fill:var(--${v>0?'win':'loss'})"/>`:''}${lab&&v?`<text x="${f(x)}" y="${f(v>0?y1-5:y1+13)}" fill="#c9ccd3" font-size="11" text-anchor="middle">${H(sg(v,nk))}</text>`:''}<text x="${f(x)}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${+k.slice(5)}${bw>=30?'月':''}</text><title>${k}：${g[k]?H(sg(v,n0))+'（'+g[k].n+' 场）':'没有打'}</title></g>`}).join('')}</svg>`}
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="每月波动"><line x1="0" x2="${W}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="#636366"/>${ks.map((k,i)=>{const v=V[i],x=bw*(i+.5),h=Math.abs(Y(v)-Y(0)),r=Math.min(4,h,w/2),a=x-w/2,b=x+w/2,y0=Y(0),y1=Y(v),q=v>0?r:-r;
+  return `<g><rect x="${f(bw*i)}" y="0" width="${f(bw)}" height="${Hh}" fill="transparent"/>${v?`<path d="M${f(a)} ${f(y0)}V${f(y1+q)}Q${f(a)} ${f(y1)} ${f(a+r)} ${f(y1)}H${f(b-r)}Q${f(b)} ${f(y1)} ${f(b)} ${f(y1+q)}V${f(y0)}Z" style="fill:var(--${v>0?'win':'loss'})"/>`:''}${lab&&v?`<text x="${f(x)}" y="${f(v>0?y1-5:y1+13)}" fill="#d1d1d6" font-size="11" text-anchor="middle">${H(sg(v,nk))}</text>`:''}<text x="${f(x)}" y="${Hh-6}" fill="#98989d" font-size="11" text-anchor="middle">${+k.slice(5)}${bw>=30?'月':''}</text><title>${k}：${g[k]?H(sg(v,n0))+'（'+g[k].n+' 场）':'没有打'}</title></g>`}).join('')}</svg>`}
 $('pkPg').addEventListener('click',e=>{const r=e.target.closest('.pki[data-le]'),x=r&&LG.find(v=>String(v.id)===r.dataset.le);if(x)openSheet(x)});
 function pkChart(host,E,dt){let c=0;const P=[{v:0}];E.forEach((e,i)=>{c+=e.amount;P.push({v:c,e,i:i+1})});
  const W=Math.max(200,host.clientWidth),Hh=host.clientHeight||240,L=4,R=42,T0=12,B=24;let mn=Math.min(...P.map(p=>p.v)),mx=Math.max(...P.map(p=>p.v));if(mn===mx){mn--;mx++}const pd=(mx-mn)*.1;mn-=pd;mx+=pd;
  const X=i=>L+(W-L-R)*i/(P.length-1),Y=v=>Hh-B-(Hh-B-T0)*(v-mn)/(mx-mn),f=v=>v.toFixed(1),n=P.length-1,stp=Math.max(1,Math.ceil(n/(W>640?12:W>380?8:6))),pts=P.map((p,i)=>f(X(i))+','+f(Y(p.v))).join(' ');
- host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="扑克累计波动曲线，明细见下表"><defs><linearGradient id="pkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6695f5" stop-opacity=".3"/><stop offset="1" stop-color="#6695f5" stop-opacity="0"/></linearGradient></defs>
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="扑克累计波动曲线，明细见下表"><defs><linearGradient id="pkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2997ff" stop-opacity=".3"/><stop offset="1" stop-color="#2997ff" stop-opacity="0"/></linearGradient></defs>
  ${niceTicks(mn,mx,5).map(v=>v+0===0?0:v).map(v=>`<line x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}" class="${v===0?'g0':'gx'}"/><text class="ax" x="${W-R+10}" y="${f(Y(v)+4)}">${kf(v||0)}</text>`).join('')}
- ${P.map((p,i)=>i&&(i-1)%stp===0?`<text x="${f(X(i))}" y="${Hh-6}" fill="#8a909c" font-size="11" text-anchor="middle">${i}</text>`:'').join('')}
- <polygon points="${f(X(0))},${Hh-B} ${pts} ${f(X(n))},${Hh-B}" fill="url(#pkG)"/><polyline points="${pts}" fill="none" stroke="#6695f5" stroke-width="2" stroke-linejoin="round"/>${endTag(f(X(n)),f(Y(P[n].v)),0,W,'var(--c1)')}
- <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#8a909c" stroke-dasharray="3 3" opacity="0"/><circle class="cc" r="5" fill="#6695f5" stroke="#16181d" stroke-width="2" opacity="0"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent"/></svg><div class="ctip" hidden></div>`;
+ ${P.map((p,i)=>i&&(i-1)%stp===0?`<text x="${f(X(i))}" y="${Hh-6}" fill="#98989d" font-size="11" text-anchor="middle">${i}</text>`:'').join('')}
+ <polygon points="${f(X(0))},${Hh-B} ${pts} ${f(X(n))},${Hh-B}" fill="url(#pkG)"/><polyline points="${pts}" fill="none" stroke="#2997ff" stroke-width="2" stroke-linejoin="round"/>${endTag(f(X(n)),f(Y(P[n].v)),0,W,'var(--c1)')}
+ <line class="cg" y1="${T0}" y2="${Hh-B}" stroke="#98989d" stroke-dasharray="3 3" opacity="0"/><circle class="cc" r="5" fill="#2997ff" stroke="#1c1c1e" stroke-width="2" opacity="0"/><rect class="ovr" x="${L}" y="${T0}" width="${W-L-R}" height="${Hh-B-T0}" fill="transparent"/></svg><div class="ctip" hidden></div>`;
  const q=x=>host.querySelector(x),svg=q('svg'),g=q('.cg'),cc=q('.cc'),tip=q('.ctip'),off=()=>{tip.hidden=true;g.setAttribute('opacity',0);cc.setAttribute('opacity',0)};
  q('.ovr').onpointerleave=()=>phUI.stay(host,off);q('.ovr').onpointerdown=q('.ovr').onpointermove=ev=>{phUI.live(host);const r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,i=Math.max(1,Math.min(n,Math.round((x-L)/(W-L-R)*n))),p=P[i],px=X(i),py=Y(p.v);
   g.setAttribute('x1',px);g.setAttribute('x2',px);g.setAttribute('opacity',1);cc.setAttribute('cx',px);cc.setAttribute('cy',py);cc.setAttribute('opacity',1);
@@ -1811,7 +1811,7 @@ function fillSet(){const row=(a,d,v)=>`<div class="set"><b>${a}</b><span class="
    S=norm(s);save();initUI();recalc();closeDr();fillPage();toast('已导入备份')}catch(x){alert('文件格式不正确')}};r.readAsText(f);e.target.value=''}}
 // ===== 重新计算 / 保存 =====
 function recalc(){tick();N=S.nw;fx=+N.fx||1;T=S.trades;TT=T.filter(isT);cost=T.filter(t=>!isT(t)).reduce((s,t)=>s+pn(t),0);CUR=S.currency||'USDT';syncUsd();
- WIN=S.redUp?'#f6525f':'#2ebd85';LOSS=S.redUp?'#2ebd85':'#f6525f';document.body.classList.toggle('redup',!!S.redUp);
+ WIN=S.redUp?'#ff453a':'#30d158';LOSS=S.redUp?'#30d158':'#ff453a';document.body.classList.toggle('redup',!!S.redUp);
  calcA();calcCap();fillTrOpts();fillNtOpts();buildLG()}
 function commit(msg){save();recalc();closeDr();fillPage();if(msg)toast(msg)}
 function setHide(v){hide=!!v;S.ui.hideMoney=hide;save();$('hide').classList.toggle('on',hide);fillPage()}
@@ -1954,7 +1954,7 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 .spill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:99px;background:var(--card2);color:var(--mute);font-size:13px;font-weight:600;white-space:nowrap;position:relative}
 .spill::after{content:"";position:absolute;inset:-7px -4px}
 .spill i{width:8px;height:8px;border-radius:50%;background:#2ebd85;flex:none}
-.spill.up i{background:var(--acc)}.spill.warn i{background:var(--warn)}.spill.warn{color:#ffe58a}
+.spill.up i{background:var(--acc)}.spill.warn i{background:var(--warn)}.spill.warn{color:#ffb340}
 .spill.busy i{background:none;border:2px solid var(--acc);border-right-color:transparent;width:11px;height:11px;animation:phSpin .8s linear infinite}
 @keyframes phSpin{to{transform:rotate(1turn)}}
 @keyframes phUp{from{transform:translateY(100%)}}
@@ -1965,15 +1965,15 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 #phBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:var(--card2);color:var(--mute);font-size:13px;line-height:1.6}
 #phBar .pt{flex:1 1 180px}#phBar .pb{display:flex;gap:8px;flex-wrap:wrap}
 #phBar button{min-height:40px;border:0;border-radius:99px;padding:0 15px;font-size:14px;font-weight:600;background:var(--card3);color:var(--ink)}
-#phBar button.pri{background:var(--win);color:#06210f}#phBar button[disabled]{opacity:.45}
-#phBar.stale{background:rgba(255,214,10,.14);color:#ffe58a}
+#phBar button.pri{background:var(--win);color:#fff}#phBar button[disabled]{opacity:.45}
+#phBar.stale{background:rgba(255,214,10,.14);color:#ffb340}
 #phBar.empty{min-height:calc(calc(var(--vh1)*100) - var(--st) - var(--sb));margin:0;padding:0 14px;background:none;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:stretch;text-align:center;gap:26px;max-width:420px;margin-inline:auto}
 #phBar.empty .pt{flex:none;font-size:14px}#phBar.empty h1{color:var(--ink);font-size:26px;margin:14px 0 8px}#phBar.empty .pt b{color:var(--ink)}
 #phBar.empty .pb{flex-direction:column;gap:10px}#phBar.empty .pb button{min-height:52px;font-size:17px;border-radius:16px}
 .phLogo{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto}
 
 /* 列表式「每一场」 */
-.pki{padding:13px 0;border-top:1px solid var(--line)}.pki:first-child{border-top:0}.pki .pn{font-size:14.5px;line-height:1.55;margin-top:4px;color:#d5d8de}.pki .ph1{display:flex;align-items:baseline;gap:6px}.pki .pa{margin-left:auto;font-size:17px;white-space:nowrap}
+.pki{padding:13px 0;border-top:1px solid var(--line)}.pki:first-child{border-top:0}.pki .pn{font-size:14.5px;line-height:1.55;margin-top:4px;color:#d1d1d6}.pki .ph1{display:flex;align-items:baseline;gap:6px}.pki .pa{margin-left:auto;font-size:17px;white-space:nowrap}
 #p-tr[data-v=a]>:is(.tb,.tc),#p-tr[data-v=b]>:is(.ta,.tc),#p-tr[data-v=c]>:is(.ta,.tb),#p-pk[data-v=a] #pkPg>section:has(.pkli),#p-pk[data-v=b] #pkPg>:not(:has(.pkli,.empty)){display:none!important}#p-pk[data-v=b] #pkPg>section{margin-top:0!important}
 .trow.flash{background:rgba(102,149,245,.22)}
 
@@ -1989,13 +1989,13 @@ body.phEmpty .page,body.phEmpty .top,body.phEmpty #fab,body.phEmpty .bnav,body.p
 #phLock.bad #lkDots,#phLock.bad #lkTxt{animation:phShake .38s}
 #lkPad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px;justify-content:center}
 #lkPad button{width:76px;height:76px;border:0;border-radius:50%;background:var(--card2);color:var(--ink);font-size:30px;font-weight:500;padding:0;display:grid;place-items:center}
-#lkPad button:active{background:#4a505c;opacity:1}
-#lkPad .f{background:none;font-size:24px}#lkPad .ok{background:var(--win);color:#06210f;font-weight:600}
+#lkPad button:active{background:#636366;opacity:1}
+#lkPad .f{background:none;font-size:24px}#lkPad .ok{background:var(--win);color:#fff;font-weight:600}
 #phLock.busy #lkPad{pointer-events:none;opacity:.45}
 #lkTxt{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:12px}
 #lkTxt input{width:100%;font-size:20px!important;text-align:center;letter-spacing:3px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);outline:none}
 #lkTxt input:focus{border-color:var(--acc)}
-#lkGo{border:0;border-radius:14px;min-height:50px;font-size:17px;font-weight:600;background:var(--win);color:#06210f}#lkGo[disabled]{opacity:.5}
+#lkGo{border:0;border-radius:14px;min-height:50px;font-size:17px;font-weight:600;background:var(--win);color:#fff}#lkGo[disabled]{opacity:.5}
 #phLock .la{display:flex;justify-content:center;gap:26px;margin-top:22px;min-height:44px}
 #phLock .la button{background:none;border:0;color:var(--acc);font-size:15px;min-height:44px;padding:0 6px}
 html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phShort #lkPad button{width:66px;height:66px;font-size:26px}html.phShort #lkDots{margin-bottom:18px}html.phShort #phLock .la{margin-top:10px}html.phShort #phLock .phLogo{display:none}
@@ -2006,21 +2006,21 @@ html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phSh
 .phSheet .hd{text-align:center;padding:0 10px 14px}.phSheet .hd b{display:block;font-size:16px}.phSheet .hd span{color:var(--mute);font-size:13px;line-height:1.5}
 .phL{border-radius:16px;overflow:hidden;background:var(--card2)}
 .phL button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0 16px;border:0;border-top:1px solid var(--line);background:none;font-size:16px;text-align:left}
-.phL button:first-child{border-top:0}.phL button::after{content:"›";color:var(--mute);font-size:20px}.phL button.dan{color:#ff6b60}.phL button:active{background:var(--card3);opacity:1}
+.phL button:first-child{border-top:0}.phL button::after{content:"›";color:var(--mute);font-size:20px}.phL button.dan{color:var(--loss)}.phL button:active{background:var(--card3);opacity:1}
 .phSheet .cxl{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:16px;background:var(--card2);font-size:16px;font-weight:600}
 .phAsk{display:grid;place-items:center;padding:30px}
 .phAsk .box{width:100%;max-width:320px;background:var(--card2);border-radius:20px;overflow:hidden;text-align:center;animation:phPop .2s var(--ease)}
 @keyframes phPop{from{transform:scale(.92);opacity:0}}
 .phAsk h3{margin:22px 20px 0;font-size:17px;line-height:1.45}.phAsk p{margin:8px 20px 0;color:var(--mute);font-size:14px;line-height:1.55;white-space:pre-line}
-.phAsk .bt{display:flex;margin-top:20px;border-top:1px solid #343944}.phAsk .bt button{flex:1;min-height:50px;border:0;background:none;font-size:17px;color:var(--acc)}
-.phAsk .bt button+button{border-left:1px solid #343944;font-weight:600}.phAsk .bt .dan{color:#ff6b60}
+.phAsk .bt{display:flex;margin-top:20px;border-top:1px solid #48484a}.phAsk .bt button{flex:1;min-height:50px;border:0;background:none;font-size:17px;color:var(--acc)}
+.phAsk .bt button+button{border-left:1px solid #48484a;font-weight:600}.phAsk .bt .dan{color:var(--loss)}
 .toast{top:calc(var(--st) + 60px);bottom:auto;z-index:10002;max-width:calc(calc(var(--vw1)*100) - 32px);width:max-content;padding:11px 18px;border-radius:16px;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translate(-50%,-14px);transition:opacity .2s,transform .25s var(--ease)}
 .toast.on{transform:translate(-50%,0)}
 #phOv{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);animation:phFade .18s}
 #phPull{position:fixed;left:50%;top:calc(var(--st) + 56px);z-index:11;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--card3);display:grid;place-items:center;opacity:0;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #phPull svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
 #phPull.go svg{animation:phSpin .7s linear infinite}
-#phNew{position:fixed;left:50%;top:calc(var(--st) + 62px);transform:translateX(-50%);z-index:13;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--acc);color:#0d0e11;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:phFade .2s}
+#phNew{position:fixed;left:50%;top:calc(var(--st) + 62px);transform:translateX(-50%);z-index:13;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--acc);color:#000;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:phFade .2s}
 .need{border-color:var(--loss)!important;box-shadow:0 0 0 3px rgba(246,82,95,.2)}
 .fxbtn{display:none}
 .prow{padding:14px 0;border-bottom:1px solid var(--line)}.prow b{display:block}
@@ -2068,7 +2068,7 @@ html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phSh
  /* 按键大小：手指点得到 */
  .btn{min-height:42px;padding:0 18px;font-size:15px}.pill{min-height:40px;padding:0 15px;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
  a.pill{display:flex!important;min-height:44px}
- .seg{padding:3px}.seg button{min-height:36px;padding:0 13px;font-size:14px}.seg button.on{background:#3d4350;color:var(--ink);font-weight:600}
+ .seg{padding:3px}.seg button{min-height:36px;padding:0 13px;font-size:14px}.seg button.on{background:#636366;color:var(--ink);font-weight:600}
  .ptab{display:flex;margin-bottom:12px}.ptab button{flex:1;min-height:38px;font-size:15px}
  .lnk{font-size:15px;min-height:44px;padding:0 6px;margin:-10px -6px}.rdft .lnk,.rref .lnk{margin:0;padding:0}
  .rref{gap:0 16px}.rref .lnk{font-size:13px;min-height:36px}
@@ -2101,7 +2101,7 @@ html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phSh
  :is(#nwTbl,#lgTbl) :is(th,td){border:0;padding:0;background:none!important}
  :is(#nwTbl,#lgTbl) :is(th,td):nth-child(1){flex:0 0 17%;font-size:15px;font-weight:600}
  :is(#nwTbl,#lgTbl) :is(th,td):nth-child(5),:is(#nwTbl,#lgTbl) :is(th,td):nth-child(6){flex:0 0 24%}:is(#nwTbl,#lgTbl) :is(th,td):nth-child(7){flex:0 0 29%}
- :is(#nwTbl,#lgTbl) td:nth-child(n+5):nth-child(-n+7){font-size:15px;line-height:50px;font-weight:500}:is(#nwTbl,#lgTbl) td:nth-child(5) span,:is(#nwTbl,#lgTbl) td:nth-child(6){color:#c9ccd3}:is(#nwTbl,#lgTbl) td:nth-child(7),:is(#nwTbl,#lgTbl) td:nth-child(7) b{font-size:16px;font-weight:600}
+ :is(#nwTbl,#lgTbl) td:nth-child(n+5):nth-child(-n+7){font-size:15px;line-height:50px;font-weight:500}:is(#nwTbl,#lgTbl) td:nth-child(5) span,:is(#nwTbl,#lgTbl) td:nth-child(6){color:#d1d1d6}:is(#nwTbl,#lgTbl) td:nth-child(7),:is(#nwTbl,#lgTbl) td:nth-child(7) b{font-size:16px;font-weight:600}
  :is(#nwTbl,#lgTbl) thead tr{height:34px}:is(#nwTbl,#lgTbl) th:nth-child(n){font-size:12.5px;font-weight:500}:is(#nwTbl,#lgTbl) th:nth-child(-n+4):not(:first-child),:is(#nwTbl,#lgTbl) th:nth-child(8){display:none}
  :is(#nwTbl,#lgTbl) tr[data-m]::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:2px;border:solid var(--mute);border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
  :is(#nwTbl,#lgTbl) td:nth-child(2),:is(#nwTbl,#lgTbl) td:nth-child(3),:is(#nwTbl,#lgTbl) td:nth-child(4),:is(#nwTbl,#lgTbl) td:nth-child(8){display:none;order:9;flex:0 0 25%;text-align:center;font-size:14.5px;font-weight:600;line-height:1.35;padding:9px 0;margin-bottom:12px;background:var(--card2)!important}
@@ -2111,8 +2111,8 @@ html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phSh
  :is(#nwTbl,#lgTbl) td.go{display:none;order:10;flex:0 0 100%;text-align:center;margin-top:-10px}:is(#nwTbl,#lgTbl) td.go button{width:100%;min-height:44px;border:0;background:none;color:var(--acc);font-size:14px}
  body.phMon :is(#nwTbl,#lgTbl) tr td:not(.go),:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td,:is(#nwTbl,#lgTbl):not(.shut) tr.cur td{display:block}
  :is(#nwTbl,#lgTbl):not(.shut) tr.cur::after,body.phMon :is(#nwTbl,#lgTbl) tr[data-m]::after{transform:translateY(2px) rotate(225deg)}
- :is(#nwTbl,#lgTbl) tr.sum{border-top:1px solid #4a505c}:is(#nwTbl,#lgTbl) tr.avg td:nth-child(1) small{font-size:11px;line-height:1.2;color:var(--mute)}:is(#nwTbl,#lgTbl) tr.avg td:nth-child(1){line-height:1.25;color:var(--ink)}
- :is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.win:nth-child(n+3):not(:nth-child(5)){color:var(--win)}:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.loss:nth-child(n+3):not(:nth-child(6)){color:var(--loss)}:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td:nth-child(5){color:#c9ccd3}
+ :is(#nwTbl,#lgTbl) tr.sum{border-top:1px solid #636366}:is(#nwTbl,#lgTbl) tr.avg td:nth-child(1) small{font-size:11px;line-height:1.2;color:var(--mute)}:is(#nwTbl,#lgTbl) tr.avg td:nth-child(1){line-height:1.25;color:var(--ink)}
+ :is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.win:nth-child(n+3):not(:nth-child(5)){color:var(--win)}:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.loss:nth-child(n+3):not(:nth-child(6)){color:var(--loss)}:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td:nth-child(5){color:#d1d1d6}
  .monAll{font-size:13.5px!important}
 
  /* 交易记录 */
@@ -2127,7 +2127,7 @@ html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phSh
  .fbar{gap:8px;margin-bottom:10px}.fbar .inp[type=search]{flex:1 1 calc(100% - 130px)!important}
  .fxbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:15px;white-space:nowrap}
  .fxbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
- .fxbtn b{min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#0d0e11;font-size:12px;line-height:18px;text-align:center;padding:0 4px}.fxbtn b:empty{display:none}.fo>.fbar .fxbtn,.fo.fbar .fxbtn{border-color:var(--acc);color:var(--acc)}
+ .fxbtn b{min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#000;font-size:12px;line-height:18px;text-align:center;padding:0 4px}.fxbtn b:empty{display:none}.fo>.fbar .fxbtn,.fo.fbar .fxbtn{border-color:var(--acc);color:var(--acc)}
  #trBox .fbar{row-gap:10px}#trBox .fbar>.seg,#trBox .fbar>select{display:none}#trBox.fo .fbar>.seg{display:flex;flex:1 1 100%}#trBox.fo .fbar>select{display:block;flex:1 1 45%}
  #trBox .seg button{flex:1;padding:0 4px}#fCnt{flex:1 1 100%}
  #trBox .fbar>#fQ{order:-3}#trBox .fbar>.fxbtn{order:-2}
@@ -2166,7 +2166,7 @@ html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phSh
  .lsum{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
  .fbar #lgTf{display:flex;flex:1 1 100%}.fbar #lgTf button{flex:1;padding:0}.fbar #lgQ{flex:1 1 100%!important}
  .le .ci{width:38px;height:38px;font-size:18px}.le{grid-template-columns:38px minmax(0,1fr) auto}.le .nt{font-size:15.5px}.le .a{font-size:16px}
- #lgL .le{gap:1px 12px;padding:12px 2px}#lgL .le>div{display:contents}#lgL .le .ci{grid-area:1/1/span 3;align-self:start}#lgL .le .nt{grid-area:1/2}#lgL .le .a{grid-area:1/3}#lgL .le .lbl{grid-area:2/2/3/4}#lgL .le .nn{grid-area:3/2/4/4;margin-top:3px;font-size:14px;line-height:1.5;color:#c9ccd3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ #lgL .le{gap:1px 12px;padding:12px 2px}#lgL .le>div{display:contents}#lgL .le .ci{grid-area:1/1/span 3;align-self:start}#lgL .le .nt{grid-area:1/2}#lgL .le .a{grid-area:1/3}#lgL .le .lbl{grid-area:2/2/3/4}#lgL .le .nn{grid-area:3/2/4/4;margin-top:3px;font-size:14px;line-height:1.5;color:#d1d1d6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
  .rc .pill{min-height:38px}.mini{grid-template-columns:1fr 1fr}.mini .fi{padding:8px 12px}
  .slL{animation:phSlL .22s var(--ease)}.slR{animation:phSlR .22s var(--ease)}
  @keyframes phSlL{from{transform:translateX(26px);opacity:.2}}@keyframes phSlR{from{transform:translateX(-26px);opacity:.2}}
@@ -2180,7 +2180,7 @@ html.phShort #lkPad{grid-template-columns:repeat(3,66px);gap:10px 22px}html.phSh
  .drawer{top:auto;bottom:var(--kb);height:auto;min-height:min(calc(var(--vh1)*46),var(--vvh));max-height:calc(var(--vvh) - var(--st) - 14px);padding:0 16px calc(20px + var(--sb));border:0;overscroll-behavior:contain;visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}
  .drawer{scroll-padding:76px 0 84px}.drawer.on{visibility:visible;transition:transform .3s var(--ease),visibility 0s}
  .dh,.shh,.mp-head{touch-action:none}.dh{position:sticky;top:0;z-index:6;margin:0 -16px 8px;padding:22px 16px 10px;background:var(--card)}.dh h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .dh::before,.shh::before,.mpick::before,.ddmenu::before,.phSheet .pnl::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:#4a505c}
+ .dh::before,.shh::before,.mpick::before,.ddmenu::before,.phSheet .pnl::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:#636366}
  .dfoot{position:sticky;bottom:0;z-index:5;margin:16px -16px 0!important;padding:10px 16px calc(12px + var(--sb));background:var(--card);border-top:1px solid var(--line)}
  .drawer:has(.dfoot){padding-bottom:0}
  html.phKb .dfoot{padding-bottom:10px}
@@ -2227,7 +2227,7 @@ html.phSlim .top h1{font-size:21px}html.phSlim .spill{padding:0 9px}html.phSlim 
    颜色：红绿表示盈亏，也用来分收入（绿）和支出（红）；--pri 只给主要按键和选中；--acc 给链接和曲线；--c2 目前没用
    字号：34 主数字 / 26 页名 / 20 次数字 / 17 标题 / 15 正文 / 13 说明 / 11.5 坐标
    字重：只有 400 / 500 / 600　　间距：4 的倍数　　分组：先用留白和细线，不再框里套框 */
-:root{--bg:#0c0d10;--card:#15171c;--card2:#1f2229;--card3:#2a2e37;--ink:#f3f4f6;--ink2:#c3c8d1;--mute:#8b919d;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.2);--pri:#3d6bf0;--c1:#6695f5;--c2:#d08430;--r:16px}
+:root{--bg:#0c0d10;--card:#15171c;--card2:#1f2229;--card3:#3a3a3c;--ink:#f3f4f6;--ink2:#c3c8d1;--mute:#8b919d;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.2);--pri:#3d6bf0;--c1:#6695f5;--c2:#d08430;--r:16px}
 @media(max-width:1000px){
  html,body{line-height:1.45}
  b,strong,h1,h2,h3,h4{font-weight:600}
@@ -2252,7 +2252,7 @@ html.phSlim .top h1{font-size:21px}html.phSlim .spill{padding:0 9px}html.phSlim 
  .bar{height:6px;background:var(--card3)}.bar b{background:var(--c1)}
 
  /* 分段：卡片里的用小滑块，整页的用下划线，层级不混 */
- .seg{background:var(--card2);border-radius:11px}.seg button{border-radius:9px;font-weight:500}.seg button.on{background:#3a3f4b;font-weight:600}
+ .seg{background:var(--card2);border-radius:11px}.seg button{border-radius:9px;font-weight:500}.seg button.on{background:#48484a;font-weight:600}
  .ptab{background:none;border-radius:0;padding:0;gap:24px;border-bottom:1px solid var(--line);margin:0 0 12px}
  .ptab button{flex:none;min-height:44px;padding:0;font-size:16px;border-radius:0;position:relative}
  .ptab button.on{background:none;color:var(--ink)}.ptab button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
@@ -2268,7 +2268,7 @@ html.phSlim .top h1{font-size:21px}html.phSlim .spill{padding:0 9px}html.phSlim 
 
  /* 图表 */
  .gx{stroke:rgba(255,255,255,.06)}.g0{stroke:rgba(255,255,255,.24)}.ax{fill:var(--mute);font-size:11.5px}
- .ctip{background:#2a2e37;border:0;border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.ctip b{color:var(--ink);font-weight:600}
+ .ctip{background:#3a3a3c;border:0;border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.ctip b{color:var(--ink);font-weight:600}
  .cvl{background:rgba(255,255,255,.3)}
  .k1,.k2{font-size:10px}.k1{color:var(--win)}.k2{color:var(--loss)}
 
@@ -2348,6 +2348,110 @@ html.phSlim .top h1{font-size:21px}html.phSlim .spill{padding:0 9px}html.phSlim 
  :is(#nwTbl,#lgTbl) td:nth-child(2),:is(#nwTbl,#lgTbl) td:nth-child(5) span.win,:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.win:nth-child(5){color:var(--win)!important}:is(#nwTbl,#lgTbl) td:nth-child(5) span.loss,:is(#nwTbl,#lgTbl) tr:is(.sum,.avg) td.loss:nth-child(5),:is(#nwTbl,#lgTbl) td:nth-child(6){color:var(--loss)!important}
  .bnav a{font-size:11px}.ni .nil{opacity:1;color:var(--mute)}.mp-m.sel small,.mp-m.sel small.win,.mp-m.sel small.loss,#lgPick .mp-m.sel small{color:#fff!important}
 }
+/* ===== 手机版外观：Apple Store 风格（盖在 phone_theme.css 上面，跟 apple_desk.css 同一套颜色）===== */
+:root{color-scheme:dark;--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--card3:#3a3a3c;--ink:#f5f5f7;--ink2:#d1d1d6;--mute:#98989d;--line:#2f2f32;--line2:#48484a;--win:#30d158;--loss:#ff453a;--winf:#30d158;--lossf:#ff453a;--acc:#2997ff;--pri:#0071e3;--c1:#2997ff;--c2:#ff9f0a;--warn:#ff9f0a;--r:22px}
+body.redup{--win:#ff453a;--loss:#30d158;--winf:#ff453a;--lossf:#30d158}
+::selection{background:rgba(41,151,255,.45)}
+.tip,#phBar.stale{background:rgba(255,159,10,.15);color:#ffb340}
+.phOv,#phOv,.phSheet,.phAsk,.ov,.shw{background:rgba(0,0,0,.6)}
+#phPull{background:#3a3a3c;box-shadow:0 4px 16px rgba(0,0,0,.14)}#phNew{background:var(--pri);color:#fff;box-shadow:0 8px 24px rgba(0,113,227,.35)}
+.toast{background:rgba(72,72,74,.95);color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.need{box-shadow:0 0 0 3px rgba(255,59,48,.18)}.trow.flash{background:rgba(41,151,255,.2)}
+#lkPad button{background:#2c2c2e;box-shadow:none}#lkPad .f{background:none;box-shadow:none}#lkPad button:active{background:#636366}#lkTxt input{background:#1c1c1e;border-color:var(--line2)}
+#lkDots i{border-color:#86868b}.phL{background:#000}.phSheet .cxl,.phAsk .box{background:#2c2c2e}.phSheet .cxl{background:#2c2c2e;color:var(--acc)}
+.spill i{background:#30d158}
+@media(max-width:1000px){
+ /* 大标题：往下滑会缩小，像 iPhone 自带的 App */
+ .top{background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}html.phScr .top{border-color:rgba(255,255,255,.1)}
+ .top h1{font-size:34px;letter-spacing:-.6px;transform-origin:0 60%;transition:transform .28s var(--ease)}html.phScr .top h1{transform:scale(.65)}
+ .hic{color:var(--ink)}body.phHide #phEye{color:var(--acc)}
+
+ .card,.kpis{box-shadow:none}.card{padding:20px}.kpis{padding:6px 20px}#nwK{padding:20px 20px 8px}.kpis.k6{padding:6px 20px}
+ .hero.card{box-shadow:none;background:none;padding:2px 2px 6px}
+ .ch h2,#nwK::before{font-size:20px;letter-spacing:-.2px}.ch h2+.lbl{font-size:20px;font-weight:600;color:#86868b;line-height:1.3;letter-spacing:-.2px}.ch{gap:6px 8px;margin-bottom:14px}
+ .hero h2{font-size:17px;font-weight:600;color:var(--ink)}.big{font-size:52px;letter-spacing:-1.8px}.big *{letter-spacing:0}
+ .hero .seg button.on{background:#3a3a3c;box-shadow:none}
+
+ /* 按键：蓝色药丸 */
+ .btn{border-radius:99px;font-weight:500}.btn.ghost,.pill{background:var(--card3);color:var(--ink)}.card .pill,.card .btn.ghost{background:var(--card2)}.pill{border-radius:99px}.pill.on{background:#636366;color:#fff}
+ .fab{background:rgba(0,113,227,.92);box-shadow:0 8px 24px rgba(0,113,227,.32)}
+ .seg,.ptab{background:#2c2c2e;border-radius:12px}.seg button{color:var(--ink);border-radius:10px}.seg button.on{background:#636366;color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+ .ptab{padding:3px;gap:0;border:0;margin:2px 0 14px}.ptab button{flex:1;min-height:42px;font-size:15px;border-radius:10px}.ptab button.on{background:#636366;color:#fff}.ptab button.on::after{display:none}
+ .hero .seg{background:none}
+ .tag{background:var(--card3);color:var(--ink2)}.tag.dirl,.tag.dirs{color:var(--ink2);background:var(--card3)}.tag.l{color:var(--win);background:rgba(48,209,88,.17)}.tag.s{color:var(--loss);background:rgba(255,69,58,.17)}.tag.a{color:var(--acc);background:rgba(41,151,255,.17)}
+ .yn.y{color:var(--win)}.yn.n{color:var(--loss)}
+ .chip{background:var(--card2);color:var(--ink);border-radius:99px}.chip.on{background:rgba(41,151,255,.15);box-shadow:inset 0 0 0 1.5px var(--pri);color:var(--acc)}
+ .drg button.mid{background:rgba(41,151,255,.22)}.fxbtn{background:var(--card2);border-radius:99px;padding:0 13px}.inp,.fi{background-color:#2c2c2e;border-color:var(--line2);border-radius:13px}.fbar .inp[type=search]{background:var(--card2);border-color:transparent;border-radius:99px;padding:8px 14px;text-overflow:ellipsis}.fi:focus,.inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(0,113,227,.16)}
+ .fxbtn b{background:var(--pri);color:#fff}
+
+ /* 图表 */
+ .gx{stroke:#2a2a2c}.g0{stroke:#48484a}.cvl{background:#636366}.k1{color:var(--winf)}.k2{color:var(--lossf)}
+ .ctip{background:rgba(58,58,60,.95);color:var(--ink2);box-shadow:0 6px 24px rgba(0,0,0,.5);border-radius:14px}
+ .bar,.hb>.t{background:var(--card3)}.bar b{background:var(--pri)}.hb .t b[style*="--win"]{background:var(--winf)!important}.hb .t b[style*="--loss"]{background:var(--lossf)!important}.hb .t b[style*="--acc"]{background:var(--pri)!important}.pkr i.w{background:var(--winf)}.pkr i.l{background:var(--lossf)}#pkM [style*="--win"]{fill:var(--winf)!important}#pkM [style*="--loss"]{fill:var(--lossf)!important}
+ .wl b:nth-child(1){background:var(--winf)}.wl b:nth-child(2){background:#8e8e93}.wl b:nth-child(3){background:var(--lossf)}
+
+ /* 日历 */
+ .d{background:var(--card2);border-radius:12px}.d.x{background:none}.d .n{color:var(--mute)}.d:has(.p) .n{color:var(--ink2)}.d .p{color:var(--ink)}.d.today{outline:2px solid var(--pri);outline-offset:-2px}
+ #trMon tr.cur td,.ntb tr.mon td{background:var(--card2)}
+ .mgh,.rgh{background:rgba(28,28,30,.94)}
+ .tbl tr.sum td{border-color:#636366}
+
+ #ct{padding:0 18px;min-height:40px}#lgMs .mwrap>button{box-shadow:none}.mp-m.sel{outline:none}
+
+ /* 弹窗 */
+ .drawer,.sh,.mpick:not([hidden]),#lgPick:not([hidden]),.ddmenu:not([hidden]),.phSheet .pnl{border-radius:28px 28px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.6)}.dh h3{font-size:24px;letter-spacing:-.3px}
+ .x{background:var(--card3);color:var(--ink2)}.mp-m,#lgPick .mp-m{background:var(--card2)}.mp-m.sel,#lgPick .mp-m.sel{background:var(--pri)}
+ .kp{background:#242426}.kr1 input{color:var(--ink)}.keys{background:var(--line)}.keys button{background:#1c1c1e}.keys button:active{background:var(--card3)}.keys .done{background:var(--pri);color:#fff}.chipsel{background-color:#2c2c2e}
+ .ssec{background:var(--card2);border-radius:18px;padding:16px}.ssec .pill{background:#48484a}.srr div{background:#3a3a3c}.ssec :is(.fi,.inp,textarea){background-color:#3a3a3c}.pm,.ssec .pm{background:var(--card3)}
+ .stxt.sfix,.fixbox,.rdfix{background:rgba(41,151,255,.13);border:0;border-radius:16px}.rdfix.none{background:var(--card2)}.sfill{background:#3a3a3c;border-color:var(--line2);border-radius:99px}
+ .rdtt h2{font-size:30px;letter-spacing:-.5px}
+ .lsum b{letter-spacing:-.4px}.le .ci,.rki .ci{background-clip:padding-box}
+
+ .bnav a.on,.bnav a.hot{color:var(--acc)}
+ body::after{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6) 45%,rgba(0,0,0,.88))}
+}
+
+/* ===== Apple 手感：共用 ===== */
+:root{--soft:cubic-bezier(.32,.72,0,1);--spr2:cubic-bezier(.3,1.3,.5,1)}
+@supports(transition-timing-function:linear(0,1)){:root{--spr2:linear(0,.02 2%,.24 8%,.58 16%,.86 24%,1.01 32%,1.045 40%,1.04 48%,1.015 60%,1.002 72%,1)}}
+/* 选中块是一整块，会滑过去 */
+.seg button,.ptab button{position:relative;z-index:1;-webkit-tap-highlight-color:transparent}
+.seg button.on:not(#_),.ptab button.on:not(#_){background:none;box-shadow:none;z-index:0;isolation:isolate}
+.seg button.on::before,.ptab button.on::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;background:var(--th,#636366);box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 .5px 0 rgba(255,255,255,.14);z-index:-1;transition:scale .3s var(--spr2)}
+.seg button.on:active::before,.ptab button.on:active::before{scale:.95}
+.hero .seg{--th:#3a3a3c}
+/* 数字等宽，翻动时不跳 */
+.big,.v,.num,.lsum b,#calS{font-variant-numeric:tabular-nums lining-nums}
+/* 圆环头是圆的 */
+#ring circle{stroke-linecap:round}
+@keyframes apPop{from{opacity:0;transform:scale(.9) translateY(-6px)}}
+@keyframes apSheet{from{opacity:0;transform:scale(.94) translateY(18px)}}
+
+/* ===== Apple 手感：手机版 ===== */
+@media(max-width:1000px){
+ /* 顶部没有硬边：内容往上滑时慢慢化掉 */
+ .top,html.phScr .top{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+ .top::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-22px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.94) 74%,rgba(0,0,0,.62) 86%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent);opacity:0;transition:opacity .25s}
+ html.phScr .top::before{opacity:1}
+ /* 月份、选单：悬浮的玻璃面板，四边都离开屏幕 */
+ .mpick:not([hidden]),#lgPick:not([hidden]),.ddmenu:not([hidden]){left:8px;right:8px;bottom:calc(var(--kb) + max(8px,var(--sb) - 14px));border-radius:34px;padding-bottom:18px;background:rgba(44,44,47,.8);-webkit-backdrop-filter:blur(34px) saturate(1.8);backdrop-filter:blur(34px) saturate(1.8);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.18);animation:apUp .46s var(--soft)}
+ .phSheet .pnl{left:8px;right:8px;bottom:max(8px,calc(var(--sb) - 14px));border-radius:34px;padding-bottom:14px;background:rgba(44,44,47,.86);-webkit-backdrop-filter:blur(34px) saturate(1.8);backdrop-filter:blur(34px) saturate(1.8);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.18);animation:apUp .46s var(--soft)}
+ .mp-m,#lgPick .mp-m,.phL,.phSheet .cxl,.mpick .pill,#lgPick .pill{background:rgba(120,120,128,.26)}.mp-m.sel,#lgPick .mp-m.sel{background:var(--pri)}
+ /* 大弹窗：iPhone 的升起曲线，边缘有一条很细的光 */
+ .drawer{transition:transform .46s var(--soft),visibility 0s .46s}.drawer.on{transition:transform .5s var(--soft),visibility 0s}.shw{transition:opacity .25s,visibility 0s .42s}.shw.on{transition:opacity .25s,visibility 0s}.sh{transition:transform .46s var(--soft)}
+ .drawer,.sh{border-radius:36px 36px 0 0;box-shadow:0 -10px 50px rgba(0,0,0,.6),inset 0 .5px 0 rgba(255,255,255,.2)}
+ #lgMs .mwrap>button::before{display:none}
+ /* 顶部两颗按键：玻璃圆钮 */
+ .hic{position:relative;isolation:isolate}.hic::before{content:"";position:absolute;inset:3px;border-radius:50%;background:rgba(120,120,128,.24);box-shadow:inset 0 .5px 0 rgba(255,255,255,.2);z-index:-1;transition:scale .3s var(--spr2),background .2s}.hic:active::before{scale:1.12;background:rgba(120,120,128,.42)}
+ /* 按下去的手感 */
+ .btn,.pill,.chip,.fxbtn,.x,.mp-m{transition:transform .32s var(--spr2),background .2s,opacity .15s}.btn:active,.pill:active,.chip:active,.fxbtn:active,.x:active{transform:scale(.94);opacity:1}
+ .trow:active,.le:active,.acc:active,.pki:active,.ni:active,.dayx:active{transform:scale(.982);background:rgba(120,120,128,.16);border-radius:14px;transition-duration:.08s;transition-delay:.09s}.d[data-d]:active{transform:scale(.94);transition-delay:.12s}
+ .le{position:relative}.le+.le::before{content:"";position:absolute;left:50px;right:0;top:0;height:1px;background:var(--line)}
+ /* 提示从灵动岛下面弹出来 */
+ .toast{border-radius:26px;background:rgba(30,30,32,.86);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.2);transform:translate(-50%,-46px) scale(.5,.6);transition:opacity .2s,transform .5s var(--spr2)}.toast.on{transform:translate(-50%,0)}
+}
+@keyframes apUp{from{transform:translateY(calc(100% + 40px))}}
+@media(prefers-reduced-transparency:reduce){.mpick,.ddmenu,.phSheet .pnl,.toast{background:#2c2c2e!important}}
 </style>
 <script>
 /* ===== 手机 App 外壳：切页、弹窗、手势、确认框、键盘 ===== */
@@ -2649,7 +2753,7 @@ window.phUI=(function(){
       if(!ST.base){bar.className=syE?'stale':'';bar.innerHTML=`<div class="pt">${m}</div><div class="pb"><button data-ph="sync">再试一次</button><button data-ph="more">更多</button></div>`}
       setDraw(m);return}
     phUI.pill('');bar.hidden=false;
-    if(!KEY||!ST||!ST.base){bar.className='empty';const h=SEC&&!KEY?'<div class="pt">已上锁</div>':`<div class="pt"><svg class="phLogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2027"/><g stroke-linecap="round" stroke-width="16"><path stroke="#f6525f" d="M136 214v164"/><path stroke="#2ebd85" d="M256 160v172M376 104v176"/></g><rect x="106" y="250" width="60" height="92" rx="12" fill="#f6525f"/><rect x="226" y="196" width="60" height="100" rx="12" fill="#2ebd85"/><rect x="346" y="138" width="60" height="104" rx="12" fill="#2ebd85"/><rect x="96" y="414" width="320" height="16" rx="8" fill="#4a505c"/></svg><h1>交易日志</h1>电脑先在「设置 → 手机同步」生成 <b>手机配对.json</b>，再点「配对电脑」选它<br>（OneDrive › Documents › TradingJournal）</div><div class="pb"><button class="pri" data-ph="pair">配对电脑</button><button data-ph="open">打开数据文件</button></div>`;
+    if(!KEY||!ST||!ST.base){bar.className='empty';const h=SEC&&!KEY?'<div class="pt">已上锁</div>':`<div class="pt"><svg class="phLogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1b2027"/><g stroke-linecap="round" stroke-width="16"><path stroke="#ff453a" d="M136 214v164"/><path stroke="#30d158" d="M256 160v172M376 104v176"/></g><rect x="106" y="250" width="60" height="92" rx="12" fill="#ff453a"/><rect x="226" y="196" width="60" height="100" rx="12" fill="#30d158"/><rect x="346" y="138" width="60" height="104" rx="12" fill="#30d158"/><rect x="96" y="414" width="320" height="16" rx="8" fill="#636366"/></svg><h1>交易日志</h1>电脑先在「设置 → 手机同步」生成 <b>手机配对.json</b>，再点「配对电脑」选它<br>（OneDrive › Documents › TradingJournal）</div><div class="pb"><button class="pri" data-ph="pair">配对电脑</button><button data-ph="open">打开数据文件</button></div>`;
       if(bar._h!==h)bar.innerHTML=bar._h=h;return}
     bar._h='';const n=cnt(),meta=ST.meta||{},hrs=meta.loadedAt?(Date.now()-meta.loadedAt)/3600000:0,stale=hrs>=12;
     bar.className=stale?'stale':'';
@@ -2771,6 +2875,41 @@ window.phUI=(function(){
   }
   else{if(SEC){LS.del('tj-sec');SEC=null}phoneUpd()}
 })();
+</script>
+<script>
+/* ===== Apple 手感（电脑版、手机版共用）=====
+   只加动作，不改内容：选中块会滑、数字会翻、图表会画出来、卡片依次浮起
+   只在用户点了或换页时才动；后台同步刷新不动；系统开了「减弱动态效果」就全部不动 */
+(()=>{const D=document,RM=matchMedia('(prefers-reduced-motion:reduce)'),SOFT='cubic-bezier(.32,.72,0,1)';
+let SPR=SOFT;try{if(CSS.supports('transition-timing-function','linear(0,1)'))SPR='linear(0,.02 2%,.24 8%,.58 16%,.86 24%,1.01 32%,1.045 40%,1.04 48%,1.015 60%,1.002 72%,1)'}catch(e){}
+const an=(e,k,o)=>{if(RM.matches||!e||!e.animate)return;try{return e.animate(k,Object.assign({easing:SOFT},o))}catch(x){}};
+const page=()=>D.querySelector('.page:not([hidden])'),seen=e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight+60&&r.right>0&&r.left<innerWidth+60};
+const NUM='.big,.kpi .v,.lsum b,.st .v,.dbox .v,#calS,#wr,#wrs,#ttl',LINE='.page svg polyline,.bigw svg polyline',BAR='#chB rect,#pkM path',HB='.hb .t b,.bar b,.pkr i,.wl b';
+const all=s=>[...D.querySelectorAll(s)];
+/* 折线画出来，底色跟着淡入 */
+function line(p,i){let L;try{L=p.getTotalLength()}catch(e){return}if(!L)return;an(p,[{strokeDasharray:`${L} ${L}`,strokeDashoffset:L},{strokeDasharray:`${L} ${L}`,strokeDashoffset:0}],{duration:700,delay:i*60,fill:'backwards',easing:'cubic-bezier(.4,0,.1,1)'});
+ const s=p.ownerSVGElement;if(i||!s)return;s.querySelectorAll('polygon').forEach(g=>an(g,[{opacity:0},{opacity:1}],{duration:520,delay:260,fill:'backwards'}));s.querySelectorAll('circle').forEach(g=>an(g,[{opacity:0},{opacity:1}],{duration:220,delay:540,fill:'backwards'}))}
+/* 柱子从基线长出来 */
+function bar(b,i){if(/transparent/.test(b.getAttribute('fill')||''))return;const neg=/--loss/.test(b.getAttribute('style')||'')&&b.tagName==='path';b.style.transformBox='fill-box';b.style.transformOrigin=neg?'50% 0':'50% 100%';an(b,[{transform:'scaleY(0)'},{transform:'none'}],{duration:620,delay:Math.min(i,14)*22,fill:'backwards',easing:SPR})}
+function hbar(b,i){b.style.transformOrigin=b.matches('.pkr i.l')?'100% 50%':'0 50%';an(b,[{transform:'scaleX(0)'},{transform:'none'}],{duration:700,delay:Math.min(i,10)*30,fill:'backwards'})}
+const ring=()=>all('#ring circle').slice(1).forEach(c=>{const d=getComputedStyle(c).strokeDasharray;if(d&&d!=='none')an(c,[{strokeDasharray:'0 999'},{strokeDasharray:d}],{duration:440})});
+/* 换页：卡片依次浮起，图表画出来。不在最上面、或卡片很高时只淡入，免得「跳到某一笔」量错位置 */
+function enter(){const p=page();if(!p||RM.matches)return;let i=0;p.querySelectorAll('.card,.kpis>.kpi,.kpis').forEach(e=>{if(!seen(e)||(e.parentElement.closest('.card'))||(e.matches('.kpis')&&!getComputedStyle(e).backgroundColor.match(/rgb\(/)))return;an(e,scrollY>4||e.offsetHeight>innerHeight?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,delay:Math.min(i++,6)*22,fill:'backwards'})});
+ draw(new Set())}
+function draw(old){const f=(s,fn)=>{let i=0,svg=null;all(s).forEach(e=>{if(old.has(e)||!seen(e))return;const o=e.ownerSVGElement;if(o&&fn===line&&o!==svg){svg=o;i=0}fn(e,i++)})};f(LINE,line);f(BAR,bar);f(HB,hbar);if(!old.has(D.querySelector('#ring circle')))ring()}
+/* 选中块滑过去（分段按键和电脑版顶部菜单） */
+const GRP='.seg,.ptab,aside',on=g=>g&&[...g.children].find(e=>e.classList.contains('on'));
+function slide(g,a){const b=on(g);if(!b||!a||(a.l===b.offsetLeft&&a.w===b.offsetWidth)||Math.abs(a.t-b.offsetTop)>4)return;
+ an(b,[{transform:`translateX(${a.l-b.offsetLeft}px)`,width:a.w+'px'},{transform:'none',width:b.offsetWidth+'px'}],{duration:460,easing:SPR,pseudoElement:'::before'})}
+const val=t=>{const m=String(t).replace(/[,，\s]/g,'').replace('−','-').match(/-?\d+(\.\d+)?/);return m?+m[0]:0};
+D.addEventListener('click',e=>{if(RM.matches||!e.target.closest)return;const g=e.target.closest(GRP),gs=all(GRP),gi=gs.indexOf(g),o=on(g),a=o&&{l:o.offsetLeft,t:o.offsetTop,w:o.offsetWidth};
+ const n0=all(NUM).map(x=>x.textContent),old=new Set(all(LINE+','+BAR+','+HB+',#ring circle')),pg=page();
+ requestAnimationFrame(()=>{if(g)slide(g.isConnected?g:all(GRP)[gi],a);if(page()!==pg)return;
+  const N=all(NUM);if(N.length===n0.length)N.forEach((x,i)=>{if(x.textContent===n0[i]||!seen(x))return;const up=val(x.textContent)>=val(n0[i])?1:-1;an(x,[{opacity:0,transform:`translateY(${up*.42}em)`},{opacity:1,transform:'none'}],{duration:340,easing:SPR})});
+  draw(old)})},true);
+let last=null,q=0;const chk=()=>{const p=page();if(p===last||D.hidden)return;const lk=D.getElementById('phLock');if(lk&&!lk.hidden)return;last=p;cancelAnimationFrame(q);q=requestAnimationFrame(enter)};
+const mo=new MutationObserver(chk);const go=()=>{all('.page').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['hidden']}));const lk=D.getElementById('phLock');if(lk)new MutationObserver(()=>{if(!lk.hidden)last=null;else chk()}).observe(lk,{attributes:true,attributeFilter:['hidden']});chk()};
+D.readyState==='loading'?D.addEventListener('DOMContentLoaded',go):go()})();
 </script>
 </body>
 </html>
